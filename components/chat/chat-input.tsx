@@ -161,7 +161,7 @@ export function ChatInput({
   }
 
   return (
-    <div className="relative px-4 pt-3 pb-6 safe-area-bottom bg-background">
+    <div className="relative px-4 pt-3 safe-area-bottom bg-background">
       {showCommands && (
         <CommandPalette 
           query={commandQuery}
