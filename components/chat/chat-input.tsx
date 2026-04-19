@@ -60,17 +60,17 @@ export function ChatInput({
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const models = [
-    { id: 'claude-4', name: 'Claude 4', color: 'from-emerald-400 to-cyan-500' },
-    { id: 'claude-3.5', name: 'Claude 3.5 Sonnet', color: 'from-orange-400 to-amber-500' },
-    { id: 'gpt-5', name: 'GPT-5', color: 'from-green-400 to-emerald-500' },
-    { id: 'gemini-2', name: 'Gemini 2 Pro', color: 'from-blue-400 to-indigo-500' },
+    { id: 'claude-4', name: 'Claude 4' },
+    { id: 'claude-3.5', name: 'Claude 3.5 Sonnet' },
+    { id: 'gpt-5', name: 'GPT-5' },
+    { id: 'gemini-2', name: 'Gemini 2 Pro' },
   ]
 
   const agents = [
-    { id: 'clawboy', name: 'ClawBoy Agent', icon: '🐾', color: 'from-amber-400 to-orange-500' },
-    { id: 'coder', name: 'Code Assistant', icon: '💻', color: 'from-purple-400 to-pink-500' },
-    { id: 'researcher', name: 'Deep Research', icon: '🔬', color: 'from-blue-400 to-cyan-500' },
-    { id: 'writer', name: 'Writing Helper', icon: '✍️', color: 'from-green-400 to-teal-500' },
+    { id: 'clawboy', name: 'ClawBoy Agent', icon: '🐾' },
+    { id: 'coder', name: 'Code Assistant', icon: '💻' },
+    { id: 'researcher', name: 'Deep Research', icon: '🔬' },
+    { id: 'writer', name: 'Writing Helper', icon: '✍️' },
   ]
 
   useEffect(() => {
@@ -216,11 +216,8 @@ export function ChatInput({
                       selectedModel === m.name && "bg-muted"
                     )}
                   >
-                    <div className={cn(
-                      "w-5 h-5 rounded-full bg-gradient-to-br flex items-center justify-center",
-                      m.color
-                    )}>
-                      <span className="text-[10px] font-bold text-white">{m.name.charAt(0)}</span>
+                    <div className="w-5 h-5 rounded-full bg-muted flex items-center justify-center">
+                      <span className="text-[10px] font-medium text-muted-foreground">{m.name.charAt(0)}</span>
                     </div>
                     <span className="text-sm text-foreground flex-1">{m.name}</span>
                     {selectedModel === m.name && (
@@ -274,10 +271,7 @@ export function ChatInput({
                       selectedAgent === a.name && "bg-muted"
                     )}
                   >
-                    <div className={cn(
-                      "w-5 h-5 rounded-full bg-gradient-to-br flex items-center justify-center",
-                      a.color
-                    )}>
+                    <div className="w-5 h-5 rounded-full bg-muted flex items-center justify-center">
                       <span className="text-[10px]">{a.icon}</span>
                     </div>
                     <span className="text-sm text-foreground flex-1">{a.name}</span>
@@ -367,7 +361,7 @@ export function ChatInput({
           {/* Text Input Area */}
           <div className="relative px-4 pt-3 pb-2">
             {isThinking ? (
-              <p className="text-purple-400 py-2">Working on your request ...</p>
+              <p className="text-primary py-2">Working on your request ...</p>
             ) : (
               <div className="relative">
                 <textarea
