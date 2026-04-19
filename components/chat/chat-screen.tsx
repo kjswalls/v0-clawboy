@@ -14,7 +14,6 @@ interface ChatScreenProps {
   onSend: (message: string) => void
   onMenuClick: () => void
   onSettingsClick: () => void
-  isLoading?: boolean
   isThinking?: boolean
   onStop?: () => void
   model?: string
@@ -29,7 +28,6 @@ export function ChatScreen({
   onSend, 
   onMenuClick, 
   onSettingsClick,
-  isLoading,
   isThinking = false,
   onStop,
   model = 'Claude 4',
@@ -75,7 +73,6 @@ export function ChatScreen({
       
       <ChatInput 
         onSend={onSend} 
-        disabled={false} 
         isThinking={isThinking}
         onStop={onStop}
         model={model}

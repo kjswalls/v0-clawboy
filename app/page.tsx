@@ -22,7 +22,6 @@ export default function Home() {
   const [connectionStatus] = useState<ConnectionStatus>('connected')
   const [isDarkMode, setIsDarkMode] = useState(true)
   const [currentAgent, setCurrentAgent] = useState('claude-sonnet')
-  const [isLoading, setIsLoading] = useState(false)
   const [isThinking, setIsThinking] = useState(false)
   const [selectedModel, setSelectedModel] = useState('Claude 4')
   const [selectedAgent, setSelectedAgent] = useState('main')
@@ -41,7 +40,6 @@ export default function Home() {
       timestamp: new Date(),
     }
     setMessages(prev => [...prev, userMessage])
-    setIsLoading(true)
     setIsThinking(true)
 
     // Simulate AI response with thinking
@@ -73,14 +71,12 @@ export default function Home() {
               }
             : m
         ))
-        setIsLoading(false)
         setIsThinking(false)
       }, 2000)
     }, 500)
   }
 
   const handleStop = () => {
-    setIsLoading(false)
     setIsThinking(false)
   }
 
@@ -155,7 +151,6 @@ export default function Home() {
         onSend={handleSend}
         onMenuClick={() => setSidebarOpen(true)}
         onSettingsClick={() => setSettingsOpen(true)}
-        isLoading={isLoading}
         isThinking={isThinking}
         onStop={handleStop}
         model={selectedModel}
