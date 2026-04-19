@@ -190,16 +190,16 @@ export function ChatInput({
               )}
             >
               <div className={cn(
-                "w-5 h-5 rounded-full flex items-center justify-center",
+                "w-4 h-4 rounded-full flex items-center justify-center shrink-0",
                 models.find(m => m.name === selectedModel)?.color || 'bg-emerald-500'
               )}>
-                <span className="text-[10px] font-bold text-white">
+                <span className="text-[9px] font-bold text-white leading-none">
                   {selectedModel.charAt(0)}
                 </span>
               </div>
-              <span className="text-xs text-foreground">{selectedModel}</span>
+              <span className="text-xs text-foreground leading-none">{selectedModel}</span>
               <ChevronDown className={cn(
-                "w-3.5 h-3.5 text-muted-foreground transition-transform",
+                "w-3 h-3 text-muted-foreground transition-transform shrink-0",
                 showModelPicker && "rotate-180"
               )} />
             </button>
@@ -245,16 +245,16 @@ export function ChatInput({
               )}
             >
               <div className={cn(
-                "w-5 h-5 rounded-full flex items-center justify-center",
+                "w-4 h-4 rounded-full flex items-center justify-center shrink-0",
                 agents.find(a => a.name === selectedAgent)?.color || 'bg-amber-500'
               )}>
-                <span className="text-[10px]">
+                <span className="text-[9px] leading-none">
                   {agents.find(a => a.name === selectedAgent)?.icon || '🐾'}
                 </span>
               </div>
-              <span className="text-xs text-foreground">{selectedAgent}</span>
+              <span className="text-xs text-foreground leading-none">{selectedAgent}</span>
               <ChevronDown className={cn(
-                "w-3.5 h-3.5 text-muted-foreground transition-transform",
+                "w-3 h-3 text-muted-foreground transition-transform shrink-0",
                 showAgentPicker && "rotate-180"
               )} />
             </button>
