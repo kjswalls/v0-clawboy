@@ -136,7 +136,7 @@ export function MessageBubble({ message, isLatestAssistant = false, isThinking =
     )}>
       {/* Thinking blocks */}
       {message.thinking && message.thinking.length > 0 && (
-        <div className="w-full max-w-[85%] space-y-2">
+        <div className="w-full max-w-[92%] space-y-2">
           {message.thinking.map((thinking) => (
             <ThinkingBlock 
               key={thinking.id} 
@@ -149,7 +149,7 @@ export function MessageBubble({ message, isLatestAssistant = false, isThinking =
 
       {/* Tool calls */}
       {message.toolCalls && message.toolCalls.length > 0 && (
-        <div className="w-full max-w-[85%] space-y-2">
+        <div className="w-full max-w-[92%] space-y-2">
           {message.toolCalls.map((toolCall) => (
             <ToolCallCard key={toolCall.id} toolCall={toolCall} />
           ))}
@@ -159,7 +159,7 @@ export function MessageBubble({ message, isLatestAssistant = false, isThinking =
       {/* Main message bubble */}
       {(message.content || isStreaming) && (
         <div className={cn(
-          "max-w-[85%]",
+          "max-w-[92%]",
           isUser 
             ? "bg-user-bubble text-user-bubble-foreground rounded-2xl rounded-br-md px-4 py-3" 
             : "text-foreground"
@@ -177,7 +177,7 @@ export function MessageBubble({ message, isLatestAssistant = false, isThinking =
       {/* Images */}
       {message.images && message.images.length > 0 && (
         <div className={cn(
-          "flex flex-wrap gap-2 max-w-[85%]",
+          "flex flex-wrap gap-2 max-w-[92%]",
           isUser ? "justify-end" : "justify-start"
         )}>
           {message.images.map((src, i) => (
@@ -199,7 +199,7 @@ export function MessageBubble({ message, isLatestAssistant = false, isThinking =
 
       {/* Audio */}
       {message.audioUrl && (
-        <div className="max-w-[85%] w-full">
+        <div className="max-w-[92%] w-full">
           <AudioPlayer url={message.audioUrl} />
         </div>
       )}

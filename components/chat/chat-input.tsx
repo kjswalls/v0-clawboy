@@ -189,8 +189,8 @@ export function ChatInput({
                 setShowAgentPicker(false)
               }}
               className={cn(
-                "inline-flex items-center gap-1.5 px-2.5 py-0 bg-secondary rounded-full border border-border transition-colors hover:bg-muted h-7",
-                showModelPicker && "ring-2 ring-primary/50"
+                "inline-flex items-center gap-1.5 px-2.5 py-0 bg-secondary rounded-full border transition-colors hover:bg-muted h-7",
+                showModelPicker ? "border-foreground/30" : "border-border"
               )}
             >
               <div className={cn(
@@ -244,8 +244,8 @@ export function ChatInput({
                 setShowModelPicker(false)
               }}
               className={cn(
-                "inline-flex items-center gap-1.5 px-2.5 py-0 bg-secondary rounded-full border border-border transition-colors hover:bg-muted h-7",
-                showAgentPicker && "ring-2 ring-primary/50"
+                "inline-flex items-center gap-1.5 px-2.5 py-0 bg-secondary rounded-full border transition-colors hover:bg-muted h-7",
+                showAgentPicker ? "border-foreground/30" : "border-border"
               )}
             >
               <div className={cn(
