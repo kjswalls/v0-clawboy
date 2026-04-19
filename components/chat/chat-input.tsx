@@ -332,8 +332,9 @@ export function ChatInput({
         )}
         
         <div className={cn(
-          "relative bg-secondary rounded-2xl border border-border overflow-hidden",
-          isThinking && "border-transparent"
+          "relative bg-secondary rounded-2xl border border-border overflow-hidden transition-colors",
+          isThinking && "border-transparent",
+          !isThinking && "focus-within:border-foreground/30"
         )}>
           {/* Image Attachments Preview */}
           {attachments.some(a => a.type === 'image') && (
