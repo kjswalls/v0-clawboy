@@ -429,15 +429,15 @@ export function ChatInput({
           </div>
 
           {/* Bottom Action Bar */}
-          <div className="flex items-center justify-between px-3 py-1.5 border-t border-border/50">
+          <div className="flex items-center justify-between px-2.5 py-1 border-t border-border/50">
             {/* Left Actions */}
             <div className="flex items-center gap-0.5">
               <button 
                 onClick={() => fileInputRef.current?.click()}
-                className="p-1.5 text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted/50"
+                className="p-1 text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted/50"
                 aria-label="Attach content"
               >
-                <Paperclip className="w-4 h-4" />
+                <Paperclip className="w-3.5 h-3.5" />
               </button>
               <input 
                 ref={fileInputRef}
@@ -448,43 +448,43 @@ export function ChatInput({
                 className="hidden"
               />
               
-              <div className="w-px h-4 bg-border mx-0.5" />
+              <div className="w-px h-3.5 bg-border mx-0.5" />
               
               <button 
                 onClick={() => {
                   setValue('/')
                   textareaRef.current?.focus()
                 }}
-                className="p-1.5 text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted/50"
+                className="p-1 text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted/50"
                 aria-label="Commands"
               >
-                <Slash className="w-4 h-4" />
+                <Slash className="w-3.5 h-3.5" />
               </button>
             </div>
 
             {/* Right Actions */}
             <div className="flex items-center gap-0.5">
               <button 
-                className="p-1.5 text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted/50"
+                className="p-1 text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted/50"
                 aria-label="Take photo or video"
               >
-                <Camera className="w-4 h-4" />
+                <Camera className="w-3.5 h-3.5" />
               </button>
               <button 
-                className="p-1.5 text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted/50"
+                className="p-1 text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted/50"
                 aria-label="Voice input"
               >
-                <Mic className="w-4 h-4" />
+                <Mic className="w-3.5 h-3.5" />
               </button>
               
               {/* Stop button - only visible when thinking */}
               {isThinking && (
                 <button
                   onClick={onStop}
-                  className="p-1.5 text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted/50"
+                  className="p-1 text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted/50"
                   aria-label="Stop"
                 >
-                  <Square className="w-4 h-4" />
+                  <Square className="w-3.5 h-3.5" />
                 </button>
               )}
               
@@ -493,7 +493,7 @@ export function ChatInput({
                 onClick={handleSend}
                 disabled={(!value.trim() && attachments.length === 0) || disabled}
                 className={cn(
-                  "p-2.5 rounded-xl transition-all ml-0.5",
+                  "p-2 rounded-lg transition-all ml-0.5",
                   (value.trim() || attachments.length > 0) && !disabled
                     ? isThinking 
                       ? "bg-gradient-to-r from-purple-500 to-blue-500 text-white hover:from-purple-600 hover:to-blue-600 shadow-lg shadow-purple-500/25"
@@ -503,9 +503,9 @@ export function ChatInput({
                 aria-label={isThinking ? "Queue message" : "Send message"}
               >
                 {isThinking ? (
-                  <ListPlus className="w-4 h-4" strokeWidth={2.5} />
+                  <ListPlus className="w-3.5 h-3.5" strokeWidth={2.5} />
                 ) : (
-                  <ArrowUp className="w-4 h-4" strokeWidth={2.5} />
+                  <ArrowUp className="w-3.5 h-3.5" strokeWidth={2.5} />
                 )}
               </button>
             </div>
