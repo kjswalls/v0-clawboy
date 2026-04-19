@@ -12,10 +12,10 @@ interface ChatHeaderProps {
 
 export function ChatHeader({ onMenuClick, onSettingsClick, connectionStatus }: ChatHeaderProps) {
   return (
-    <header className="flex items-center justify-between px-4 py-3 safe-area-top bg-background/80 backdrop-blur-lg border-b border-border sticky top-0 z-10">
+    <header className="flex items-start justify-between px-4 py-3 safe-area-top bg-background/80 backdrop-blur-lg border-b border-border sticky top-0 z-10">
       <button
         onClick={onMenuClick}
-        className="p-2 -ml-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
+        className="p-2 -ml-2 mt-1 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
         aria-label="Open menu"
       >
         <Menu className="w-5 h-5" />
@@ -28,7 +28,7 @@ export function ChatHeader({ onMenuClick, onSettingsClick, connectionStatus }: C
       
       <button
         onClick={onSettingsClick}
-        className="p-2 -mr-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
+        className="p-2 -mr-2 mt-1 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
         aria-label="Settings"
       >
         <Settings className="w-5 h-5" />
