@@ -314,21 +314,28 @@
   z-index: -1;
 }
 
-/* Shimmer border for buttons */
-.shimmer-border {
+/* Animated gradient border using conic gradient */
+@keyframes spin-gradient {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.gradient-border-animated {
   position: relative;
-  background: transparent;
+  background: var(--sidebar);
   overflow: hidden;
 }
 
-.shimmer-border::before {
+.gradient-border-animated::before {
   content: '';
   position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(
-    90deg,
+  inset: -50%;
+  background: conic-gradient(
+    from 0deg,
     #a855f7,
     #8b5cf6,
     #6366f1,
@@ -337,14 +344,13 @@
     #8b5cf6,
     #a855f7
   );
-  background-size: 200% 100%;
-  animation: rainbow-rotate 3s linear infinite;
-  -webkit-mask: 
-    linear-gradient(#fff 0 0) content-box, 
-    linear-gradient(#fff 0 0);
-  mask: 
-    linear-gradient(#fff 0 0) content-box, 
-    linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
+  animation: spin-gradient 4s linear infinite;
+}
+
+.gradient-border-animated::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  background: var(--sidebar);
+  border-radius: 10px;
 }
