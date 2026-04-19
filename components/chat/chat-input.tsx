@@ -413,15 +413,15 @@ export function ChatInput({
           </div>
 
           {/* Bottom Action Bar */}
-          <div className="flex items-center justify-between px-3 py-2 border-t border-border/50">
+          <div className="flex items-center justify-between px-3 py-1.5 border-t border-border/50">
             {/* Left Actions */}
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-0.5">
               <button 
                 onClick={() => fileInputRef.current?.click()}
-                className="p-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-muted/50"
+                className="p-1.5 text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted/50"
                 aria-label="Attach content"
               >
-                <Paperclip className="w-5 h-5" />
+                <Paperclip className="w-4 h-4" />
               </button>
               <input 
                 ref={fileInputRef}
@@ -432,33 +432,33 @@ export function ChatInput({
                 className="hidden"
               />
               
-              <div className="w-px h-5 bg-border mx-1" />
+              <div className="w-px h-4 bg-border mx-0.5" />
               
               <button 
                 onClick={() => {
                   setValue('/')
                   textareaRef.current?.focus()
                 }}
-                className="p-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-muted/50"
+                className="p-1.5 text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted/50"
                 aria-label="Commands"
               >
-                <Slash className="w-5 h-5" />
+                <Slash className="w-4 h-4" />
               </button>
             </div>
 
             {/* Right Actions */}
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-0.5">
               <button 
-                className="p-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-muted/50"
+                className="p-1.5 text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted/50"
                 aria-label="Record"
               >
-                <Circle className="w-5 h-5" />
+                <Circle className="w-4 h-4" />
               </button>
               <button 
-                className="p-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-muted/50"
+                className="p-1.5 text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted/50"
                 aria-label="Voice input"
               >
-                <Mic className="w-5 h-5" />
+                <Mic className="w-4 h-4" />
               </button>
               
               {isThinking ? (
