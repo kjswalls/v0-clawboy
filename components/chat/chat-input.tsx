@@ -20,7 +20,6 @@ import {
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { CommandPalette } from './command-palette'
-import { AIAvatar } from './ai-avatar'
 
 interface Attachment {
   id: string
@@ -179,7 +178,9 @@ export function ChatInput({
       )}
 
       {/* Header Bar - Single Row */}
-      <div className="flex items-center gap-2 flex-wrap mb-3">
+      <div className="flex items-center justify-between mb-3">
+        {/* Left: Model & Agent Pickers */}
+        <div className="flex items-center gap-2">
           {/* Model Picker */}
           <div className="relative">
             <button
@@ -289,11 +290,10 @@ export function ChatInput({
               </div>
             )}
           </div>
+        </div>
 
-          {/* Divider */}
-          <div className="w-px h-5 bg-border shrink-0" />
-
-          {/* Brain, Tools, Refresh Buttons */}
+        {/* Right: Brain, Tools, Refresh Buttons */}
+        <div className="flex items-center gap-1">
           <button 
             onClick={() => setBrainEnabled(!brainEnabled)}
             className={cn(
@@ -321,15 +321,14 @@ export function ChatInput({
           <button className="p-1.5 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary">
             <RefreshCw className="w-4 h-4" />
           </button>
+        </div>
       </div>
       
-      {/* Main Input Container with Avatar */}
-      <div className="flex items-end gap-3">
-        {/* Input Box */}
-        <div className={cn(
-          "relative rounded-2xl transition-all duration-300 flex-1",
-          isThinking && "rainbow-glow"
-        )}>
+      {/* Main Input Container */}
+      <div className={cn(
+        "relative rounded-2xl transition-all duration-300",
+        isThinking && "rainbow-glow"
+      )}>
         {/* Purple/blue glow effect (visible when thinking) */}
         {isThinking && (
           <div className="absolute -inset-[2px] rounded-2xl bg-gradient-to-r from-purple-500 via-blue-500 to-purple-500 opacity-75 blur-sm animate-rainbow-rotate" />
@@ -503,15 +502,6 @@ export function ChatInput({
               </button>
             </div>
           </div>
-          </div>
-        </div>
-
-        {/* Avatar Box */}
-        <div className="shrink-0 p-2 bg-secondary rounded-xl border border-border">
-          <AIAvatar 
-            state={isThinking ? 'thinking' : 'idle'} 
-            size="lg" 
-          />
         </div>
       </div>
     </div>

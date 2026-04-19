@@ -67,9 +67,20 @@ export function ChatScreen({
             "flex-1 overflow-y-auto px-4 py-4 space-y-4 scrollbar-thin"
           )}
         >
-          {messages.map((message) => (
-            <MessageBubble key={message.id} message={message} />
-          ))}
+          {messages.map((message, index) => {
+            // Find if this is the latest assistant message
+            const isLatestAssistant = message.role === 'assistant' && 
+              !messages.slice(index + 1).some(m => m.role === 'assistant')
+            
+            return (
+              <MessageBubble 
+                key={message.id} 
+                message={message} 
+                isLatestAssistant={isLatestAssistant}
+                isThinking={isThinking}
+              />
+            )
+          })}
         </div>
       )}
       
