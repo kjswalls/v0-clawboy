@@ -2,6 +2,7 @@
 
 import { Menu, Settings2 } from 'lucide-react'
 import { ConnectionStatus } from './connection-status'
+import { AIAvatar } from './ai-avatar'
 import type { ConnectionStatus as ConnectionStatusType } from '@/lib/types'
 
 interface ChatHeaderProps {
@@ -12,6 +13,8 @@ interface ChatHeaderProps {
   model?: string
   contextUsed?: number
   contextTotal?: number
+  isThinking?: boolean
+  onAvatarClick?: () => void
 }
 
 export function ChatHeader({ 
@@ -22,6 +25,8 @@ export function ChatHeader({
   model = 'Claude 4',
   contextUsed = 0,
   contextTotal = 200000,
+  isThinking = false,
+  onAvatarClick,
 }: ChatHeaderProps) {
   const contextPercentage = Math.round((contextUsed / contextTotal) * 100)
   const formatTokens = (n: number) => n >= 1000 ? `${Math.round(n / 1000)}k` : n.toString()
@@ -40,6 +45,11 @@ export function ChatHeader({
         </button>
         
         <div className="flex items-center gap-2 flex-1 min-w-0">
+          <AIAvatar 
+            state={isThinking ? 'thinking' : 'idle'} 
+            size="sm" 
+            onClick={onAvatarClick}
+          />
           <h1 className="text-base font-semibold text-foreground truncate">{agent}</h1>
           <div className="w-px h-4 bg-border shrink-0" />
           <div className="flex items-center shrink-0">
