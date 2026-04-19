@@ -232,9 +232,6 @@ export function ChatInput({
             )}
           </div>
 
-          {/* Divider */}
-          <div className="w-px h-5 bg-border" />
-
           {/* Agent Picker */}
           <div className="relative">
             <button
