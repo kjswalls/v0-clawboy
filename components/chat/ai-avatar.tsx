@@ -5,7 +5,7 @@ import { cn } from '@/lib/utils'
 
 interface AIAvatarProps {
   state?: 'idle' | 'thinking'
-  size?: 'sm' | 'md' | 'lg'
+  size?: 'sm' | 'md' | 'lg' | 'xl'
   onClick?: () => void
 }
 
@@ -13,7 +13,8 @@ export function AIAvatar({ state = 'idle', size = 'md', onClick }: AIAvatarProps
   const sizeClasses = {
     sm: 'w-6 h-6',
     md: 'w-8 h-8',
-    lg: 'w-10 h-10',
+    lg: 'w-12 h-12',
+    xl: 'w-16 h-16',
   }
 
   return (
