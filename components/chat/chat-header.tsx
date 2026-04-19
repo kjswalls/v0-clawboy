@@ -27,22 +27,22 @@ export function ChatHeader({
   const formatTokens = (n: number) => n >= 1000 ? `${Math.round(n / 1000)}k` : n.toString()
 
   return (
-    <header className="relative flex items-start justify-between px-4 py-3 safe-area-top bg-background/80 backdrop-blur-lg sticky top-0 z-10">
+    <header className="relative flex items-center gap-3 px-4 py-3 safe-area-top bg-background/80 backdrop-blur-lg sticky top-0 z-10">
       {/* Gradient bottom border */}
       <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-purple-500/50 to-transparent" />
       <button
         onClick={onMenuClick}
-        className="p-2 -ml-2 mt-1 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
+        className="p-2 -ml-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
         aria-label="Open menu"
       >
         <Menu className="w-5 h-5" />
       </button>
       
-      <div className="flex flex-col items-center">
-        <h1 className="text-base font-semibold text-foreground">{agent}</h1>
-        <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 flex-1 min-w-0">
+        <h1 className="text-base font-semibold text-foreground truncate">{agent}</h1>
+        <div className="flex items-center gap-1.5 shrink-0">
           <ConnectionStatus status={connectionStatus} />
-          <span className="text-xs text-muted-foreground">
+          <span className="text-xs text-muted-foreground whitespace-nowrap">
             {model} · {formatTokens(contextUsed)}/{formatTokens(contextTotal)} ({contextPercentage}%)
           </span>
         </div>
@@ -50,7 +50,7 @@ export function ChatHeader({
       
       <button
         onClick={onSettingsClick}
-        className="p-2 -mr-2 mt-1 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
+        className="p-2 -mr-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
         aria-label="Settings"
       >
         <Settings2 className="w-5 h-5" />
