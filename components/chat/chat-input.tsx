@@ -330,7 +330,7 @@ export function ChatInput({
         </div>
       </div>
       
-      {/* Main Input Container */}
+      {/* Outer Container - wraps input and info bar */}
       <div className={cn(
         "relative rounded-2xl transition-all duration-300",
         isThinking && "rainbow-glow"
@@ -341,10 +341,12 @@ export function ChatInput({
         )}
         
         <div className={cn(
-          "relative bg-secondary rounded-2xl border border-border overflow-hidden transition-colors",
+          "relative rounded-2xl border border-border overflow-hidden transition-colors",
           isThinking && "border-transparent",
           !isThinking && "focus-within:border-foreground/30"
         )}>
+          {/* Main Input Area */}
+          <div className="bg-secondary">
           {/* Image Attachments Preview */}
           {attachments.some(a => a.type === 'image') && (
             <div className="flex gap-2 p-3 pb-0">
@@ -507,28 +509,29 @@ export function ChatInput({
                 )}
               </button>
             </div>
+            </div>
           </div>
-        </div>
-      </div>
 
-      {/* Info Bar */}
-      <div className="flex items-center justify-between px-3 py-1.5 mt-1 bg-muted/50 rounded-lg">
-        <div className="flex items-center gap-2 text-xs text-muted-foreground">
-          <span className="font-medium text-foreground/80">{agent}</span>
-          <div className="w-px h-3 bg-border" />
-          <div className="flex items-center gap-1">
-            <div className={cn(
-              "w-1.5 h-1.5 rounded-full",
-              connectionStatus === 'connected' ? "bg-green-500" :
-              connectionStatus === 'connecting' ? "bg-yellow-500 animate-pulse" :
-              "bg-red-500"
-            )} />
-            <span>{connectionStatus === 'connected' ? 'Connected' : connectionStatus === 'connecting' ? 'Connecting' : 'Disconnected'}</span>
+          {/* Info Bar - inside the outer container */}
+          <div className="flex items-center justify-between px-3 py-1.5 bg-muted/30 border-t border-border/50">
+            <div className="flex items-center gap-2 text-xs text-muted-foreground">
+              <span className="font-medium text-foreground/80">{agent}</span>
+              <div className="w-px h-3 bg-border" />
+              <div className="flex items-center gap-1">
+                <div className={cn(
+                  "w-1.5 h-1.5 rounded-full",
+                  connectionStatus === 'connected' ? "bg-green-500" :
+                  connectionStatus === 'connecting' ? "bg-yellow-500 animate-pulse" :
+                  "bg-red-500"
+                )} />
+                <span>{connectionStatus === 'connected' ? 'Connected' : connectionStatus === 'connecting' ? 'Connecting' : 'Disconnected'}</span>
+              </div>
+              <div className="w-px h-3 bg-border" />
+              <span>{model}</span>
+              <div className="w-px h-3 bg-border" />
+              <span>{Math.round(contextUsed / 1000)}k/{Math.round(contextTotal / 1000)}k ({Math.round((contextUsed / contextTotal) * 100)}%)</span>
+            </div>
           </div>
-          <div className="w-px h-3 bg-border" />
-          <span>{model}</span>
-          <div className="w-px h-3 bg-border" />
-          <span>{Math.round(contextUsed / 1000)}k/{Math.round(contextTotal / 1000)}k ({Math.round((contextUsed / contextTotal) * 100)}%)</span>
         </div>
       </div>
     </div>
