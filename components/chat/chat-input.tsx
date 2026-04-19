@@ -188,9 +188,8 @@ export function ChatInput({
           />
         </div>
 
-        {/* Header Bar */}
-        <div className="flex-1 flex flex-col gap-2">
-        <div className="flex items-center gap-2">
+        {/* Header Bar - Single Row */}
+        <div className="flex-1 flex items-center gap-2 flex-wrap">
           {/* Model Picker */}
           <div className="relative">
             <button
@@ -300,12 +299,15 @@ export function ChatInput({
               </div>
             )}
           </div>
-        </div>
-        <div className="flex items-center gap-1">
+
+          {/* Divider */}
+          <div className="w-px h-5 bg-border shrink-0" />
+
+          {/* Brain, Tools, Refresh Buttons */}
           <button 
             onClick={() => setBrainEnabled(!brainEnabled)}
             className={cn(
-              "p-2 transition-all rounded-lg hover:bg-secondary",
+              "p-1.5 transition-all rounded-lg hover:bg-secondary",
               brainEnabled 
                 ? "text-primary bg-primary/10 shadow-[0_0_10px_rgba(168,85,247,0.3)]" 
                 : "text-muted-foreground hover:text-foreground"
@@ -317,7 +319,7 @@ export function ChatInput({
           <button 
             onClick={() => setToolsEnabled(!toolsEnabled)}
             className={cn(
-              "p-2 transition-all rounded-lg hover:bg-secondary",
+              "p-1.5 transition-all rounded-lg hover:bg-secondary",
               toolsEnabled 
                 ? "text-primary bg-primary/10 shadow-[0_0_10px_rgba(168,85,247,0.3)]" 
                 : "text-muted-foreground hover:text-foreground"
@@ -326,10 +328,9 @@ export function ChatInput({
           >
             <Wrench className="w-4 h-4" />
           </button>
-          <button className="p-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary">
+          <button className="p-1.5 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary">
             <RefreshCw className="w-4 h-4" />
           </button>
-        </div>
         </div>
       </div>
       
