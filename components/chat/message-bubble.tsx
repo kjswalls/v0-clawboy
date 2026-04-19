@@ -131,26 +131,9 @@ export function MessageBubble({ message, isLatestAssistant = false, isThinking =
 
   return (
     <div className={cn(
-      "flex gap-3 animate-slide-up",
-      isUser ? "flex-row-reverse" : "flex-row",
+      "flex flex-col gap-2 animate-slide-up",
       isUser ? "items-end" : "items-start"
     )}>
-      {/* Avatar - only show for latest assistant message */}
-      {showAvatar ? (
-        <div className="shrink-0 p-1.5 bg-secondary rounded-xl border border-border self-end mb-6">
-          <AIAvatar 
-            state={isThinking ? 'thinking' : 'idle'} 
-            size="md" 
-          />
-        </div>
-      ) : (
-        !isUser && <div className="w-[44px] shrink-0" /> 
-      )}
-      
-      <div className={cn(
-        "flex flex-col gap-2 flex-1 min-w-0",
-        isUser ? "items-end" : "items-start"
-      )}>
       {/* Thinking blocks */}
       {message.thinking && message.thinking.length > 0 && (
         <div className="w-full max-w-[85%] space-y-2">
@@ -230,22 +213,21 @@ export function MessageBubble({ message, isLatestAssistant = false, isThinking =
       </span>
 
       {/* Fullscreen image modal */}
-        {expandedImage && (
-          <div 
-            className="fixed inset-0 z-50 bg-background/95 flex items-center justify-center p-4"
-            onClick={() => setExpandedImage(null)}
-          >
-            <div className="relative w-full h-full max-w-3xl max-h-[80vh]">
-              <Image
-                src={expandedImage}
-                alt=""
-                fill
-                className="object-contain"
-              />
-            </div>
+      {expandedImage && (
+        <div 
+          className="fixed inset-0 z-50 bg-background/95 flex items-center justify-center p-4"
+          onClick={() => setExpandedImage(null)}
+        >
+          <div className="relative w-full h-full max-w-3xl max-h-[80vh]">
+            <Image
+              src={expandedImage}
+              alt=""
+              fill
+              className="object-contain"
+            />
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   )
 }
