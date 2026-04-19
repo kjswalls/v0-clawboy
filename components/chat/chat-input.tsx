@@ -293,8 +293,10 @@ export function ChatInput({
           <button 
             onClick={() => setBrainEnabled(!brainEnabled)}
             className={cn(
-              "p-2 transition-colors rounded-lg hover:bg-secondary",
-              brainEnabled ? "text-primary" : "text-muted-foreground hover:text-foreground"
+              "p-2 transition-all rounded-lg hover:bg-secondary",
+              brainEnabled 
+                ? "text-primary bg-primary/10 shadow-[0_0_10px_rgba(168,85,247,0.3)]" 
+                : "text-muted-foreground hover:text-foreground"
             )}
             aria-label="Toggle thinking"
           >
@@ -303,8 +305,10 @@ export function ChatInput({
           <button 
             onClick={() => setToolsEnabled(!toolsEnabled)}
             className={cn(
-              "p-2 transition-colors rounded-lg hover:bg-secondary",
-              toolsEnabled ? "text-primary" : "text-muted-foreground hover:text-foreground"
+              "p-2 transition-all rounded-lg hover:bg-secondary",
+              toolsEnabled 
+                ? "text-primary bg-primary/10 shadow-[0_0_10px_rgba(168,85,247,0.3)]" 
+                : "text-muted-foreground hover:text-foreground"
             )}
             aria-label="Toggle tools"
           >
@@ -465,7 +469,7 @@ export function ChatInput({
               {isThinking ? (
                 <button
                   onClick={onStop}
-                  className="p-2.5 bg-foreground text-background rounded-xl hover:bg-foreground/90 transition-colors"
+                  className="p-2.5 bg-gradient-to-r from-purple-500 to-blue-500 text-white rounded-xl hover:from-purple-600 hover:to-blue-600 transition-all shadow-lg shadow-purple-500/25"
                   aria-label="Stop"
                 >
                   <Square className="w-4 h-4 fill-current" />
@@ -477,7 +481,7 @@ export function ChatInput({
                   className={cn(
                     "p-2.5 rounded-xl transition-all",
                     (value.trim() || attachments.length > 0) && !disabled
-                      ? "bg-foreground text-background hover:bg-foreground/90"
+                      ? "bg-gradient-to-r from-purple-500 to-blue-500 text-white hover:from-purple-600 hover:to-blue-600 shadow-lg shadow-purple-500/25"
                       : "bg-muted text-muted-foreground"
                   )}
                   aria-label="Send message"

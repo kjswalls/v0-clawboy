@@ -27,7 +27,9 @@ export function ChatHeader({
   const formatTokens = (n: number) => n >= 1000 ? `${Math.round(n / 1000)}k` : n.toString()
 
   return (
-    <header className="flex items-start justify-between px-4 py-3 safe-area-top bg-background/80 backdrop-blur-lg border-b border-border sticky top-0 z-10">
+    <header className="relative flex items-start justify-between px-4 py-3 safe-area-top bg-background/80 backdrop-blur-lg sticky top-0 z-10">
+      {/* Gradient bottom border */}
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-purple-500/50 to-transparent" />
       <button
         onClick={onMenuClick}
         className="p-2 -ml-2 mt-1 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
