@@ -51,11 +51,6 @@ export function ChatScreen({
       <ChatHeader 
         onMenuClick={onMenuClick}
         onSettingsClick={onSettingsClick}
-        connectionStatus={connectionStatus}
-        agent={agent}
-        model={model}
-        contextUsed={contextUsed}
-        contextTotal={contextTotal}
       />
       
       {isEmpty ? (
@@ -91,6 +86,9 @@ export function ChatScreen({
         onStop={onStop}
         model={model}
         agent={agent}
+        connectionStatus={connectionStatus}
+        contextUsed={contextUsed}
+        contextTotal={contextTotal}
       />
     </div>
   )

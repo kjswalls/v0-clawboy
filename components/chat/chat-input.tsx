@@ -35,6 +35,9 @@ interface ChatInputProps {
   onStop?: () => void
   model?: string
   agent?: string
+  connectionStatus?: 'connected' | 'connecting' | 'disconnected'
+  contextUsed?: number
+  contextTotal?: number
 }
 
 
@@ -45,7 +48,10 @@ export function ChatInput({
   isThinking = false,
   onStop,
   model = 'Claude 4',
-  agent = 'ClawBoy Agent'
+  agent = 'ClawBoy Agent',
+  connectionStatus = 'connected',
+  contextUsed = 0,
+  contextTotal = 200000,
 }: ChatInputProps) {
   const [value, setValue] = useState('')
   const [showCommands, setShowCommands] = useState(false)
@@ -502,6 +508,27 @@ export function ChatInput({
               </button>
             </div>
           </div>
+        </div>
+      </div>
+
+      {/* Info Bar */}
+      <div className="flex items-center justify-between px-3 py-1.5 mt-1 bg-muted/50 rounded-lg">
+        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+          <span className="font-medium text-foreground/80">{agent}</span>
+          <div className="w-px h-3 bg-border" />
+          <div className="flex items-center gap-1">
+            <div className={cn(
+              "w-1.5 h-1.5 rounded-full",
+              connectionStatus === 'connected' ? "bg-green-500" :
+              connectionStatus === 'connecting' ? "bg-yellow-500 animate-pulse" :
+              "bg-red-500"
+            )} />
+            <span>{connectionStatus === 'connected' ? 'Connected' : connectionStatus === 'connecting' ? 'Connecting' : 'Disconnected'}</span>
+          </div>
+          <div className="w-px h-3 bg-border" />
+          <span>{model}</span>
+          <div className="w-px h-3 bg-border" />
+          <span>{Math.round(contextUsed / 1000)}k/{Math.round(contextTotal / 1000)}k ({Math.round((contextUsed / contextTotal) * 100)}%)</span>
         </div>
       </div>
     </div>
