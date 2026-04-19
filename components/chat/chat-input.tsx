@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect, KeyboardEvent } from 'react'
 import { 
-  Plus, 
+  Paperclip, 
   Brain, 
   Wrench, 
   Circle,
@@ -185,8 +185,8 @@ export function ChatInput({
                 setShowAgentPicker(false)
               }}
               className={cn(
-                "flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors",
-                showModelPicker && "text-foreground"
+                "flex items-center gap-2 px-3 py-1.5 bg-secondary rounded-full border border-border transition-colors hover:bg-muted",
+                showModelPicker && "ring-2 ring-primary/50"
               )}
             >
               <div className={cn(
@@ -197,9 +197,9 @@ export function ChatInput({
                   {selectedModel.charAt(0)}
                 </span>
               </div>
-              <span className="text-sm">{selectedModel}</span>
+              <span className="text-sm text-foreground">{selectedModel}</span>
               <ChevronDown className={cn(
-                "w-3.5 h-3.5 transition-transform",
+                "w-3.5 h-3.5 text-muted-foreground transition-transform",
                 showModelPicker && "rotate-180"
               )} />
             </button>
@@ -243,8 +243,8 @@ export function ChatInput({
                 setShowModelPicker(false)
               }}
               className={cn(
-                "flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors",
-                showAgentPicker && "text-foreground"
+                "flex items-center gap-2 px-3 py-1.5 bg-secondary rounded-full border border-border transition-colors hover:bg-muted",
+                showAgentPicker && "ring-2 ring-primary/50"
               )}
             >
               <div className={cn(
@@ -255,9 +255,9 @@ export function ChatInput({
                   {agents.find(a => a.name === selectedAgent)?.icon || '🐾'}
                 </span>
               </div>
-              <span className="text-sm">{selectedAgent}</span>
+              <span className="text-sm text-foreground">{selectedAgent}</span>
               <ChevronDown className={cn(
-                "w-3.5 h-3.5 transition-transform",
+                "w-3.5 h-3.5 text-muted-foreground transition-transform",
                 showAgentPicker && "rotate-180"
               )} />
             </button>
@@ -405,7 +405,7 @@ export function ChatInput({
                 className="p-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-muted/50"
                 aria-label="Attach content"
               >
-                <Plus className="w-5 h-5" />
+                <Paperclip className="w-5 h-5" />
               </button>
               <input 
                 ref={fileInputRef}
