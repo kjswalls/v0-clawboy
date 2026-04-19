@@ -20,6 +20,7 @@ import {
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { CommandPalette } from './command-palette'
+import { AIAvatar } from './ai-avatar'
 
 interface Attachment {
   id: string
@@ -177,8 +178,18 @@ export function ChatInput({
         />
       )}
 
-      {/* Header Bar */}
-      <div className="flex items-center justify-between mb-3">
+      {/* Avatar and Header Row */}
+      <div className="flex items-start gap-3 mb-3">
+        {/* Avatar Box */}
+        <div className="shrink-0 p-2 bg-secondary rounded-xl border border-border">
+          <AIAvatar 
+            state={isThinking ? 'thinking' : 'idle'} 
+            size="lg" 
+          />
+        </div>
+
+        {/* Header Bar */}
+        <div className="flex-1 flex flex-col gap-2">
         <div className="flex items-center gap-2">
           {/* Model Picker */}
           <div className="relative">
@@ -318,6 +329,7 @@ export function ChatInput({
           <button className="p-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary">
             <RefreshCw className="w-4 h-4" />
           </button>
+        </div>
         </div>
       </div>
       

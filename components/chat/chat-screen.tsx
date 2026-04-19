@@ -56,7 +56,6 @@ export function ChatScreen({
         model={model}
         contextUsed={contextUsed}
         contextTotal={contextTotal}
-        isThinking={isThinking}
       />
       
       {isEmpty ? (
