@@ -15,7 +15,8 @@ import {
   Image as ImageIcon,
   FileText,
   ChevronDown,
-  Check
+  Check,
+  ListPlus
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { CommandPalette } from './command-palette'
@@ -103,7 +104,7 @@ export function ChatInput({
   }, [value])
 
   const handleSend = () => {
-    if ((!value.trim() && attachments.length === 0) || disabled || isThinking) return
+    if ((!value.trim() && attachments.length === 0) || disabled) return
     onSend(value.trim(), attachments)
     setValue('')
     setAttachments([])
@@ -389,16 +390,16 @@ export function ChatInput({
             <div className="relative">
               <textarea
                 ref={textareaRef}
-                value={isThinking ? '' : value}
+                value={value}
                 onChange={(e) => setValue(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder={isThinking ? "Working on your request ..." : "Ask anything, @models, /prompts ..."}
-                disabled={disabled || isThinking}
+                placeholder={isThinking ? "Queue a follow-up message ..." : "Ask anything, @models, /prompts ..."}
+                disabled={disabled}
                 rows={1}
                 className={cn(
                   "w-full bg-transparent resize-none outline-none text-[15px]",
                   "max-h-[120px] overflow-y-auto",
-                  isThinking ? "placeholder:text-primary" : "placeholder:text-muted-foreground"
+                  "placeholder:text-muted-foreground"
                 )}
                 style={{ height: 'auto', minHeight: '1.5em' }}
               />
@@ -461,29 +462,37 @@ export function ChatInput({
                 <Mic className="w-4 h-4" />
               </button>
               
-              {isThinking ? (
+              {/* Stop button - only visible when thinking */}
+              {isThinking && (
                 <button
                   onClick={onStop}
-                  className="p-2.5 bg-gradient-to-r from-purple-500 to-blue-500 text-white rounded-xl hover:from-purple-600 hover:to-blue-600 transition-all shadow-lg shadow-purple-500/25"
+                  className="p-1.5 text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted/50"
                   aria-label="Stop"
                 >
-                  <Square className="w-4 h-4 fill-current" />
-                </button>
-              ) : (
-                <button
-                  onClick={handleSend}
-                  disabled={(!value.trim() && attachments.length === 0) || disabled}
-                  className={cn(
-                    "p-2.5 rounded-xl transition-all",
-                    (value.trim() || attachments.length > 0) && !disabled
-                      ? "bg-foreground text-background hover:bg-foreground/90"
-                      : "bg-muted text-muted-foreground"
-                  )}
-                  aria-label="Send message"
-                >
-                  <ArrowUp className="w-4 h-4" strokeWidth={2.5} />
+                  <Square className="w-4 h-4" />
                 </button>
               )}
+              
+              {/* Send/Queue button */}
+              <button
+                onClick={handleSend}
+                disabled={(!value.trim() && attachments.length === 0) || disabled}
+                className={cn(
+                  "p-2.5 rounded-xl transition-all ml-0.5",
+                  (value.trim() || attachments.length > 0) && !disabled
+                    ? isThinking 
+                      ? "bg-gradient-to-r from-purple-500 to-blue-500 text-white hover:from-purple-600 hover:to-blue-600 shadow-lg shadow-purple-500/25"
+                      : "bg-foreground text-background hover:bg-foreground/90"
+                    : "bg-muted text-muted-foreground"
+                )}
+                aria-label={isThinking ? "Queue message" : "Send message"}
+              >
+                {isThinking ? (
+                  <ListPlus className="w-4 h-4" strokeWidth={2.5} />
+                ) : (
+                  <ArrowUp className="w-4 h-4" strokeWidth={2.5} />
+                )}
+              </button>
             </div>
           </div>
         </div>
