@@ -60,17 +60,17 @@ export function ChatInput({
   const fileInputRef = useRef<HTMLInputElement>(null)
 
   const models = [
-    { id: 'claude-4', name: 'Claude 4' },
-    { id: 'claude-3.5', name: 'Claude 3.5 Sonnet' },
-    { id: 'gpt-5', name: 'GPT-5' },
-    { id: 'gemini-2', name: 'Gemini 2 Pro' },
+    { id: 'claude-4', name: 'Claude 4', color: 'bg-emerald-500' },
+    { id: 'claude-3.5', name: 'Claude 3.5 Sonnet', color: 'bg-orange-500' },
+    { id: 'gpt-5', name: 'GPT-5', color: 'bg-green-500' },
+    { id: 'gemini-2', name: 'Gemini 2 Pro', color: 'bg-blue-500' },
   ]
 
   const agents = [
-    { id: 'clawboy', name: 'ClawBoy Agent', icon: '🐾' },
-    { id: 'coder', name: 'Code Assistant', icon: '💻' },
-    { id: 'researcher', name: 'Deep Research', icon: '🔬' },
-    { id: 'writer', name: 'Writing Helper', icon: '✍️' },
+    { id: 'clawboy', name: 'ClawBoy Agent', icon: '🐾', color: 'bg-amber-500' },
+    { id: 'coder', name: 'Code Assistant', icon: '💻', color: 'bg-purple-500' },
+    { id: 'researcher', name: 'Deep Research', icon: '🔬', color: 'bg-cyan-500' },
+    { id: 'writer', name: 'Writing Helper', icon: '✍️', color: 'bg-green-500' },
   ]
 
   useEffect(() => {
@@ -189,8 +189,11 @@ export function ChatInput({
                 showModelPicker && "text-foreground"
               )}
             >
-              <div className="w-5 h-5 rounded-full bg-muted flex items-center justify-center">
-                <span className="text-[10px] font-medium text-muted-foreground">
+              <div className={cn(
+                "w-5 h-5 rounded-full flex items-center justify-center",
+                models.find(m => m.name === selectedModel)?.color || 'bg-emerald-500'
+              )}>
+                <span className="text-[10px] font-bold text-white">
                   {selectedModel.charAt(0)}
                 </span>
               </div>
@@ -216,8 +219,8 @@ export function ChatInput({
                       selectedModel === m.name && "bg-muted"
                     )}
                   >
-                    <div className="w-5 h-5 rounded-full bg-muted flex items-center justify-center">
-                      <span className="text-[10px] font-medium text-muted-foreground">{m.name.charAt(0)}</span>
+                    <div className={cn("w-5 h-5 rounded-full flex items-center justify-center", m.color)}>
+                      <span className="text-[10px] font-bold text-white">{m.name.charAt(0)}</span>
                     </div>
                     <span className="text-sm text-foreground flex-1">{m.name}</span>
                     {selectedModel === m.name && (
@@ -244,7 +247,10 @@ export function ChatInput({
                 showAgentPicker && "text-foreground"
               )}
             >
-              <div className="w-5 h-5 rounded-full bg-muted flex items-center justify-center">
+              <div className={cn(
+                "w-5 h-5 rounded-full flex items-center justify-center",
+                agents.find(a => a.name === selectedAgent)?.color || 'bg-amber-500'
+              )}>
                 <span className="text-[10px]">
                   {agents.find(a => a.name === selectedAgent)?.icon || '🐾'}
                 </span>
@@ -271,7 +277,7 @@ export function ChatInput({
                       selectedAgent === a.name && "bg-muted"
                     )}
                   >
-                    <div className="w-5 h-5 rounded-full bg-muted flex items-center justify-center">
+                    <div className={cn("w-5 h-5 rounded-full flex items-center justify-center", a.color)}>
                       <span className="text-[10px]">{a.icon}</span>
                     </div>
                     <span className="text-sm text-foreground flex-1">{a.name}</span>
