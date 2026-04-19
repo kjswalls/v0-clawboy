@@ -391,7 +391,7 @@ export function ChatInput({
             className="relative px-4 pt-3 pb-2 min-h-[44px] cursor-text"
             onClick={() => textareaRef.current?.focus()}
           >
-            <div className="relative">
+            <div className="relative pointer-events-none">
               <textarea
                 ref={textareaRef}
                 value={value}
@@ -401,7 +401,7 @@ export function ChatInput({
                 disabled={disabled}
                 rows={1}
                 className={cn(
-                  "w-full bg-transparent resize-none outline-none text-[15px]",
+                  "w-full bg-transparent resize-none outline-none text-[15px] pointer-events-auto",
                   "max-h-[120px] overflow-y-auto",
                   "placeholder:text-muted-foreground"
                 )}
@@ -409,7 +409,7 @@ export function ChatInput({
               />
               {/* Autocomplete suggestion overlay */}
               {autocomplete && value && !isThinking && (
-                <div className="absolute top-0 left-0 pointer-events-none text-[15px] leading-relaxed whitespace-pre-wrap">
+                <div className="absolute top-0 left-0 text-[15px] leading-relaxed whitespace-pre-wrap">
                   <span className="invisible">{value}</span>
                   <span className="text-muted-foreground/50">{autocomplete}</span>
                 </div>
