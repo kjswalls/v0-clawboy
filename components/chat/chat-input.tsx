@@ -319,8 +319,8 @@ export function ChatInput({
             <Wrench className="w-4 h-4" />
           </button>
           <button className="p-1.5 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary">
-          <RefreshCw className="w-4 h-4" />
-        </button>
+            <RefreshCw className="w-4 h-4" />
+          </button>
       </div>
       
       {/* Main Input Container with Avatar */}
@@ -502,6 +502,7 @@ export function ChatInput({
                 )}
               </button>
             </div>
+          </div>
           </div>
         </div>
 
