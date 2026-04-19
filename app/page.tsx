@@ -23,6 +23,7 @@ export default function Home() {
   const [isDarkMode, setIsDarkMode] = useState(true)
   const [currentAgent, setCurrentAgent] = useState('claude-sonnet')
   const [isLoading, setIsLoading] = useState(false)
+  const [isThinking, setIsThinking] = useState(false)
 
   // Get active profile
   const activeProfile = serverProfiles.find(p => p.isActive) || null
@@ -38,6 +39,7 @@ export default function Home() {
     }
     setMessages(prev => [...prev, userMessage])
     setIsLoading(true)
+    setIsThinking(true)
 
     // Simulate AI response with thinking
     setTimeout(() => {
@@ -69,8 +71,14 @@ export default function Home() {
             : m
         ))
         setIsLoading(false)
+        setIsThinking(false)
       }, 2000)
     }, 500)
+  }
+
+  const handleStop = () => {
+    setIsLoading(false)
+    setIsThinking(false)
   }
 
   const handleNewSession = () => {
@@ -145,6 +153,10 @@ export default function Home() {
         onMenuClick={() => setSidebarOpen(true)}
         onSettingsClick={() => setSettingsOpen(true)}
         isLoading={isLoading}
+        isThinking={isThinking}
+        onStop={handleStop}
+        model="Claude 4"
+        agent="ClawBoy Agent"
       />
 
       {/* Session Sidebar */}

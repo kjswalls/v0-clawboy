@@ -15,6 +15,10 @@ interface ChatScreenProps {
   onMenuClick: () => void
   onSettingsClick: () => void
   isLoading?: boolean
+  isThinking?: boolean
+  onStop?: () => void
+  model?: string
+  agent?: string
 }
 
 export function ChatScreen({ 
@@ -23,7 +27,11 @@ export function ChatScreen({
   onSend, 
   onMenuClick, 
   onSettingsClick,
-  isLoading 
+  isLoading,
+  isThinking = false,
+  onStop,
+  model = 'Claude 4',
+  agent = 'ClawBoy Agent'
 }: ChatScreenProps) {
   const scrollRef = useRef<HTMLDivElement>(null)
   const isEmpty = messages.length === 0
@@ -57,7 +65,14 @@ export function ChatScreen({
         </div>
       )}
       
-      <ChatInput onSend={onSend} disabled={isLoading} />
+      <ChatInput 
+        onSend={onSend} 
+        disabled={isLoading} 
+        isThinking={isThinking}
+        onStop={onStop}
+        model={model}
+        agent={agent}
+      />
     </div>
   )
 }
