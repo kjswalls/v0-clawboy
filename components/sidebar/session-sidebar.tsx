@@ -76,21 +76,20 @@ export function SessionSidebar({
         
         {/* New Session Button */}
         <div className="px-3 py-3">
-          <div className="relative rounded-xl p-[1px] gradient-border-animated">
-            <button
-              onClick={() => {
-                onNewSession()
-                onClose()
-              }}
-              className={cn(
-                "relative w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-[10px] font-medium text-sm transition-all",
-                "bg-sidebar text-sidebar-foreground hover:bg-sidebar-accent"
-              )}
-            >
-              <Plus className="w-4 h-4 text-primary" />
-              New Session
-            </button>
-          </div>
+          <button
+            onClick={() => {
+              onNewSession()
+              onClose()
+            }}
+            className={cn(
+              "w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm transition-all",
+              "bg-sidebar text-sidebar-foreground hover:bg-sidebar-accent",
+              "border border-purple-500/50 hover:border-purple-500"
+            )}
+          >
+            <Plus className="w-4 h-4 text-primary" />
+            New Session
+          </button>
         </div>
         
         {/* Search */}
