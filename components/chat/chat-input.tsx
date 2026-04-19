@@ -56,6 +56,8 @@ export function ChatInput({
   const [showAgentPicker, setShowAgentPicker] = useState(false)
   const [selectedModel, setSelectedModel] = useState(model)
   const [selectedAgent, setSelectedAgent] = useState(agent)
+  const [brainEnabled, setBrainEnabled] = useState(true)
+  const [toolsEnabled, setToolsEnabled] = useState(false)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -289,13 +291,24 @@ export function ChatInput({
         </div>
         <div className="flex items-center gap-1">
           <button 
-            onClick={() => {
-              setValue('/')
-              textareaRef.current?.focus()
-            }}
-            className="p-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
+            onClick={() => setBrainEnabled(!brainEnabled)}
+            className={cn(
+              "p-2 transition-colors rounded-lg hover:bg-secondary",
+              brainEnabled ? "text-primary" : "text-muted-foreground hover:text-foreground"
+            )}
+            aria-label="Toggle thinking"
           >
-            <Slash className="w-4 h-4" />
+            <Brain className="w-4 h-4" />
+          </button>
+          <button 
+            onClick={() => setToolsEnabled(!toolsEnabled)}
+            className={cn(
+              "p-2 transition-colors rounded-lg hover:bg-secondary",
+              toolsEnabled ? "text-primary" : "text-muted-foreground hover:text-foreground"
+            )}
+            aria-label="Toggle tools"
+          >
+            <Wrench className="w-4 h-4" />
           </button>
           <button className="p-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary">
             <RefreshCw className="w-4 h-4" />
@@ -423,16 +436,14 @@ export function ChatInput({
               <div className="w-px h-5 bg-border mx-1" />
               
               <button 
-                className="p-2 text-primary hover:text-primary/80 transition-colors rounded-lg hover:bg-muted/50"
-                aria-label="Think"
-              >
-                <Brain className="w-5 h-5" />
-              </button>
-              <button 
+                onClick={() => {
+                  setValue('/')
+                  textareaRef.current?.focus()
+                }}
                 className="p-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-muted/50"
-                aria-label="Tools"
+                aria-label="Commands"
               >
-                <Wrench className="w-5 h-5" />
+                <Slash className="w-5 h-5" />
               </button>
             </div>
 
