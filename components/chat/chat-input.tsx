@@ -5,7 +5,7 @@ import {
   Paperclip, 
   Brain, 
   Wrench, 
-  Circle,
+  Camera,
   Mic,
   ArrowUp,
   X,
@@ -452,9 +452,9 @@ export function ChatInput({
             <div className="flex items-center gap-0.5">
               <button 
                 className="p-1.5 text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted/50"
-                aria-label="Record"
+                aria-label="Take photo or video"
               >
-                <Circle className="w-4 h-4" />
+                <Camera className="w-4 h-4" />
               </button>
               <button 
                 className="p-1.5 text-muted-foreground hover:text-foreground transition-colors rounded-md hover:bg-muted/50"
