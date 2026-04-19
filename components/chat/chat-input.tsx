@@ -387,7 +387,10 @@ export function ChatInput({
           )}
 
           {/* Text Input Area */}
-          <div className="relative px-4 pt-3 pb-2 min-h-[44px]">
+          <div 
+            className="relative px-4 pt-3 pb-2 min-h-[44px] cursor-text"
+            onClick={() => textareaRef.current?.focus()}
+          >
             <div className="relative">
               <textarea
                 ref={textareaRef}
