@@ -12,9 +12,10 @@ import {
   Square,
   Settings2,
   RefreshCw,
-  Loader2,
   Image as ImageIcon,
-  FileText
+  FileText,
+  ChevronDown,
+  Check
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { CommandPalette } from './command-palette'
@@ -51,8 +52,26 @@ export function ChatInput({
   const [selectedCommandIndex, setSelectedCommandIndex] = useState(0)
   const [attachments, setAttachments] = useState<Attachment[]>([])
   const [autocomplete, setAutocomplete] = useState('')
+  const [showModelPicker, setShowModelPicker] = useState(false)
+  const [showAgentPicker, setShowAgentPicker] = useState(false)
+  const [selectedModel, setSelectedModel] = useState(model)
+  const [selectedAgent, setSelectedAgent] = useState(agent)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
+
+  const models = [
+    { id: 'claude-4', name: 'Claude 4', color: 'from-emerald-400 to-cyan-500' },
+    { id: 'claude-3.5', name: 'Claude 3.5 Sonnet', color: 'from-orange-400 to-amber-500' },
+    { id: 'gpt-5', name: 'GPT-5', color: 'from-green-400 to-emerald-500' },
+    { id: 'gemini-2', name: 'Gemini 2 Pro', color: 'from-blue-400 to-indigo-500' },
+  ]
+
+  const agents = [
+    { id: 'clawboy', name: 'ClawBoy Agent', icon: '🐾', color: 'from-amber-400 to-orange-500' },
+    { id: 'coder', name: 'Code Assistant', icon: '💻', color: 'from-purple-400 to-pink-500' },
+    { id: 'researcher', name: 'Deep Research', icon: '🔬', color: 'from-blue-400 to-cyan-500' },
+    { id: 'writer', name: 'Writing Helper', icon: '✍️', color: 'from-green-400 to-teal-500' },
+  ]
 
   useEffect(() => {
     if (textareaRef.current) {
@@ -142,7 +161,7 @@ export function ChatInput({
   }
 
   return (
-    <div className="relative px-4 py-3 safe-area-bottom bg-background">
+    <div className="relative px-4 pt-3 pb-6 safe-area-bottom bg-background">
       {showCommands && (
         <CommandPalette 
           query={commandQuery}
@@ -158,19 +177,120 @@ export function ChatInput({
       {/* Header Bar */}
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
-          {/* Model Indicator */}
-          <div className="flex items-center gap-1.5 px-3 py-1.5 bg-secondary rounded-full border border-border">
-            <div className="w-4 h-4 rounded-full bg-gradient-to-br from-emerald-400 to-cyan-500 flex items-center justify-center">
-              <span className="text-[8px] font-bold text-white">C</span>
-            </div>
-            <span className="text-xs font-medium text-foreground">{model}</span>
+          {/* Model Picker */}
+          <div className="relative">
+            <button
+              onClick={() => {
+                setShowModelPicker(!showModelPicker)
+                setShowAgentPicker(false)
+              }}
+              className={cn(
+                "flex items-center gap-1.5 px-3 py-1.5 bg-secondary rounded-full border border-border transition-colors hover:bg-muted",
+                showModelPicker && "ring-2 ring-primary/50"
+              )}
+            >
+              <div className={cn(
+                "w-4 h-4 rounded-full bg-gradient-to-br flex items-center justify-center",
+                models.find(m => m.name === selectedModel)?.color || 'from-emerald-400 to-cyan-500'
+              )}>
+                <span className="text-[8px] font-bold text-white">
+                  {selectedModel.charAt(0)}
+                </span>
+              </div>
+              <span className="text-xs font-medium text-foreground">{selectedModel}</span>
+              <ChevronDown className={cn(
+                "w-3 h-3 text-muted-foreground transition-transform",
+                showModelPicker && "rotate-180"
+              )} />
+            </button>
+            
+            {/* Model Dropdown */}
+            {showModelPicker && (
+              <div className="absolute top-full left-0 mt-2 w-48 bg-popover border border-border rounded-xl shadow-lg overflow-hidden z-50">
+                {models.map((m) => (
+                  <button
+                    key={m.id}
+                    onClick={() => {
+                      setSelectedModel(m.name)
+                      setShowModelPicker(false)
+                    }}
+                    className={cn(
+                      "w-full flex items-center gap-2 px-3 py-2.5 text-left hover:bg-muted transition-colors",
+                      selectedModel === m.name && "bg-muted"
+                    )}
+                  >
+                    <div className={cn(
+                      "w-5 h-5 rounded-full bg-gradient-to-br flex items-center justify-center",
+                      m.color
+                    )}>
+                      <span className="text-[10px] font-bold text-white">{m.name.charAt(0)}</span>
+                    </div>
+                    <span className="text-sm text-foreground flex-1">{m.name}</span>
+                    {selectedModel === m.name && (
+                      <Check className="w-4 h-4 text-primary" />
+                    )}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
-          {/* Agent Indicator */}
-          <div className="flex items-center gap-1.5 px-3 py-1.5 bg-secondary rounded-full border border-border">
-            <div className="w-4 h-4 rounded-full bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center">
-              <span className="text-[8px]">🐾</span>
-            </div>
-            <span className="text-xs font-medium text-foreground">{agent}</span>
+
+          {/* Agent Picker */}
+          <div className="relative">
+            <button
+              onClick={() => {
+                setShowAgentPicker(!showAgentPicker)
+                setShowModelPicker(false)
+              }}
+              className={cn(
+                "flex items-center gap-1.5 px-3 py-1.5 bg-secondary rounded-full border border-border transition-colors hover:bg-muted",
+                showAgentPicker && "ring-2 ring-primary/50"
+              )}
+            >
+              <div className={cn(
+                "w-4 h-4 rounded-full bg-gradient-to-br flex items-center justify-center",
+                agents.find(a => a.name === selectedAgent)?.color || 'from-amber-400 to-orange-500'
+              )}>
+                <span className="text-[8px]">
+                  {agents.find(a => a.name === selectedAgent)?.icon || '🐾'}
+                </span>
+              </div>
+              <span className="text-xs font-medium text-foreground">{selectedAgent}</span>
+              <ChevronDown className={cn(
+                "w-3 h-3 text-muted-foreground transition-transform",
+                showAgentPicker && "rotate-180"
+              )} />
+            </button>
+            
+            {/* Agent Dropdown */}
+            {showAgentPicker && (
+              <div className="absolute top-full left-0 mt-2 w-48 bg-popover border border-border rounded-xl shadow-lg overflow-hidden z-50">
+                {agents.map((a) => (
+                  <button
+                    key={a.id}
+                    onClick={() => {
+                      setSelectedAgent(a.name)
+                      setShowAgentPicker(false)
+                    }}
+                    className={cn(
+                      "w-full flex items-center gap-2 px-3 py-2.5 text-left hover:bg-muted transition-colors",
+                      selectedAgent === a.name && "bg-muted"
+                    )}
+                  >
+                    <div className={cn(
+                      "w-5 h-5 rounded-full bg-gradient-to-br flex items-center justify-center",
+                      a.color
+                    )}>
+                      <span className="text-[10px]">{a.icon}</span>
+                    </div>
+                    <span className="text-sm text-foreground flex-1">{a.name}</span>
+                    {selectedAgent === a.name && (
+                      <Check className="w-4 h-4 text-primary" />
+                    )}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
         <div className="flex items-center gap-1">
@@ -358,16 +478,7 @@ export function ChatInput({
         </div>
       </div>
 
-      {/* Thinking Status Bar */}
-      {isThinking && (
-        <div className="flex items-center justify-between mt-2 px-1">
-          <div className="flex items-center gap-2 text-sm text-muted-foreground">
-            <div className="w-4 h-4 rounded-full border-2 border-purple-400 border-t-transparent animate-spin" />
-            <span>Thinking...</span>
-          </div>
-          <Loader2 className="w-4 h-4 text-muted-foreground animate-spin" />
-        </div>
-      )}
+      
 
 
     </div>
