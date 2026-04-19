@@ -385,36 +385,31 @@ export function ChatInput({
           )}
 
           {/* Text Input Area */}
-          <div className="relative px-4 pt-3 pb-2">
-            {isThinking ? (
-              <p className="text-primary py-2">Working on your request ...</p>
-            ) : (
-              <div className="relative">
-                <textarea
-                  ref={textareaRef}
-                  value={value}
-                  onChange={(e) => setValue(e.target.value)}
-                  onKeyDown={handleKeyDown}
-                  placeholder="Ask anything, @models, /prompts ..."
-                  disabled={disabled || isThinking}
-                  rows={1}
-                  className={cn(
-                    "w-full bg-transparent resize-none outline-none text-[15px] placeholder:text-muted-foreground",
-                    "max-h-[120px] overflow-y-auto"
-                  )}
-                  style={{ height: 'auto', minHeight: '1.5em' }}
-                />
-                {/* Autocomplete suggestion overlay */}
-                {autocomplete && value && (
-                  <div className="absolute top-0 left-0 pointer-events-none text-[15px] leading-relaxed whitespace-pre-wrap">
-                    <span className="invisible">{value}</span>
-                    <span className="text-muted-foreground/50">{autocomplete}</span>
-                  </div>
+          <div className="relative px-4 pt-3 pb-2 min-h-[44px]">
+            <div className="relative">
+              <textarea
+                ref={textareaRef}
+                value={isThinking ? '' : value}
+                onChange={(e) => setValue(e.target.value)}
+                onKeyDown={handleKeyDown}
+                placeholder={isThinking ? "Working on your request ..." : "Ask anything, @models, /prompts ..."}
+                disabled={disabled || isThinking}
+                rows={1}
+                className={cn(
+                  "w-full bg-transparent resize-none outline-none text-[15px]",
+                  "max-h-[120px] overflow-y-auto",
+                  isThinking ? "placeholder:text-primary" : "placeholder:text-muted-foreground"
                 )}
-              </div>
-            )}
-            
-
+                style={{ height: 'auto', minHeight: '1.5em' }}
+              />
+              {/* Autocomplete suggestion overlay */}
+              {autocomplete && value && !isThinking && (
+                <div className="absolute top-0 left-0 pointer-events-none text-[15px] leading-relaxed whitespace-pre-wrap">
+                  <span className="invisible">{value}</span>
+                  <span className="text-muted-foreground/50">{autocomplete}</span>
+                </div>
+              )}
+            </div>
           </div>
 
           {/* Bottom Action Bar */}
