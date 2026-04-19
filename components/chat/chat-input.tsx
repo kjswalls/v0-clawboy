@@ -341,7 +341,7 @@ export function ChatInput({
         )}
         
         <div className={cn(
-          "relative rounded-2xl border border-border overflow-hidden transition-colors",
+          "relative rounded-2xl border border-border overflow-hidden transition-colors bg-muted/30",
           isThinking && "border-transparent",
           !isThinking && "focus-within:border-foreground/30"
         )}>
