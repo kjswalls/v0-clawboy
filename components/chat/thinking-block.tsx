@@ -12,7 +12,7 @@ interface ThinkingBlockProps {
 }
 
 export function ThinkingBlock({ thinking, isActive = false, duration }: ThinkingBlockProps) {
-  const [isExpanded, setIsExpanded] = useState(thinking.isExpanded)
+  const [isExpanded, setIsExpanded] = useState(false)
 
   return (
     <div className="group">
