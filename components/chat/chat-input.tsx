@@ -30,6 +30,7 @@ interface Attachment {
 
 interface ChatInputProps {
   onSend: (message: string, attachments?: Attachment[]) => void
+  disabled?: boolean
   isThinking?: boolean
   onStop?: () => void
   model?: string
@@ -40,6 +41,7 @@ interface ChatInputProps {
 
 export function ChatInput({ 
   onSend, 
+  disabled = false,
   isThinking = false,
   onStop,
   model = 'Claude 4',
@@ -102,7 +104,7 @@ export function ChatInput({
   }, [value])
 
   const handleSend = () => {
-    if (!value.trim() && attachments.length === 0) return
+    if ((!value.trim() && attachments.length === 0) || disabled) return
     onSend(value.trim(), attachments)
     setValue('')
     setAttachments([])
@@ -392,6 +394,7 @@ export function ChatInput({
                 onChange={(e) => setValue(e.target.value)}
                 onKeyDown={handleKeyDown}
                 placeholder={isThinking ? "Queue a follow-up message ..." : "Ask anything, @models, /prompts ..."}
+                disabled={disabled}
                 rows={1}
                 className={cn(
                   "w-full bg-transparent resize-none outline-none text-[15px]",
@@ -473,10 +476,10 @@ export function ChatInput({
               {/* Send/Queue button */}
               <button
                 onClick={handleSend}
-                disabled={!value.trim() && attachments.length === 0}
+                disabled={(!value.trim() && attachments.length === 0) || disabled}
                 className={cn(
                   "p-2.5 rounded-xl transition-all ml-0.5",
-                  (value.trim() || attachments.length > 0)
+                  (value.trim() || attachments.length > 0) && !disabled
                     ? isThinking 
                       ? "bg-gradient-to-r from-purple-500 to-blue-500 text-white hover:from-purple-600 hover:to-blue-600 shadow-lg shadow-purple-500/25"
                       : "bg-foreground text-background hover:bg-foreground/90"
