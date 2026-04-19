@@ -383,8 +383,9 @@ export function ChatInput({
                   rows={1}
                   className={cn(
                     "w-full bg-transparent resize-none outline-none text-[15px] placeholder:text-muted-foreground",
-                    "max-h-[120px] min-h-[24px] leading-relaxed"
+                    "max-h-[120px] overflow-y-auto"
                   )}
+                  style={{ height: 'auto', minHeight: '1.5em' }}
                 />
                 {/* Autocomplete suggestion overlay */}
                 {autocomplete && value && (
