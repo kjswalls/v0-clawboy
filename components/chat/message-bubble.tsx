@@ -155,10 +155,10 @@ export function MessageBubble({ message }: MessageBubbleProps) {
       {/* Main message bubble */}
       {(message.content || isStreaming) && (
         <div className={cn(
-          "max-w-[85%] rounded-2xl px-4 py-3 shadow-sm",
+          "max-w-[85%]",
           isUser 
-            ? "bg-user-bubble text-user-bubble-foreground rounded-br-md" 
-            : "bg-ai-bubble text-ai-bubble-foreground rounded-bl-md"
+            ? "bg-user-bubble text-user-bubble-foreground rounded-2xl rounded-br-md px-4 py-3" 
+            : "text-foreground"
         )}>
           {isStreaming ? (
             <TypingIndicator />

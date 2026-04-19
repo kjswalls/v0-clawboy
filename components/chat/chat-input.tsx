@@ -185,21 +185,18 @@ export function ChatInput({
                 setShowAgentPicker(false)
               }}
               className={cn(
-                "flex items-center gap-1.5 px-3 py-1.5 bg-secondary rounded-full border border-border transition-colors hover:bg-muted",
-                showModelPicker && "ring-2 ring-primary/50"
+                "flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors",
+                showModelPicker && "text-foreground"
               )}
             >
-              <div className={cn(
-                "w-4 h-4 rounded-full bg-gradient-to-br flex items-center justify-center",
-                models.find(m => m.name === selectedModel)?.color || 'from-emerald-400 to-cyan-500'
-              )}>
-                <span className="text-[8px] font-bold text-white">
+              <div className="w-5 h-5 rounded-full bg-muted flex items-center justify-center">
+                <span className="text-[10px] font-medium text-muted-foreground">
                   {selectedModel.charAt(0)}
                 </span>
               </div>
-              <span className="text-xs font-medium text-foreground">{selectedModel}</span>
+              <span className="text-sm">{selectedModel}</span>
               <ChevronDown className={cn(
-                "w-3 h-3 text-muted-foreground transition-transform",
+                "w-3.5 h-3.5 transition-transform",
                 showModelPicker && "rotate-180"
               )} />
             </button>
@@ -235,6 +232,9 @@ export function ChatInput({
             )}
           </div>
 
+          {/* Divider */}
+          <div className="w-px h-5 bg-border" />
+
           {/* Agent Picker */}
           <div className="relative">
             <button
@@ -243,21 +243,18 @@ export function ChatInput({
                 setShowModelPicker(false)
               }}
               className={cn(
-                "flex items-center gap-1.5 px-3 py-1.5 bg-secondary rounded-full border border-border transition-colors hover:bg-muted",
-                showAgentPicker && "ring-2 ring-primary/50"
+                "flex items-center gap-2 text-muted-foreground hover:text-foreground transition-colors",
+                showAgentPicker && "text-foreground"
               )}
             >
-              <div className={cn(
-                "w-4 h-4 rounded-full bg-gradient-to-br flex items-center justify-center",
-                agents.find(a => a.name === selectedAgent)?.color || 'from-amber-400 to-orange-500'
-              )}>
-                <span className="text-[8px]">
+              <div className="w-5 h-5 rounded-full bg-muted flex items-center justify-center">
+                <span className="text-[10px]">
                   {agents.find(a => a.name === selectedAgent)?.icon || '🐾'}
                 </span>
               </div>
-              <span className="text-xs font-medium text-foreground">{selectedAgent}</span>
+              <span className="text-sm">{selectedAgent}</span>
               <ChevronDown className={cn(
-                "w-3 h-3 text-muted-foreground transition-transform",
+                "w-3.5 h-3.5 transition-transform",
                 showAgentPicker && "rotate-180"
               )} />
             </button>
@@ -422,7 +419,7 @@ export function ChatInput({
               <div className="w-px h-5 bg-border mx-1" />
               
               <button 
-                className="p-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-muted/50"
+                className="p-2 text-primary hover:text-primary/80 transition-colors rounded-lg hover:bg-muted/50"
                 aria-label="Think"
               >
                 <Brain className="w-5 h-5" />
