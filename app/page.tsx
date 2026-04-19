@@ -24,6 +24,9 @@ export default function Home() {
   const [currentAgent, setCurrentAgent] = useState('claude-sonnet')
   const [isLoading, setIsLoading] = useState(false)
   const [isThinking, setIsThinking] = useState(false)
+  const [selectedModel, setSelectedModel] = useState('Claude 4')
+  const [selectedAgent, setSelectedAgent] = useState('main')
+  const [contextUsed, setContextUsed] = useState(24000)
 
   // Get active profile
   const activeProfile = serverProfiles.find(p => p.isActive) || null
@@ -155,8 +158,10 @@ export default function Home() {
         isLoading={isLoading}
         isThinking={isThinking}
         onStop={handleStop}
-        model="Claude 4"
-        agent="ClawBoy Agent"
+        model={selectedModel}
+        agent={selectedAgent}
+        contextUsed={contextUsed}
+        contextTotal={200000}
       />
 
       {/* Session Sidebar */}

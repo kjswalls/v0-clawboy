@@ -19,6 +19,8 @@ interface ChatScreenProps {
   onStop?: () => void
   model?: string
   agent?: string
+  contextUsed?: number
+  contextTotal?: number
 }
 
 export function ChatScreen({ 
@@ -31,7 +33,9 @@ export function ChatScreen({
   isThinking = false,
   onStop,
   model = 'Claude 4',
-  agent = 'ClawBoy Agent'
+  agent = 'main',
+  contextUsed = 0,
+  contextTotal = 200000,
 }: ChatScreenProps) {
   const scrollRef = useRef<HTMLDivElement>(null)
   const isEmpty = messages.length === 0
@@ -48,6 +52,10 @@ export function ChatScreen({
         onMenuClick={onMenuClick}
         onSettingsClick={onSettingsClick}
         connectionStatus={connectionStatus}
+        agent={agent}
+        model={model}
+        contextUsed={contextUsed}
+        contextTotal={contextTotal}
       />
       
       {isEmpty ? (

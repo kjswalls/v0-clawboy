@@ -8,9 +8,24 @@ interface ChatHeaderProps {
   onMenuClick: () => void
   onSettingsClick: () => void
   connectionStatus: ConnectionStatusType
+  agent?: string
+  model?: string
+  contextUsed?: number
+  contextTotal?: number
 }
 
-export function ChatHeader({ onMenuClick, onSettingsClick, connectionStatus }: ChatHeaderProps) {
+export function ChatHeader({ 
+  onMenuClick, 
+  onSettingsClick, 
+  connectionStatus,
+  agent = 'main',
+  model = 'Claude 4',
+  contextUsed = 0,
+  contextTotal = 200000,
+}: ChatHeaderProps) {
+  const contextPercentage = Math.round((contextUsed / contextTotal) * 100)
+  const formatTokens = (n: number) => n >= 1000 ? `${Math.round(n / 1000)}k` : n.toString()
+
   return (
     <header className="flex items-start justify-between px-4 py-3 safe-area-top bg-background/80 backdrop-blur-lg border-b border-border sticky top-0 z-10">
       <button
@@ -22,8 +37,13 @@ export function ChatHeader({ onMenuClick, onSettingsClick, connectionStatus }: C
       </button>
       
       <div className="flex flex-col items-center">
-        <h1 className="text-base font-semibold text-foreground">ClawBoy</h1>
-        <ConnectionStatus status={connectionStatus} />
+        <h1 className="text-base font-semibold text-foreground">{agent}</h1>
+        <div className="flex items-center gap-2">
+          <ConnectionStatus status={connectionStatus} />
+          <span className="text-xs text-muted-foreground">
+            {model} · {formatTokens(contextUsed)}/{formatTokens(contextTotal)} ({contextPercentage}%)
+          </span>
+        </div>
       </div>
       
       <button
