@@ -212,9 +212,9 @@
   animation: fade-in 0.15s ease-out;
 }
 
-/* Safe area for mobile */
+/* Safe area for mobile - adds to existing padding */
 .safe-area-bottom {
-  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
+  margin-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 .safe-area-top {
