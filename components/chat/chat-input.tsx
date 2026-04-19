@@ -346,7 +346,7 @@ export function ChatInput({
           !isThinking && "focus-within:border-foreground/30"
         )}>
           {/* Main Input Area */}
-          <div className="bg-secondary">
+          <div className="bg-secondary rounded-b-xl">
           {/* Image Attachments Preview */}
           {attachments.some(a => a.type === 'image') && (
             <div className="flex gap-2 p-3 pb-0">
