@@ -1,6 +1,6 @@
 'use client'
 
-import { useRef, useEffect } from 'react'
+import { useRef, useEffect, useState } from 'react'
 import { cn } from '@/lib/utils'
 import type { Message, ConnectionStatus } from '@/lib/types'
 import { ChatHeader } from './chat-header'
@@ -38,6 +38,8 @@ export function ChatScreen({
   contextTotal = 200000,
 }: ChatScreenProps) {
   const scrollRef = useRef<HTMLDivElement>(null)
+  const [showThinking, setShowThinking] = useState(true)
+  const [showToolCalls, setShowToolCalls] = useState(true)
   const isEmpty = messages.length === 0
 
   useEffect(() => {
@@ -73,6 +75,8 @@ export function ChatScreen({
                 message={message} 
                 isLatestAssistant={isLatestAssistant}
                 isThinking={isThinking}
+                showThinking={showThinking}
+                showToolCalls={showToolCalls}
               />
             )
           })}
@@ -89,6 +93,10 @@ export function ChatScreen({
         connectionStatus={connectionStatus}
         contextUsed={contextUsed}
         contextTotal={contextTotal}
+        showThinking={showThinking}
+        showToolCalls={showToolCalls}
+        onToggleThinking={() => setShowThinking(!showThinking)}
+        onToggleToolCalls={() => setShowToolCalls(!showToolCalls)}
       />
     </div>
   )

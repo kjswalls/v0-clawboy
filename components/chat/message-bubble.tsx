@@ -14,6 +14,8 @@ interface MessageBubbleProps {
   message: Message
   isLatestAssistant?: boolean
   isThinking?: boolean
+  showThinking?: boolean
+  showToolCalls?: boolean
 }
 
 function TypingIndicator() {
@@ -123,7 +125,7 @@ function formatTime(date: Date) {
   })
 }
 
-export function MessageBubble({ message, isLatestAssistant = false, isThinking = false }: MessageBubbleProps) {
+export function MessageBubble({ message, isLatestAssistant = false, isThinking = false, showThinking = true, showToolCalls = true }: MessageBubbleProps) {
   const [expandedImage, setExpandedImage] = useState<string | null>(null)
   const isUser = message.role === 'user'
   const isStreaming = message.isStreaming && !message.content
@@ -135,7 +137,7 @@ export function MessageBubble({ message, isLatestAssistant = false, isThinking =
       isUser ? "items-end" : "items-start"
     )}>
       {/* Thinking blocks */}
-      {message.thinking && message.thinking.length > 0 && (
+      {showThinking && message.thinking && message.thinking.length > 0 && (
         <div className="w-full max-w-[92%] space-y-2">
           {message.thinking.map((thinking) => (
             <ThinkingBlock 
@@ -148,7 +150,7 @@ export function MessageBubble({ message, isLatestAssistant = false, isThinking =
       )}
 
       {/* Tool calls */}
-      {message.toolCalls && message.toolCalls.length > 0 && (
+      {showToolCalls && message.toolCalls && message.toolCalls.length > 0 && (
         <div className="w-full max-w-[92%] space-y-2">
           {message.toolCalls.map((toolCall) => (
             <ToolCallCard key={toolCall.id} toolCall={toolCall} />

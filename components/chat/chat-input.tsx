@@ -38,6 +38,10 @@ interface ChatInputProps {
   connectionStatus?: 'connected' | 'connecting' | 'disconnected'
   contextUsed?: number
   contextTotal?: number
+  showThinking?: boolean
+  showToolCalls?: boolean
+  onToggleThinking?: () => void
+  onToggleToolCalls?: () => void
 }
 
 
@@ -52,6 +56,10 @@ export function ChatInput({
   connectionStatus = 'connected',
   contextUsed = 0,
   contextTotal = 200000,
+  showThinking = true,
+  showToolCalls = true,
+  onToggleThinking,
+  onToggleToolCalls,
 }: ChatInputProps) {
   const [value, setValue] = useState('')
   const [showCommands, setShowCommands] = useState(false)
@@ -63,8 +71,6 @@ export function ChatInput({
   const [showAgentPicker, setShowAgentPicker] = useState(false)
   const [selectedModel, setSelectedModel] = useState(model)
   const [selectedAgent, setSelectedAgent] = useState(agent)
-  const [brainEnabled, setBrainEnabled] = useState(true)
-  const [toolsEnabled, setToolsEnabled] = useState(false)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
   const fileInputRef = useRef<HTMLInputElement>(null)
 
@@ -301,26 +307,26 @@ export function ChatInput({
         {/* Right: Brain, Tools, Refresh Buttons */}
         <div className="flex items-center gap-1">
           <button 
-            onClick={() => setBrainEnabled(!brainEnabled)}
+            onClick={onToggleThinking}
             className={cn(
               "p-1.5 transition-all rounded-lg hover:bg-secondary",
-              brainEnabled 
+              showThinking 
                 ? "text-primary bg-primary/10 shadow-[0_0_10px_rgba(168,85,247,0.3)]" 
                 : "text-muted-foreground hover:text-foreground"
             )}
-            aria-label="Toggle thinking"
+            aria-label="Toggle thinking visibility"
           >
             <Brain className="w-4 h-4" />
           </button>
           <button 
-            onClick={() => setToolsEnabled(!toolsEnabled)}
+            onClick={onToggleToolCalls}
             className={cn(
               "p-1.5 transition-all rounded-lg hover:bg-secondary",
-              toolsEnabled 
+              showToolCalls 
                 ? "text-primary bg-primary/10 shadow-[0_0_10px_rgba(168,85,247,0.3)]" 
                 : "text-muted-foreground hover:text-foreground"
             )}
-            aria-label="Toggle tools"
+            aria-label="Toggle tool calls visibility"
           >
             <Wrench className="w-4 h-4" />
           </button>
