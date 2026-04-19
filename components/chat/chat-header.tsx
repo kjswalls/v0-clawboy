@@ -40,12 +40,14 @@ export function ChatHeader({
       
       <div className="flex items-center gap-2 flex-1 min-w-0">
         <h1 className="text-base font-semibold text-foreground truncate">{agent}</h1>
-        <div className="flex items-center gap-1.5 shrink-0">
+        <div className="w-px h-4 bg-border shrink-0" />
+        <div className="flex items-center shrink-0">
           <ConnectionStatus status={connectionStatus} />
-          <span className="text-xs text-muted-foreground whitespace-nowrap">
-            {model} · {formatTokens(contextUsed)}/{formatTokens(contextTotal)} ({contextPercentage}%)
-          </span>
         </div>
+        <div className="w-px h-4 bg-border shrink-0" />
+        <span className="text-xs text-muted-foreground whitespace-nowrap shrink-0">
+          {model} · {formatTokens(contextUsed)}/{formatTokens(contextTotal)} ({contextPercentage}%)
+        </span>
       </div>
       
       <button
