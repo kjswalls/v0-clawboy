@@ -26,7 +26,10 @@ export function ThinkingBlock({ thinking, isActive = false, duration }: Thinking
             isExpanded && "rotate-180"
           )} 
         />
-        <span className="text-sm text-muted-foreground">
+        <span className={cn(
+          "text-sm text-muted-foreground",
+          isActive && "animate-shimmer"
+        )}>
           {isActive ? 'Thinking...' : `Thought${duration ? ` for ${duration}` : ''}`}
         </span>
       </button>

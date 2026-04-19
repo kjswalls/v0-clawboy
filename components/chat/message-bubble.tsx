@@ -15,10 +15,10 @@ interface MessageBubbleProps {
 
 function TypingIndicator() {
   return (
-    <div className="flex items-center gap-1 px-3 py-2">
-      <div className="w-2 h-2 rounded-full bg-muted-foreground/60 animate-typing-dot" />
-      <div className="w-2 h-2 rounded-full bg-muted-foreground/60 animate-typing-dot-delay-1" />
-      <div className="w-2 h-2 rounded-full bg-muted-foreground/60 animate-typing-dot-delay-2" />
+    <div className="flex items-center gap-1 px-1 py-1">
+      <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground/50 animate-typing-dot" />
+      <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground/50 animate-typing-dot-delay-1" />
+      <div className="w-1.5 h-1.5 rounded-full bg-muted-foreground/50 animate-typing-dot-delay-2" />
     </div>
   )
 }
