@@ -1,52 +1,42 @@
 'use client'
 
 import { useState } from 'react'
-import { ChevronDown, Brain } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { ThinkingBlock as ThinkingBlockType } from '@/lib/types'
 
 interface ThinkingBlockProps {
   thinking: ThinkingBlockType
   isActive?: boolean
+  duration?: string
 }
 
-export function ThinkingBlock({ thinking, isActive = false }: ThinkingBlockProps) {
+export function ThinkingBlock({ thinking, isActive = false, duration }: ThinkingBlockProps) {
   const [isExpanded, setIsExpanded] = useState(thinking.isExpanded)
 
   return (
-    <div className="animate-slide-up">
+    <div className="group">
       <button
         onClick={() => setIsExpanded(!isExpanded)}
-        className={cn(
-          "flex items-center gap-2 px-3 py-2 rounded-lg w-full text-left transition-all duration-200",
-          "bg-thinking/10 hover:bg-thinking/20 border border-thinking/20",
-          isExpanded && "rounded-b-none border-b-0"
-        )}
+        className="flex items-center gap-2 py-1 w-full text-left"
       >
-        <div className={cn(
-          "w-5 h-5 rounded-full flex items-center justify-center",
-          "bg-thinking/20",
-          isActive && "animate-pulse-thinking"
-        )}>
-          <Brain className="w-3 h-3 text-thinking" />
-        </div>
-        <span className="text-sm font-medium text-thinking">
-          {isActive ? 'Thinking...' : 'Thought process'}
-        </span>
         <ChevronDown 
           className={cn(
-            "w-4 h-4 text-thinking/60 ml-auto transition-transform duration-200",
+            "w-4 h-4 text-muted-foreground transition-transform duration-200",
             isExpanded && "rotate-180"
           )} 
         />
+        <span className="text-sm text-muted-foreground">
+          {isActive ? 'Thinking...' : `Thought${duration ? ` for ${duration}` : ''}`}
+        </span>
       </button>
       
       <div className={cn(
         "overflow-hidden transition-all duration-200",
         isExpanded ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
       )}>
-        <div className="px-3 py-2 bg-thinking/5 border border-thinking/20 border-t-0 rounded-b-lg">
-          <p className="text-sm text-muted-foreground font-mono leading-relaxed whitespace-pre-wrap">
+        <div className="pl-6 py-2 border-l-2 border-muted-foreground/30 ml-2 mt-1">
+          <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-wrap">
             {thinking.content}
           </p>
         </div>
