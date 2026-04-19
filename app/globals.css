@@ -214,7 +214,7 @@
 
 /* Safe area for mobile */
 .safe-area-bottom {
-  padding-bottom: calc(1.5rem + env(safe-area-inset-bottom, 0px));
+  padding-bottom: calc(0.75rem + env(safe-area-inset-bottom, 0px));
 }
 
 .safe-area-top {

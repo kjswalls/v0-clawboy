@@ -206,7 +206,7 @@ export function ChatInput({
             
             {/* Model Dropdown */}
             {showModelPicker && (
-              <div className="absolute top-full left-0 mt-2 w-48 bg-popover border border-border rounded-xl shadow-lg overflow-hidden z-50">
+              <div className="absolute bottom-full left-0 mb-2 w-48 bg-popover border border-border rounded-xl shadow-lg overflow-hidden z-50">
                 {models.map((m) => (
                   <button
                     key={m.id}
@@ -264,7 +264,7 @@ export function ChatInput({
             
             {/* Agent Dropdown */}
             {showAgentPicker && (
-              <div className="absolute top-full left-0 mt-2 w-48 bg-popover border border-border rounded-xl shadow-lg overflow-hidden z-50">
+              <div className="absolute bottom-full left-0 mb-2 w-48 bg-popover border border-border rounded-xl shadow-lg overflow-hidden z-50">
                 {agents.map((a) => (
                   <button
                     key={a.id}
