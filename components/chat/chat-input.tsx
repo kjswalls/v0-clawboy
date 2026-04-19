@@ -178,18 +178,8 @@ export function ChatInput({
         />
       )}
 
-      {/* Avatar and Header Row */}
-      <div className="flex items-start gap-3 mb-3">
-        {/* Avatar Box */}
-        <div className="shrink-0 p-2 bg-secondary rounded-xl border border-border">
-          <AIAvatar 
-            state={isThinking ? 'thinking' : 'idle'} 
-            size="lg" 
-          />
-        </div>
-
-        {/* Header Bar - Single Row */}
-        <div className="flex-1 flex items-center gap-2 flex-wrap">
+      {/* Header Bar - Single Row */}
+      <div className="flex items-center gap-2 flex-wrap mb-3">
           {/* Model Picker */}
           <div className="relative">
             <button
@@ -329,16 +319,17 @@ export function ChatInput({
             <Wrench className="w-4 h-4" />
           </button>
           <button className="p-1.5 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary">
-            <RefreshCw className="w-4 h-4" />
-          </button>
-        </div>
+          <RefreshCw className="w-4 h-4" />
+        </button>
       </div>
       
-      {/* Main Input Container with Rainbow Glow */}
-      <div className={cn(
-        "relative rounded-2xl transition-all duration-300",
-        isThinking && "rainbow-glow"
-      )}>
+      {/* Main Input Container with Avatar */}
+      <div className="flex items-end gap-3">
+        {/* Input Box */}
+        <div className={cn(
+          "relative rounded-2xl transition-all duration-300 flex-1",
+          isThinking && "rainbow-glow"
+        )}>
         {/* Purple/blue glow effect (visible when thinking) */}
         {isThinking && (
           <div className="absolute -inset-[2px] rounded-2xl bg-gradient-to-r from-purple-500 via-blue-500 to-purple-500 opacity-75 blur-sm animate-rainbow-rotate" />
@@ -513,11 +504,15 @@ export function ChatInput({
             </div>
           </div>
         </div>
+
+        {/* Avatar Box */}
+        <div className="shrink-0 p-2 bg-secondary rounded-xl border border-border">
+          <AIAvatar 
+            state={isThinking ? 'thinking' : 'idle'} 
+            size="lg" 
+          />
+        </div>
       </div>
-
-      
-
-
     </div>
   )
 }
