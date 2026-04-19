@@ -1,6 +1,6 @@
 'use client'
 
-import { Menu, Settings } from 'lucide-react'
+import { Menu, Settings2 } from 'lucide-react'
 import { ConnectionStatus } from './connection-status'
 import type { ConnectionStatus as ConnectionStatusType } from '@/lib/types'
 
@@ -51,7 +51,7 @@ export function ChatHeader({
         className="p-2 -mr-2 mt-1 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
         aria-label="Settings"
       >
-        <Settings className="w-5 h-5" />
+        <Settings2 className="w-5 h-5" />
       </button>
     </header>
   )

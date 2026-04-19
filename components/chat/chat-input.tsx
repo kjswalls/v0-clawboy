@@ -10,7 +10,7 @@ import {
   ArrowUp,
   X,
   Square,
-  Settings2,
+  Slash,
   RefreshCw,
   Image as ImageIcon,
   FileText,
@@ -288,8 +288,14 @@ export function ChatInput({
           </div>
         </div>
         <div className="flex items-center gap-1">
-          <button className="p-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary">
-            <Settings2 className="w-4 h-4" />
+          <button 
+            onClick={() => {
+              setValue('/')
+              textareaRef.current?.focus()
+            }}
+            className="p-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
+          >
+            <Slash className="w-4 h-4" />
           </button>
           <button className="p-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary">
             <RefreshCw className="w-4 h-4" />
