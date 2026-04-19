@@ -75,7 +75,7 @@ export function ChatScreen({
       
       <ChatInput 
         onSend={onSend} 
-        disabled={isLoading} 
+        disabled={false} 
         isThinking={isThinking}
         onStop={onStop}
         model={model}

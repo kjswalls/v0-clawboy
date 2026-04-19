@@ -326,9 +326,9 @@ export function ChatInput({
         "relative rounded-2xl transition-all duration-300",
         isThinking && "rainbow-glow"
       )}>
-        {/* Rainbow glow effect (visible when thinking) */}
+        {/* Purple/blue glow effect (visible when thinking) */}
         {isThinking && (
-          <div className="absolute -inset-[2px] rounded-2xl bg-gradient-to-r from-pink-500 via-purple-500 via-blue-500 via-cyan-500 via-green-500 via-yellow-500 to-pink-500 opacity-75 blur-sm animate-rainbow-rotate" />
+          <div className="absolute -inset-[2px] rounded-2xl bg-gradient-to-r from-purple-500 via-blue-500 to-purple-500 opacity-75 blur-sm animate-rainbow-rotate" />
         )}
         
         <div className={cn(
