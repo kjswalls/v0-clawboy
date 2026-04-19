@@ -63,15 +63,17 @@ export function SessionSidebar({
         )}
       >
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-4 safe-area-top border-b border-sidebar-border">
-          <h2 className="text-lg font-semibold text-sidebar-foreground">Sessions</h2>
-          <button
-            onClick={onClose}
-            className="p-2 -mr-2 text-muted-foreground hover:text-sidebar-foreground rounded-lg hover:bg-sidebar-accent transition-colors"
-            aria-label="Close sidebar"
-          >
-            <X className="w-5 h-5" />
-          </button>
+        <div className="safe-area-top border-b border-sidebar-border">
+          <div className="flex items-center justify-between px-4 py-4">
+            <h2 className="text-lg font-semibold text-sidebar-foreground">Sessions</h2>
+            <button
+              onClick={onClose}
+              className="p-2 -mr-2 text-muted-foreground hover:text-sidebar-foreground rounded-lg hover:bg-sidebar-accent transition-colors"
+              aria-label="Close sidebar"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
         </div>
         
         {/* New Session Button */}

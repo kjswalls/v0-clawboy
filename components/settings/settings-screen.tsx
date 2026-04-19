@@ -81,15 +81,17 @@ export function SettingsScreen({
   return (
     <div className="fixed inset-0 bg-background z-50 flex flex-col animate-fade-in">
       {/* Header */}
-      <header className="flex items-center gap-3 px-4 py-3 safe-area-top border-b border-border">
-        <button
-          onClick={onClose}
-          className="p-2 -ml-2 text-muted-foreground hover:text-foreground rounded-lg hover:bg-secondary transition-colors"
-          aria-label="Go back"
-        >
-          <ArrowLeft className="w-5 h-5" />
-        </button>
-        <h1 className="text-lg font-semibold text-foreground">Settings</h1>
+      <header className="safe-area-top border-b border-border">
+        <div className="flex items-center gap-3 px-4 py-3">
+          <button
+            onClick={onClose}
+            className="p-2 -ml-2 text-muted-foreground hover:text-foreground rounded-lg hover:bg-secondary transition-colors"
+            aria-label="Go back"
+          >
+            <ArrowLeft className="w-5 h-5" />
+          </button>
+          <h1 className="text-lg font-semibold text-foreground">Settings</h1>
+        </div>
       </header>
       
       <div className="flex-1 overflow-y-auto scrollbar-thin">
