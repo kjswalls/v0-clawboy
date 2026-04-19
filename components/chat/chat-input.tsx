@@ -481,7 +481,7 @@ export function ChatInput({
                   className={cn(
                     "p-2.5 rounded-xl transition-all",
                     (value.trim() || attachments.length > 0) && !disabled
-                      ? "bg-gradient-to-r from-purple-500 to-blue-500 text-white hover:from-purple-600 hover:to-blue-600 shadow-lg shadow-purple-500/25"
+                      ? "bg-foreground text-background hover:bg-foreground/90"
                       : "bg-muted text-muted-foreground"
                   )}
                   aria-label="Send message"

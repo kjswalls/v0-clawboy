@@ -82,11 +82,11 @@ export function SessionSidebar({
               onClose()
             }}
             className={cn(
-              "w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm transition-colors",
-              "bg-sidebar-primary text-sidebar-primary-foreground hover:bg-sidebar-primary/90"
+              "w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm transition-all",
+              "bg-sidebar-accent text-sidebar-foreground hover:bg-sidebar-accent/80 shimmer-border"
             )}
           >
-            <Plus className="w-4 h-4" />
+            <Plus className="w-4 h-4 text-primary" />
             New Session
           </button>
         </div>
