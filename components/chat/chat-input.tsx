@@ -197,7 +197,7 @@ export function ChatInput({
                   {selectedModel.charAt(0)}
                 </span>
               </div>
-              <span className="text-sm text-foreground">{selectedModel}</span>
+              <span className="text-xs text-foreground">{selectedModel}</span>
               <ChevronDown className={cn(
                 "w-3.5 h-3.5 text-muted-foreground transition-transform",
                 showModelPicker && "rotate-180"
@@ -255,7 +255,7 @@ export function ChatInput({
                   {agents.find(a => a.name === selectedAgent)?.icon || '🐾'}
                 </span>
               </div>
-              <span className="text-sm text-foreground">{selectedAgent}</span>
+              <span className="text-xs text-foreground">{selectedAgent}</span>
               <ChevronDown className={cn(
                 "w-3.5 h-3.5 text-muted-foreground transition-transform",
                 showAgentPicker && "rotate-180"
