@@ -3,17 +3,15 @@
 import { useState, useRef, useEffect, KeyboardEvent } from 'react'
 import { 
   Plus, 
-  Sparkles, 
-  Search, 
-  Compass, 
-  Globe, 
+  Brain, 
+  Wrench, 
   Circle,
   Mic,
   ArrowUp,
   X,
   Square,
   Settings2,
-  Clock,
+  RefreshCw,
   Loader2,
   Image as ImageIcon,
   FileText
@@ -37,12 +35,7 @@ interface ChatInputProps {
   agent?: string
 }
 
-const suggestionChips = [
-  { icon: '💡', label: 'Clarify user problem', color: 'text-blue-400' },
-  { icon: '✨', label: 'Define user context', color: 'text-purple-400' },
-  { icon: '📋', label: 'Select deliverable', color: 'text-green-400' },
-  { icon: '🔧', label: 'Refine requirements', color: 'text-pink-400' },
-]
+
 
 export function ChatInput({ 
   onSend, 
@@ -148,11 +141,6 @@ export function ChatInput({
     setAttachments(prev => prev.filter(a => a.id !== id))
   }
 
-  const handleChipClick = (label: string) => {
-    setValue(label)
-    textareaRef.current?.focus()
-  }
-
   return (
     <div className="relative px-4 py-3 safe-area-bottom bg-background">
       {showCommands && (
@@ -190,7 +178,7 @@ export function ChatInput({
             <Settings2 className="w-4 h-4" />
           </button>
           <button className="p-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary">
-            <Clock className="w-4 h-4" />
+            <RefreshCw className="w-4 h-4" />
           </button>
         </div>
       </div>
@@ -288,10 +276,7 @@ export function ChatInput({
               </div>
             )}
             
-            {/* Prompt Improvement Button */}
-            <button className="absolute top-3 right-0 p-1 text-purple-400 hover:text-purple-300 transition-colors">
-              <Sparkles className="w-4 h-4" />
-            </button>
+
           </div>
 
           {/* Bottom Action Bar */}
@@ -318,21 +303,15 @@ export function ChatInput({
               
               <button 
                 className="p-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-muted/50"
-                aria-label="Search"
+                aria-label="Think"
               >
-                <Search className="w-5 h-5" />
+                <Brain className="w-5 h-5" />
               </button>
               <button 
                 className="p-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-muted/50"
-                aria-label="Deep research"
+                aria-label="Tools"
               >
-                <Compass className="w-5 h-5" />
-              </button>
-              <button 
-                className="p-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-muted/50"
-                aria-label="Experimental space"
-              >
-                <Globe className="w-5 h-5" />
+                <Wrench className="w-5 h-5" />
               </button>
             </div>
 
@@ -390,21 +369,7 @@ export function ChatInput({
         </div>
       )}
 
-      {/* Suggestion Chips */}
-      {!isThinking && !value && attachments.length === 0 && (
-        <div className="flex flex-wrap gap-2 mt-3 justify-center">
-          {suggestionChips.map((chip) => (
-            <button
-              key={chip.label}
-              onClick={() => handleChipClick(chip.label)}
-              className="flex items-center gap-1.5 px-3 py-1.5 bg-secondary border border-border rounded-full text-sm text-foreground hover:bg-muted transition-colors"
-            >
-              <span className={cn("text-xs", chip.color)}>{chip.icon}</span>
-              <span>{chip.label}</span>
-            </button>
-          ))}
-        </div>
-      )}
+
     </div>
   )
 }
