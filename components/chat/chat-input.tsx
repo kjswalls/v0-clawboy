@@ -513,7 +513,7 @@ export function ChatInput({
           </div>
 
           {/* Info Bar - inside the outer container */}
-          <div className="flex items-center justify-between px-3 py-1.5 bg-muted/30 border-t border-border/50">
+          <div className="flex items-center justify-center px-3 py-1.5 bg-muted/30 border-t border-border/50">
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
               <span className="font-medium text-foreground/80">{agent}</span>
               <div className="w-px h-3 bg-border" />
