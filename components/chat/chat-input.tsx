@@ -515,7 +515,7 @@ export function ChatInput({
           {/* Info Bar - inside the outer container */}
           <div className="flex items-center justify-center px-3 py-1.5 bg-muted/30 border-t border-border/50">
             <div className="flex items-center gap-2 text-xs text-muted-foreground">
-              <span className="font-medium text-foreground/80">{agent}</span>
+              <span className="font-medium text-foreground/80">{selectedAgent}</span>
               <div className="w-px h-3 bg-border" />
               <div className="flex items-center gap-1">
                 <div className={cn(
@@ -527,7 +527,7 @@ export function ChatInput({
                 <span>{connectionStatus === 'connected' ? 'Connected' : connectionStatus === 'connecting' ? 'Connecting' : 'Disconnected'}</span>
               </div>
               <div className="w-px h-3 bg-border" />
-              <span>{model}</span>
+              <span>{selectedModel}</span>
               <div className="w-px h-3 bg-border" />
               <span>{Math.round(contextUsed / 1000)}k/{Math.round(contextTotal / 1000)}k ({Math.round((contextUsed / contextTotal) * 100)}%)</span>
             </div>
