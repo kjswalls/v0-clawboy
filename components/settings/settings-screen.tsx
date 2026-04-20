@@ -282,10 +282,15 @@ export function SettingsScreen({
         </section>
         
         {/* App Info */}
-        <section className="px-4 pb-8">
-          <div className="text-center">
-            <p className="text-xs text-muted-foreground">ClawBoy v1.0.0</p>
-            <p className="text-xs text-muted-foreground mt-1">Built with care</p>
+        <section className="px-4 pt-8 pb-8">
+          <div className="flex flex-col items-center gap-3">
+            <button className="flex items-center gap-1.5 text-xs font-medium text-foreground px-3 py-1 border border-foreground/30 rounded-lg hover:bg-foreground/5 transition-colors">
+              Report a bug / Request a feature
+            </button>
+            <div className="text-center">
+              <p className="text-xs text-muted-foreground">ClawBoy v1.0.0</p>
+              <p className="text-xs text-muted-foreground mt-1">Built with care</p>
+            </div>
           </div>
         </section>
       </div>
