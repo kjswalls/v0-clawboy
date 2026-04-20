@@ -7,6 +7,7 @@ import type { ToolCall } from '@/lib/types'
 
 interface ToolCallCardProps {
   toolCall: ToolCall
+  showConnector?: boolean
 }
 
 const toolIcons = {
@@ -18,38 +19,56 @@ const toolIcons = {
 
 const toolLabels = {
   file_read: 'Read',
-  web_search: 'Search',
-  code_execution: 'Run code',
-  image_generation: 'Generate image',
+  web_search: 'Searched',
+  code_execution: 'Ran code',
+  image_generation: 'Generated image',
 }
 
-export function ToolCallCard({ toolCall }: ToolCallCardProps) {
+export function ToolCallCard({ toolCall, showConnector = false }: ToolCallCardProps) {
   const [isExpanded, setIsExpanded] = useState(false)
   const Icon = toolIcons[toolCall.type]
   const label = toolLabels[toolCall.type]
   const isRunning = toolCall.status === 'running' || toolCall.status === 'pending'
 
   return (
-    <div className="group">
+    <div className="group relative">
+      {/* Vertical connector line */}
+      {showConnector && (
+        <div className="absolute left-[11px] -top-2 h-2 border-l-2 border-dashed border-primary/40" />
+      )}
+      
       <button
         onClick={() => setIsExpanded(!isExpanded)}
         className="flex items-center gap-2 py-1 w-full text-left"
       >
-        {isRunning ? (
-          <Loader2 className="w-4 h-4 text-muted-foreground animate-spin" />
-        ) : (
-          <Icon className={cn(
-            "w-4 h-4 text-muted-foreground transition-colors",
-            "group-hover:text-foreground"
-          )} />
-        )}
-        <span className="text-sm text-muted-foreground">
-          {label} {toolCall.name || toolCall.input}
-        </span>
+        {/* Icon badge */}
+        <div className="relative flex items-center justify-center w-6 h-6 rounded-full bg-primary/10">
+          {isRunning ? (
+            <Loader2 className="w-3.5 h-3.5 text-primary animate-spin" />
+          ) : (
+            <Icon className="w-3.5 h-3.5 text-primary" />
+          )}
+        </div>
+        
+        <div className="flex-1 min-w-0">
+          <span className="text-sm text-muted-foreground">
+            {isRunning ? `${toolLabels[toolCall.type].replace('ed', 'ing').replace('Ran', 'Running')}...` : label}
+          </span>
+          {/* Description/name with divider */}
+          {(toolCall.name || toolCall.input) && (
+            <>
+              <span className="text-muted-foreground/40 mx-1.5">·</span>
+              <span className="text-sm text-muted-foreground/70 truncate">
+                {toolCall.name || toolCall.input}
+              </span>
+            </>
+          )}
+        </div>
+        
         {(toolCall.input || toolCall.output) && (
           <ChevronRight 
             className={cn(
-              "w-4 h-4 text-muted-foreground transition-transform duration-200",
+              "w-4 h-4 text-muted-foreground transition-transform duration-200 flex-shrink-0",
               isExpanded && "rotate-90"
             )} 
           />
@@ -61,7 +80,7 @@ export function ToolCallCard({ toolCall }: ToolCallCardProps) {
           "overflow-hidden transition-all duration-200",
           isExpanded ? "max-h-64 opacity-100" : "max-h-0 opacity-0"
         )}>
-          <div className="pl-6 py-2 border-l-2 border-muted-foreground/30 ml-2 mt-1 space-y-2">
+          <div className="pl-8 py-2 border-l-2 border-dashed border-primary/30 ml-3 mt-1 space-y-2">
             {toolCall.input && (
               <div>
                 <p className="text-xs text-muted-foreground/70 mb-1">Input</p>

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ChevronRight } from 'lucide-react'
+import { ChevronRight, Brain } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { ThinkingBlock as ThinkingBlockType } from '@/lib/types'
 
@@ -9,36 +9,58 @@ interface ThinkingBlockProps {
   thinking: ThinkingBlockType
   isActive?: boolean
   duration?: string
+  showConnector?: boolean
 }
 
-export function ThinkingBlock({ thinking, isActive = false, duration }: ThinkingBlockProps) {
+export function ThinkingBlock({ thinking, isActive = false, duration, showConnector = false }: ThinkingBlockProps) {
   const [isExpanded, setIsExpanded] = useState(false)
 
   return (
-    <div className="group">
+    <div className="group relative">
+      {/* Vertical connector line */}
+      {showConnector && (
+        <div className="absolute left-[11px] -top-2 h-2 border-l-2 border-dashed border-primary/40" />
+      )}
+      
       <button
         onClick={() => setIsExpanded(!isExpanded)}
         className="flex items-center gap-2 py-1 w-full text-left"
       >
+        {/* Icon badge */}
+        <div className="relative flex items-center justify-center w-6 h-6 rounded-full bg-primary/10">
+          <Brain className={cn(
+            "w-3.5 h-3.5 text-primary",
+            isActive && "animate-pulse"
+          )} />
+        </div>
+        
+        <span className={cn(
+          "text-sm text-muted-foreground flex-1",
+          isActive && "animate-shimmer"
+        )}>
+          {isActive ? 'Thinking...' : 'Thought'}
+        </span>
+        
+        {/* Duration badge */}
+        {!isActive && duration && (
+          <span className="text-xs text-muted-foreground/60 mr-1">
+            {duration}
+          </span>
+        )}
+        
         <ChevronRight 
           className={cn(
             "w-4 h-4 text-muted-foreground transition-transform duration-200",
             isExpanded && "rotate-90"
           )} 
         />
-        <span className={cn(
-          "text-sm text-muted-foreground",
-          isActive && "animate-shimmer"
-        )}>
-          {isActive ? 'Thinking...' : `Thought${duration ? ` for ${duration}` : ''}`}
-        </span>
       </button>
       
       <div className={cn(
         "overflow-hidden transition-all duration-200",
         isExpanded ? "max-h-96 opacity-100" : "max-h-0 opacity-0"
       )}>
-        <div className="pl-6 py-2 border-l-2 border-muted-foreground/30 ml-2 mt-1">
+        <div className="pl-8 py-2 border-l-2 border-dashed border-primary/30 ml-3 mt-1">
           <p className="text-sm text-muted-foreground leading-relaxed whitespace-pre-wrap">
             {thinking.content}
           </p>
