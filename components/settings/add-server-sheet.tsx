@@ -140,7 +140,7 @@ export function AddServerSheet({ isOpen, onClose, onSave, editingProfile }: AddS
             <ArrowLeft className="w-5 h-5" />
           </button>
           
-          <h1 className="text-base font-semibold text-foreground">
+          <h1 className="text-sm font-medium text-foreground">
             {editingProfile ? 'Edit Connection' : 'New Connection'}
           </h1>
           
