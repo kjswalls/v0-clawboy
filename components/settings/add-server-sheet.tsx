@@ -146,7 +146,7 @@ export function AddServerSheet({ isOpen, onClose, onSave, editingProfile }: AddS
           
           <button
             onClick={handleClear}
-            className="text-sm text-primary hover:text-primary/80 transition-colors"
+            className="flex items-center text-xs font-medium text-foreground px-3 py-1 border border-foreground/30 rounded-lg hover:bg-foreground/5 transition-colors"
           >
             Clear
           </button>
