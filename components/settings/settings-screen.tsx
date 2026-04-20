@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowLeft, Server, Moon, Sun, Bot, Smartphone, Plus, Trash2, Check, ChevronRight, ScrollText, Settings, Cog } from 'lucide-react'
+import { ArrowLeft, Server, Moon, Sun, Bot, Smartphone, Plus, Trash2, Check, ChevronRight, ScrollText, Settings } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { ServerProfile, ConnectionStatus } from '@/lib/types'
 import { AddServerSheet } from './add-server-sheet'
@@ -141,6 +141,10 @@ export function SettingsScreen({
                     Gateway Logs
                   </button>
                   <button
+                    onClick={() => {
+                      setEditingProfile(activeProfile)
+                      setShowAddProfile(true)
+                    }}
                     className="flex-1 flex items-center justify-center gap-2 px-3 py-2 text-sm font-medium rounded-lg bg-secondary hover:bg-muted transition-colors text-foreground"
                   >
                     <Settings className="w-4 h-4" />
@@ -185,7 +189,7 @@ export function SettingsScreen({
                       className="p-2 text-muted-foreground hover:text-foreground rounded-lg hover:bg-secondary transition-colors"
                       aria-label="Configure profile"
                     >
-                      <Cog className="w-4 h-4" />
+                      <Settings className="w-4 h-4" />
                     </button>
                     <button
                       onClick={(e) => {
