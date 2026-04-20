@@ -337,16 +337,14 @@ export function AddServerSheet({ isOpen, onClose, onSave, editingProfile }: AddS
 
         {/* Footer */}
         <div className="border-t border-border bg-card/50 px-4 py-4 safe-area-bottom">
-          <div className="flex items-center justify-between">
-            {editingProfile ? (
+          <div className="flex items-center justify-end gap-2">
+            {editingProfile && (
               <button
                 className="flex items-center gap-1.5 text-xs font-medium text-destructive px-3 py-1.5 bg-secondary rounded-lg border border-border hover:bg-destructive/5 transition-colors"
               >
                 <LogOut className="w-3 h-3" />
                 Disconnect
               </button>
-            ) : (
-              <div />
             )}
             <button
               onClick={handleSave}
