@@ -183,9 +183,9 @@ export function SettingsScreen({
               >
                 <div className={cn(
                   "w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0",
-                  profile.isActive ? "border-primary bg-primary" : "border-muted-foreground/30"
+                  profile.isActive ? "border-foreground bg-foreground" : "border-muted-foreground/30"
                 )}>
-                  {profile.isActive && <Check className="w-2.5 h-2.5 text-primary-foreground" />}
+                  {profile.isActive && <Check className="w-2.5 h-2.5 text-background" />}
                 </div>
                 <div className="flex-1 text-left min-w-0">
                   <div className="flex items-center gap-2">
@@ -224,18 +224,19 @@ export function SettingsScreen({
               </div>
             ))}
             
-            {/* Add Profile Button */}
-            <button
-              onClick={() => {
-                setEditingProfile(null)
-                setShowAddProfile(true)
-              }}
-              className="w-full flex items-center gap-2.5 px-3 py-2.5 hover:bg-secondary/50 transition-colors rounded-b-xl"
-            >
-              <Plus className="w-4 h-4 text-primary" />
-              <span className="text-sm font-medium text-primary">Add server profile</span>
-            </button>
-          </div>
+            </div>
+          
+          {/* Add Profile Button */}
+          <button
+            onClick={() => {
+              setEditingProfile(null)
+              setShowAddProfile(true)
+            }}
+            className="mt-3 flex items-center gap-1.5 text-xs font-medium text-foreground px-3 py-1 border border-foreground/30 rounded-lg hover:bg-foreground/5 transition-colors"
+          >
+            <Plus className="w-3 h-3 text-primary" />
+            Add server profile
+          </button>
         </section>
         
         {/* General Section */}
