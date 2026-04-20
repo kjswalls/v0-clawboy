@@ -116,14 +116,17 @@ export function SettingsScreen({
         {/* Active Connection Card */}
         {activeProfile && (
           <div className="px-4 pt-4">
-            <div className="bg-card rounded-xl border border-border p-4">
+            <div className="bg-card rounded-xl border border-border px-3 py-2.5">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-lg bg-secondary flex items-center justify-center">
                   <Server className="w-4 h-4 text-muted-foreground" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-foreground">{activeProfile.name}</p>
-                  <p className="text-xs text-muted-foreground truncate">{activeProfile.url}</p>
+                  <p className="text-xs text-muted-foreground truncate flex items-center gap-1">
+                    <Wifi className="w-3 h-3 shrink-0" />
+                    {activeProfile.url}
+                  </p>
                 </div>
               </div>
               
