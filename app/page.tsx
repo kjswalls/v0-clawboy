@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { useTheme } from 'next-themes'
 import { ChatScreen } from '@/components/chat/chat-screen'
 import { SessionSidebar } from '@/components/sidebar/session-sidebar'
 import { SettingsScreen } from '@/components/settings/settings-screen'
@@ -12,6 +13,8 @@ import {
 import type { Message, Session, ServerProfile, ConnectionStatus } from '@/lib/types'
 
 export default function Home() {
+  const { theme, setTheme } = useTheme()
+  
   // State management
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
@@ -20,7 +23,6 @@ export default function Home() {
   const [messages, setMessages] = useState<Message[]>(demoMessages)
   const [serverProfiles, setServerProfiles] = useState<ServerProfile[]>(demoServerProfiles)
   const [connectionStatus] = useState<ConnectionStatus>('connected')
-  const [isDarkMode, setIsDarkMode] = useState(true)
   const [isLoading, setIsLoading] = useState(false)
   const [isThinking, setIsThinking] = useState(false)
   const [selectedModel, setSelectedModel] = useState('Claude 4')
@@ -183,8 +185,8 @@ export default function Home() {
         serverProfiles={serverProfiles}
         activeProfile={activeProfile}
         connectionStatus={connectionStatus}
-        isDarkMode={isDarkMode}
-        onToggleTheme={() => setIsDarkMode(!isDarkMode)}
+        isDarkMode={theme === 'dark'}
+        onToggleTheme={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
         onSelectProfile={handleSelectProfile}
         onAddProfile={handleAddProfile}
         onDeleteProfile={handleDeleteProfile}
