@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ChevronDown, FileText, Search, Code, Image, Loader2 } from 'lucide-react'
+import { ChevronRight, FileText, Search, Code, Image, Loader2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { ToolCall } from '@/lib/types'
 
@@ -47,10 +47,10 @@ export function ToolCallCard({ toolCall }: ToolCallCardProps) {
           {label} {toolCall.name || toolCall.input}
         </span>
         {(toolCall.input || toolCall.output) && (
-          <ChevronDown 
+          <ChevronRight 
             className={cn(
               "w-4 h-4 text-muted-foreground transition-transform duration-200",
-              isExpanded && "rotate-180"
+              isExpanded && "rotate-90"
             )} 
           />
         )}

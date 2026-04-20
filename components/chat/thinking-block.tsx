@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { ChevronRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { ThinkingBlock as ThinkingBlockType } from '@/lib/types'
 
@@ -20,10 +20,10 @@ export function ThinkingBlock({ thinking, isActive = false, duration }: Thinking
         onClick={() => setIsExpanded(!isExpanded)}
         className="flex items-center gap-2 py-1 w-full text-left"
       >
-        <ChevronDown 
+        <ChevronRight 
           className={cn(
             "w-4 h-4 text-muted-foreground transition-transform duration-200",
-            isExpanded && "rotate-180"
+            isExpanded && "rotate-90"
           )} 
         />
         <span className={cn(
