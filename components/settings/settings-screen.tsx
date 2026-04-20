@@ -75,16 +75,16 @@ export function SettingsScreen({
     <div className="fixed inset-0 bg-background z-50 flex flex-col animate-fade-in">
       {/* Header */}
       <header className="safe-area-top border-b border-border">
-        <div className="flex items-center justify-between px-4 py-3">
+        <div className="flex items-center justify-between px-4 py-2">
           <button
             onClick={onClose}
-            className="p-2 -ml-2 text-muted-foreground hover:text-foreground rounded-lg hover:bg-secondary transition-colors"
+            className="p-1.5 -ml-1.5 text-muted-foreground hover:text-foreground rounded-lg hover:bg-secondary transition-colors"
             aria-label="Go back"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft className="w-4 h-4" />
           </button>
           <h1 className="text-sm font-medium text-foreground">Settings</h1>
-          <div className="w-9" /> {/* Spacer for centering */}
+          <div className="w-7" /> {/* Spacer for centering */}
         </div>
       </header>
       

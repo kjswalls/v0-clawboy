@@ -132,12 +132,12 @@ export function AddServerSheet({ isOpen, onClose, onSave, editingProfile }: AddS
       {/* Sheet */}
       <div className="relative mt-auto h-full bg-background flex flex-col animate-in slide-in-from-bottom duration-300">
         {/* Header */}
-        <div className="flex items-center justify-between px-4 py-4 border-b border-border">
+        <div className="flex items-center justify-between px-4 py-2 border-b border-border">
           <button
             onClick={handleCancel}
-            className="p-2 -ml-2 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
+            className="p-1.5 -ml-1.5 text-muted-foreground hover:text-foreground transition-colors rounded-lg hover:bg-secondary"
           >
-            <ArrowLeft className="w-5 h-5" />
+            <ArrowLeft className="w-4 h-4" />
           </button>
           
           <h1 className="text-sm font-medium text-foreground">
