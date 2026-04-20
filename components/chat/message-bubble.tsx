@@ -146,25 +146,35 @@ export function MessageBubble({ message, isLatestAssistant = false, isThinking =
       "flex flex-col gap-2 animate-slide-up",
       isUser ? "items-end" : "items-start"
     )}>
-      {/* Thinking blocks */}
-      {showThinking && message.thinking && message.thinking.length > 0 && (
-        <div className="w-full max-w-[92%] space-y-2">
-          {message.thinking.map((thinking) => (
-            <ThinkingBlock 
-              key={thinking.id} 
-              thinking={thinking} 
-              isActive={message.isStreaming}
-            />
-          ))}
-        </div>
-      )}
-
-      {/* Tool calls */}
-      {showToolCalls && message.toolCalls && message.toolCalls.length > 0 && (
-        <div className="w-full max-w-[92%] space-y-2">
-          {message.toolCalls.map((toolCall) => (
-            <ToolCallCard key={toolCall.id} toolCall={toolCall} />
-          ))}
+      {/* Internal blocks (thinking + tool calls) with connectors */}
+      {((showThinking && message.thinking && message.thinking.length > 0) || 
+        (showToolCalls && message.toolCalls && message.toolCalls.length > 0)) && (
+        <div className="w-full max-w-[92%] space-y-1">
+          {/* Thinking blocks */}
+          {showThinking && message.thinking && message.thinking.map((thinking, index) => {
+            const hasThinkingBefore = index > 0
+            return (
+              <ThinkingBlock 
+                key={thinking.id} 
+                thinking={thinking} 
+                isActive={message.isStreaming && index === message.thinking!.length - 1}
+                showConnector={hasThinkingBefore}
+                duration={thinking.duration}
+              />
+            )
+          })}
+          
+          {/* Tool calls */}
+          {showToolCalls && message.toolCalls && message.toolCalls.map((toolCall, index) => {
+            const hasBlockBefore = (showThinking && message.thinking && message.thinking.length > 0) || index > 0
+            return (
+              <ToolCallCard 
+                key={toolCall.id} 
+                toolCall={toolCall} 
+                showConnector={hasBlockBefore}
+              />
+            )
+          })}
         </div>
       )}
 

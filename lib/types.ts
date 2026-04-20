@@ -15,6 +15,7 @@ export interface ThinkingBlock {
   id: string
   content: string
   isExpanded: boolean
+  duration?: string
 }
 
 export interface Message {
