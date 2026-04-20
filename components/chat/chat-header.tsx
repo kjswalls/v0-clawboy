@@ -1,6 +1,5 @@
 'use client'
 
-import Image from 'next/image'
 import { Menu, Settings2 } from 'lucide-react'
 
 interface ChatHeaderProps {
@@ -24,17 +23,6 @@ export function ChatHeader({
         >
           <Menu className="w-5 h-5" />
         </button>
-        
-        {/* Center Logo */}
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
-          <Image 
-            src="/images/logo.svg" 
-            alt="Logo" 
-            width={36} 
-            height={36}
-            className="object-contain"
-          />
-        </div>
         
         <button
           onClick={onSettingsClick}
