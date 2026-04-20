@@ -82,14 +82,20 @@ export function ChatScreen({
     prevMessageCountRef.current = messages.length
   }, [messages, scrollToBottom, userHasScrolledUp])
 
-  // Auto-scroll during streaming if user hasn't scrolled up
+  // Auto-scroll during streaming if user hasn't scrolled up, show indicator if they have
   useEffect(() => {
-    if (scrollRef.current && !userHasScrolledUp) {
+    if (scrollRef.current) {
       const currentScrollHeight = scrollRef.current.scrollHeight
       
-      // If content height changed (streaming new content), auto-scroll
+      // Content height changed (streaming new content)
       if (currentScrollHeight > prevScrollHeightRef.current) {
-        scrollRef.current.scrollTop = scrollRef.current.scrollHeight
+        if (userHasScrolledUp) {
+          // User is scrolled up - show new messages indicator
+          setHasNewMessages(true)
+        } else {
+          // User is at bottom - auto-scroll
+          scrollRef.current.scrollTop = scrollRef.current.scrollHeight
+        }
       }
       
       prevScrollHeightRef.current = currentScrollHeight
