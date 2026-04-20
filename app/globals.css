@@ -3,7 +3,7 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ClawBoy - Pure black background with gray inputs and purple accent */
+/* ClawBoy - Pure black background with gray inputs and dreamy purple-blue accent */
 :root {
   --background: #000000;
   --foreground: #fafafa;
@@ -11,42 +11,42 @@
   --card-foreground: #fafafa;
   --popover: #1a1a1a;
   --popover-foreground: #fafafa;
-  --primary: #a855f7;
+  --primary: #a78bfa;
   --primary-foreground: #fafafa;
   --secondary: #262626;
   --secondary-foreground: #fafafa;
   --muted: #333333;
   --muted-foreground: #737373;
-  --accent: #a855f7;
+  --accent: #a78bfa;
   --accent-foreground: #fafafa;
   --destructive: #dc2626;
   --destructive-foreground: #fafafa;
   --border: #333333;
   --input: #262626;
-  --ring: #a855f7;
-  --chart-1: #a855f7;
-  --chart-2: #22d3ee;
-  --chart-3: #8b5cf6;
+  --ring: #a78bfa;
+  --chart-1: #a78bfa;
+  --chart-2: #7dd3fc;
+  --chart-3: #818cf8;
   --chart-4: #4ade80;
   --chart-5: #f97316;
   --radius: 0.75rem;
   --sidebar: #0a0a0a;
   --sidebar-foreground: #fafafa;
-  --sidebar-primary: #a855f7;
+  --sidebar-primary: #a78bfa;
   --sidebar-primary-foreground: #fafafa;
   --sidebar-accent: #262626;
   --sidebar-accent-foreground: #fafafa;
   --sidebar-border: #333333;
-  --sidebar-ring: #a855f7;
+  --sidebar-ring: #a78bfa;
   
   /* Custom ClawBoy tokens */
   --user-bubble: #333333;
   --user-bubble-foreground: #fafafa;
   --ai-bubble: transparent;
   --ai-bubble-foreground: #fafafa;
-  --thinking: #a855f7;
+  --thinking: #818cf8;
   --thinking-foreground: #fafafa;
-  --tool: #a855f7;
+  --tool: #a78bfa;
   --tool-foreground: #fafafa;
   --success: #22c55e;
   --success-foreground: #000000;
@@ -61,41 +61,41 @@
   --card-foreground: #fafafa;
   --popover: #1a1a1a;
   --popover-foreground: #fafafa;
-  --primary: #a855f7;
+  --primary: #a78bfa;
   --primary-foreground: #fafafa;
   --secondary: #262626;
   --secondary-foreground: #fafafa;
   --muted: #333333;
   --muted-foreground: #737373;
-  --accent: #a855f7;
+  --accent: #a78bfa;
   --accent-foreground: #fafafa;
   --destructive: #dc2626;
   --destructive-foreground: #fafafa;
   --border: #333333;
   --input: #262626;
-  --ring: #a855f7;
-  --chart-1: #a855f7;
-  --chart-2: #22d3ee;
-  --chart-3: #8b5cf6;
+  --ring: #a78bfa;
+  --chart-1: #a78bfa;
+  --chart-2: #7dd3fc;
+  --chart-3: #818cf8;
   --chart-4: #4ade80;
   --chart-5: #f97316;
   --sidebar: #0a0a0a;
   --sidebar-foreground: #fafafa;
-  --sidebar-primary: #a855f7;
+  --sidebar-primary: #a78bfa;
   --sidebar-primary-foreground: #fafafa;
   --sidebar-accent: #262626;
   --sidebar-accent-foreground: #fafafa;
   --sidebar-border: #333333;
-  --sidebar-ring: #a855f7;
+  --sidebar-ring: #a78bfa;
   
   /* Custom ClawBoy tokens */
   --user-bubble: #333333;
   --user-bubble-foreground: #fafafa;
   --ai-bubble: transparent;
   --ai-bubble-foreground: #fafafa;
-  --thinking: #a855f7;
+  --thinking: #818cf8;
   --thinking-foreground: #fafafa;
-  --tool: #a855f7;
+  --tool: #a78bfa;
   --tool-foreground: #fafafa;
   --success: #22c55e;
   --success-foreground: #000000;
@@ -301,13 +301,13 @@
   border-radius: 1rem;
   background: linear-gradient(
     90deg,
-    #a855f7,
-    #8b5cf6,
-    #6366f1,
-    #3b82f6,
-    #6366f1,
-    #8b5cf6,
-    #a855f7
+    #a78bfa,
+    #818cf8,
+    #7dd3fc,
+    #93c5fd,
+    #7dd3fc,
+    #818cf8,
+    #a78bfa
   );
   background-size: 200% 100%;
   animation: rainbow-rotate 3s linear infinite, rainbow-pulse 2s ease-in-out infinite;
@@ -336,13 +336,13 @@
   inset: -50%;
   background: conic-gradient(
     from 0deg,
-    #a855f7,
-    #8b5cf6,
-    #6366f1,
-    #3b82f6,
-    #6366f1,
-    #8b5cf6,
-    #a855f7
+    #a78bfa,
+    #818cf8,
+    #7dd3fc,
+    #93c5fd,
+    #7dd3fc,
+    #818cf8,
+    #a78bfa
   );
   animation: spin-gradient 4s linear infinite;
 }
