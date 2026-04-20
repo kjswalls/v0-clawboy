@@ -232,7 +232,7 @@ export function SettingsScreen({
               setEditingProfile(null)
               setShowAddProfile(true)
             }}
-            className="mt-3 flex items-center gap-1.5 text-xs font-medium text-foreground px-3 py-1 border border-foreground/30 rounded-lg hover:bg-foreground/5 transition-colors"
+            className="mt-3 flex items-center gap-1.5 text-xs font-medium text-foreground px-3 py-1.5 bg-secondary rounded-lg border border-border hover:bg-muted transition-colors"
           >
             <Plus className="w-3 h-3 text-primary" />
             Add server profile
