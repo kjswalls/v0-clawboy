@@ -1,6 +1,6 @@
 'use client'
 
-import { X, Plus, Search } from 'lucide-react'
+import { X, Plus, Search, ChevronRight, ChevronDown, MessageSquare, Home, FolderOpen, Sparkles } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Session } from '@/lib/types'
 import { SessionItem } from './session-item'
@@ -30,6 +30,8 @@ export function SessionSidebar({
   onRenameSession,
 }: SessionSidebarProps) {
   const [searchQuery, setSearchQuery] = useState('')
+  const [favoritesExpanded, setFavoritesExpanded] = useState(false)
+  const [recentsExpanded, setRecentsExpanded] = useState(true)
   
   const pinnedSessions = sessions.filter(s => s.isPinned)
   const unpinnedSessions = sessions.filter(s => !s.isPinned)
@@ -49,7 +51,7 @@ export function SessionSidebar({
       {/* Backdrop */}
       <div 
         className={cn(
-          "fixed inset-0 bg-background/80 backdrop-blur-sm z-40 transition-opacity",
+          "fixed inset-0 bg-black/60 backdrop-blur-sm z-40 transition-opacity duration-300",
           isOpen ? "opacity-100" : "opacity-0 pointer-events-none"
         )}
         onClick={onClose}
@@ -58,17 +60,23 @@ export function SessionSidebar({
       {/* Sidebar */}
       <div 
         className={cn(
-          "fixed inset-y-0 left-0 w-80 max-w-[85vw] bg-sidebar z-50 flex flex-col transition-transform duration-300 ease-out shadow-2xl",
+          "fixed inset-y-0 left-0 w-[280px] max-w-[85vw] bg-card z-50 flex flex-col transition-transform duration-300 ease-out",
           isOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
         {/* Header */}
-        <div className="safe-area-top border-b border-sidebar-border">
-          <div className="flex items-center justify-between px-4 py-4">
-            <h2 className="text-lg font-semibold text-sidebar-foreground">Sessions</h2>
+        <div className="safe-area-top">
+          <div className="flex items-center justify-between px-4 py-3">
+            <div className="flex items-center gap-2">
+              <div className="w-7 h-7 rounded-full bg-gradient-to-br from-violet-400 to-sky-400 flex items-center justify-center">
+                <Sparkles className="w-3.5 h-3.5 text-white" />
+              </div>
+              <span className="text-sm font-medium text-foreground">ClawBoy</span>
+              <ChevronDown className="w-3.5 h-3.5 text-muted-foreground" />
+            </div>
             <button
               onClick={onClose}
-              className="p-2 -mr-2 text-muted-foreground hover:text-sidebar-foreground rounded-lg hover:bg-sidebar-accent transition-colors"
+              className="p-1.5 text-muted-foreground hover:text-foreground rounded-lg hover:bg-secondary transition-colors"
               aria-label="Close sidebar"
             >
               <X className="w-5 h-5" />
@@ -76,87 +84,111 @@ export function SessionSidebar({
           </div>
         </div>
         
-        {/* New Session Button */}
-        <div className="px-3 py-3">
+        {/* New Chat Button */}
+        <div className="px-3 pb-3">
           <button
             onClick={() => {
               onNewSession()
               onClose()
             }}
-            className={cn(
-              "w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl font-medium text-sm transition-all",
-              "bg-sidebar text-sidebar-foreground hover:bg-sidebar-accent",
-              "border border-purple-500/50 hover:border-purple-500"
-            )}
+            className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg bg-secondary hover:bg-muted text-foreground text-sm font-medium transition-colors"
           >
-            <Plus className="w-4 h-4 text-primary" />
-            New Session
+            <span>New Chat</span>
+            <ChevronDown className="w-4 h-4 text-muted-foreground" />
           </button>
         </div>
         
-        {/* Search */}
-        <div className="px-3 pb-2">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search sessions..."
-              className="w-full bg-sidebar-accent/50 border border-sidebar-border rounded-lg pl-9 pr-3 py-2 text-sm placeholder:text-muted-foreground outline-none focus:border-sidebar-ring transition-colors"
-            />
-          </div>
-        </div>
+        {/* Navigation Items */}
+        <nav className="px-3 space-y-0.5">
+          <button className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors text-sm">
+            <Search className="w-4 h-4" />
+            Search
+          </button>
+          <button className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors text-sm">
+            <Home className="w-4 h-4" />
+            Home
+          </button>
+          <button className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors text-sm">
+            <FolderOpen className="w-4 h-4" />
+            Projects
+          </button>
+          <button className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors text-sm">
+            <MessageSquare className="w-4 h-4" />
+            Chats
+          </button>
+        </nav>
+        
+        {/* Divider */}
+        <div className="my-3 mx-3 h-px bg-border" />
         
         {/* Sessions List */}
         <div className="flex-1 overflow-y-auto px-3 pb-4 scrollbar-thin">
-          {/* Pinned Section */}
-          {filteredPinned.length > 0 && (
-            <div className="mb-4">
-              <h3 className="text-xs font-medium text-muted-foreground uppercase tracking-wider px-3 py-2">
-                Pinned
-              </h3>
-              <div className="space-y-1">
-                {filteredPinned.map(session => (
-                  <SessionItem
-                    key={session.id}
-                    session={session}
-                    isActive={session.id === activeSessionId}
-                    onSelect={() => {
-                      onSelectSession(session.id)
-                      onClose()
-                    }}
-                    onPin={() => onPinSession(session.id)}
-                    onDelete={() => onDeleteSession(session.id)}
-                    onRename={(title) => onRenameSession(session.id, title)}
-                  />
-                ))}
-              </div>
+          {/* Favorites/Pinned Section */}
+          <button 
+            onClick={() => setFavoritesExpanded(!favoritesExpanded)}
+            className="w-full flex items-center justify-between px-3 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <span>Favorites</span>
+            <ChevronRight className={cn(
+              "w-4 h-4 transition-transform duration-200",
+              favoritesExpanded && "rotate-90"
+            )} />
+          </button>
+          
+          {favoritesExpanded && filteredPinned.length > 0 && (
+            <div className="space-y-0.5 mb-2 animate-in slide-in-from-top-2 duration-200">
+              {filteredPinned.map(session => (
+                <SessionItem
+                  key={session.id}
+                  session={session}
+                  isActive={session.id === activeSessionId}
+                  onSelect={() => {
+                    onSelectSession(session.id)
+                    onClose()
+                  }}
+                  onPin={() => onPinSession(session.id)}
+                  onDelete={() => onDeleteSession(session.id)}
+                  onRename={(title) => onRenameSession(session.id, title)}
+                />
+              ))}
             </div>
           )}
           
-          {/* Recent Section */}
-          {filteredUnpinned.length > 0 && (
-            <div>
-              <h3 className="text-xs font-medium text-muted-foreground uppercase tracking-wider px-3 py-2">
-                Recent
-              </h3>
-              <div className="space-y-1">
-                {filteredUnpinned.map(session => (
-                  <SessionItem
-                    key={session.id}
-                    session={session}
-                    isActive={session.id === activeSessionId}
-                    onSelect={() => {
-                      onSelectSession(session.id)
-                      onClose()
-                    }}
-                    onPin={() => onPinSession(session.id)}
-                    onDelete={() => onDeleteSession(session.id)}
-                    onRename={(title) => onRenameSession(session.id, title)}
-                  />
-                ))}
-              </div>
+          {/* Recent Chats Section */}
+          <button 
+            onClick={() => setRecentsExpanded(!recentsExpanded)}
+            className="w-full flex items-center justify-between px-3 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+          >
+            <span>Recent Chats</span>
+            <ChevronDown className={cn(
+              "w-4 h-4 transition-transform duration-200",
+              !recentsExpanded && "-rotate-90"
+            )} />
+          </button>
+          
+          {recentsExpanded && (
+            <div className="space-y-0.5 animate-in slide-in-from-top-2 duration-200">
+              {filteredUnpinned.map(session => (
+                <SessionItem
+                  key={session.id}
+                  session={session}
+                  isActive={session.id === activeSessionId}
+                  onSelect={() => {
+                    onSelectSession(session.id)
+                    onClose()
+                  }}
+                  onPin={() => onPinSession(session.id)}
+                  onDelete={() => onDeleteSession(session.id)}
+                  onRename={(title) => onRenameSession(session.id, title)}
+                />
+              ))}
+              
+              {filteredUnpinned.length > 5 && (
+                <button className="w-full flex items-center gap-3 px-3 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
+                  <span className="text-muted-foreground">...</span>
+                  More
+                </button>
+              )}
             </div>
           )}
           
