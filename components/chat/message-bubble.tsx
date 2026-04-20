@@ -159,6 +159,7 @@ export function MessageBubble({ message, isLatestAssistant = false, isThinking =
                 thinking={thinking} 
                 isActive={message.isStreaming && index === message.thinking!.length - 1}
                 showConnector={hasThinkingBefore}
+                duration={thinking.duration}
               />
             )
           })}

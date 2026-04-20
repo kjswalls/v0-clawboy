@@ -60,6 +60,7 @@ export const demoMessages: Message[] = [
         id: 't1',
         content: 'The user is asking about custom hooks for form validation. I should explain the core concepts and provide a practical example that demonstrates:\n1. Managing form state\n2. Handling validation rules\n3. Tracking touched fields\n4. Returning useful values and handlers',
         isExpanded: false,
+        duration: '2s',
       },
     ],
     toolCalls: [
@@ -152,6 +153,7 @@ Would you like me to show you how to use this hook in a form component?`,
         id: 't2',
         content: 'Now I need to create a practical example showing the hook in action. I should create a simple signup form that demonstrates all the validation features.',
         isExpanded: true,
+        duration: '1s',
       },
     ],
     toolCalls: [
