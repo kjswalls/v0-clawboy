@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowLeft, Server, Moon, Sun, Bot, Smartphone, Plus, Trash2, Check, ChevronRight, ScrollText, Settings } from 'lucide-react'
+import { ArrowLeft, Server, Moon, Sun, Plus, Trash2, Check, ScrollText, Settings } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { ServerProfile, ConnectionStatus } from '@/lib/types'
 import { AddServerSheet } from './add-server-sheet'
@@ -13,21 +13,11 @@ interface SettingsScreenProps {
   activeProfile: ServerProfile | null
   connectionStatus: ConnectionStatus
   isDarkMode: boolean
-  currentAgent: string
-  pairingCode?: string
   onToggleTheme: () => void
   onSelectProfile: (id: string) => void
   onAddProfile: (profile: Omit<ServerProfile, 'id'>) => void
   onDeleteProfile: (id: string) => void
-  onSelectAgent: (agent: string) => void
 }
-
-const agents = [
-  { id: 'claude-opus', name: 'Claude Opus', description: 'Most capable' },
-  { id: 'claude-sonnet', name: 'Claude Sonnet', description: 'Balanced' },
-  { id: 'gpt-4', name: 'GPT-4', description: 'OpenAI flagship' },
-  { id: 'custom', name: 'Custom', description: 'Your own agent' },
-]
 
 export function SettingsScreen({
   isOpen,
@@ -36,17 +26,13 @@ export function SettingsScreen({
   activeProfile,
   connectionStatus,
   isDarkMode,
-  currentAgent,
-  pairingCode,
   onToggleTheme,
   onSelectProfile,
   onAddProfile,
   onDeleteProfile,
-  onSelectAgent,
 }: SettingsScreenProps) {
   const [showAddProfile, setShowAddProfile] = useState(false)
   const [editingProfile, setEditingProfile] = useState<ServerProfile | null>(null)
-  const [showAgentPicker, setShowAgentPicker] = useState(false)
 
   const handleAddProfile = async (profile: {
     name: string
@@ -244,90 +230,7 @@ export function SettingsScreen({
           </button>
         </section>
         
-        {/* Agent Section */}
-        <section className="px-4 py-4 border-t border-border">
-          <h2 className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-3">
-            Agent
-          </h2>
-          
-          <button
-            onClick={() => setShowAgentPicker(!showAgentPicker)}
-            className="w-full flex items-center justify-between p-3 rounded-xl bg-card border border-border hover:border-ring transition-colors"
-          >
-            <div className="flex items-center gap-3">
-              <Bot className="w-5 h-5 text-muted-foreground" />
-              <span className="text-sm font-medium text-foreground">Current Agent</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <span className="text-sm text-muted-foreground">
-                {agents.find(a => a.id === currentAgent)?.name || currentAgent}
-              </span>
-              <ChevronRight className={cn(
-                "w-4 h-4 text-muted-foreground transition-transform",
-                showAgentPicker && "rotate-90"
-              )} />
-            </div>
-          </button>
-          
-          {showAgentPicker && (
-            <div className="mt-2 space-y-2 animate-slide-up">
-              {agents.map(agent => (
-                <button
-                  key={agent.id}
-                  onClick={() => {
-                    onSelectAgent(agent.id)
-                    setShowAgentPicker(false)
-                  }}
-                  className={cn(
-                    "w-full flex items-center justify-between p-3 rounded-xl border transition-colors",
-                    currentAgent === agent.id
-                      ? "bg-primary/10 border-primary/30"
-                      : "bg-card border-border hover:border-ring"
-                  )}
-                >
-                  <div>
-                    <p className="text-sm font-medium text-foreground text-left">{agent.name}</p>
-                    <p className="text-xs text-muted-foreground">{agent.description}</p>
-                  </div>
-                  {currentAgent === agent.id && (
-                    <Check className="w-4 h-4 text-primary" />
-                  )}
-                </button>
-              ))}
-            </div>
-          )}
-        </section>
         
-        {/* Device Pairing Section */}
-        <section className="px-4 py-4 border-t border-border">
-          <h2 className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-3">
-            Device Pairing
-          </h2>
-          
-          <div className="bg-card rounded-xl border border-border p-4">
-            <div className="flex items-center gap-3 mb-3">
-              <div className="w-10 h-10 rounded-lg bg-secondary flex items-center justify-center">
-                <Smartphone className="w-5 h-5 text-muted-foreground" />
-              </div>
-              <div>
-                <p className="font-medium text-foreground">Pairing Code</p>
-                <p className="text-xs text-muted-foreground">Use this code to pair other devices</p>
-              </div>
-            </div>
-            
-            {pairingCode ? (
-              <div className="bg-secondary rounded-lg p-4 text-center">
-                <p className="text-2xl font-mono font-bold text-primary tracking-widest">
-                  {pairingCode}
-                </p>
-              </div>
-            ) : (
-              <div className="bg-secondary rounded-lg p-4 text-center">
-                <p className="text-sm text-muted-foreground">Connect to a server to get a pairing code</p>
-              </div>
-            )}
-          </div>
-        </section>
         
         {/* App Info */}
         <section className="px-4 py-6 border-t border-border">

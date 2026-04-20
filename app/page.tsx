@@ -21,7 +21,6 @@ export default function Home() {
   const [serverProfiles, setServerProfiles] = useState<ServerProfile[]>(demoServerProfiles)
   const [connectionStatus] = useState<ConnectionStatus>('connected')
   const [isDarkMode, setIsDarkMode] = useState(true)
-  const [currentAgent, setCurrentAgent] = useState('claude-sonnet')
   const [isLoading, setIsLoading] = useState(false)
   const [isThinking, setIsThinking] = useState(false)
   const [selectedModel, setSelectedModel] = useState('Claude 4')
@@ -185,13 +184,10 @@ export default function Home() {
         activeProfile={activeProfile}
         connectionStatus={connectionStatus}
         isDarkMode={isDarkMode}
-        currentAgent={currentAgent}
-        pairingCode="ABC-123-XYZ"
         onToggleTheme={() => setIsDarkMode(!isDarkMode)}
         onSelectProfile={handleSelectProfile}
         onAddProfile={handleAddProfile}
         onDeleteProfile={handleDeleteProfile}
-        onSelectAgent={setCurrentAgent}
       />
     </main>
   )
