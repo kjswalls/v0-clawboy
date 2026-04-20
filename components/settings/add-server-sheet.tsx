@@ -19,19 +19,24 @@ interface AddServerSheetProps {
 export function AddServerSheet({ isOpen, onClose, onSave }: AddServerSheetProps) {
   const [name, setName] = useState('')
   const [address, setAddress] = useState('')
-  const [port, setPort] = useState('8080')
+  const [port, setPort] = useState('18789')
   const [authType, setAuthType] = useState<'token' | 'password'>('token')
   const [authValue, setAuthValue] = useState('')
   const [isConnecting, setIsConnecting] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [fieldErrors, setFieldErrors] = useState<{ name?: boolean; address?: boolean }>({})
+
+  // Detect Tailscale/tailnet URLs
+  const isTailnetUrl = address.includes('.ts.net') || address.includes('tailscale') || address.endsWith('.tail')
 
   const handleClear = () => {
     setName('')
     setAddress('')
-    setPort('8080')
+    setPort('18789')
     setAuthType('token')
     setAuthValue('')
     setError(null)
+    setFieldErrors({})
   }
 
   const handleCancel = () => {
@@ -40,10 +45,17 @@ export function AddServerSheet({ isOpen, onClose, onSave }: AddServerSheetProps)
   }
 
   const handleSave = async () => {
-    if (!name.trim() || !address.trim()) {
-      setError('Server name and address are required')
+    const errors: { name?: boolean; address?: boolean } = {}
+    if (!name.trim()) errors.name = true
+    if (!address.trim()) errors.address = true
+    
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors)
+      setError('Please fill in the required fields highlighted above')
       return
     }
+    
+    setFieldErrors({})
 
     setIsConnecting(true)
     setError(null)
@@ -52,7 +64,7 @@ export function AddServerSheet({ isOpen, onClose, onSave }: AddServerSheetProps)
       const success = await onSave({
         name: name.trim(),
         url: address.trim(),
-        port: port.trim() || '8080',
+        port: port.trim() || '18789',
         authType,
         authValue: authValue.trim(),
       })
@@ -134,46 +146,77 @@ export function AddServerSheet({ isOpen, onClose, onSave }: AddServerSheetProps)
               {/* Server Name */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-sm font-medium text-foreground">Server Name</label>
-                  <span className="text-xs text-muted-foreground">Required</span>
+                  <label className={cn("text-sm font-medium", fieldErrors.name ? "text-destructive" : "text-foreground")}>Server Name</label>
+                  <span className={cn("text-xs", fieldErrors.name ? "text-destructive" : "text-muted-foreground")}>Required</span>
                 </div>
+                <p className="text-xs text-muted-foreground">A friendly name to identify this connection</p>
                 <input
                   type="text"
                   value={name}
-                  onChange={(e) => setName(e.target.value)}
+                  onChange={(e) => {
+                    setName(e.target.value)
+                    if (fieldErrors.name) setFieldErrors(prev => ({ ...prev, name: false }))
+                  }}
                   placeholder="e.g. Home Server, Cloud GPU, Lab Machine"
-                  className="w-full bg-secondary/50 border border-border rounded-xl px-4 py-3 text-sm outline-none focus:border-primary/50 focus:bg-secondary transition-all placeholder:text-muted-foreground/50"
+                  className={cn(
+                    "w-full bg-secondary/50 border rounded-xl px-4 py-3 text-sm outline-none focus:bg-secondary transition-all placeholder:text-muted-foreground/50",
+                    fieldErrors.name 
+                      ? "border-destructive focus:border-destructive" 
+                      : "border-border focus:border-primary/50"
+                  )}
                 />
-                <p className="text-xs text-muted-foreground">A friendly name to identify this connection</p>
               </div>
 
               {/* Server Address */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="text-sm font-medium text-foreground">Server Address</label>
-                  <span className="text-xs text-muted-foreground">Required</span>
+                  <label className={cn("text-sm font-medium", fieldErrors.address ? "text-destructive" : "text-foreground")}>Server Address</label>
+                  <span className={cn("text-xs", fieldErrors.address ? "text-destructive" : "text-muted-foreground")}>Required</span>
                 </div>
+                <p className="text-xs text-muted-foreground">IP address or domain name of your server</p>
                 <input
                   type="text"
                   value={address}
-                  onChange={(e) => setAddress(e.target.value)}
+                  onChange={(e) => {
+                    setAddress(e.target.value)
+                    if (fieldErrors.address) setFieldErrors(prev => ({ ...prev, address: false }))
+                  }}
                   placeholder="192.168.1.100 or api.myserver.com"
-                  className="w-full bg-secondary/50 border border-border rounded-xl px-4 py-3 text-sm outline-none focus:border-primary/50 focus:bg-secondary transition-all placeholder:text-muted-foreground/50 font-mono"
+                  className={cn(
+                    "w-full bg-secondary/50 border rounded-xl px-4 py-3 text-sm outline-none focus:bg-secondary transition-all placeholder:text-muted-foreground/50 font-mono",
+                    fieldErrors.address 
+                      ? "border-destructive focus:border-destructive" 
+                      : "border-border focus:border-primary/50"
+                  )}
                 />
-                <p className="text-xs text-muted-foreground">IP address or domain name of your server</p>
               </div>
+
+              {/* Tailscale Warning */}
+              {isTailnetUrl && (
+                <div className="flex items-start gap-3 bg-amber-500/10 border border-amber-500/20 rounded-xl px-4 py-3 animate-in slide-in-from-top-2 duration-200">
+                  <div className="w-8 h-8 rounded-lg bg-amber-500/20 flex items-center justify-center shrink-0">
+                    <Wifi className="w-4 h-4 text-amber-500" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium text-amber-500">Tailnet URL Detected</p>
+                    <p className="text-xs text-amber-500/80 mt-1">
+                      Make sure the Tailscale app is running and you&apos;re logged in on this device to connect to your tailnet.
+                    </p>
+                  </div>
+                </div>
+              )}
 
               {/* Port */}
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
                   <label className="text-sm font-medium text-foreground">Port</label>
-                  <span className="text-xs text-muted-foreground">Default: 8080</span>
+                  <span className="text-xs text-muted-foreground">Default: 18789</span>
                 </div>
                 <input
                   type="text"
                   value={port}
                   onChange={(e) => setPort(e.target.value)}
-                  placeholder="8080"
+                  placeholder="18789"
                   className="w-full bg-secondary/50 border border-border rounded-xl px-4 py-3 text-sm outline-none focus:border-primary/50 focus:bg-secondary transition-all placeholder:text-muted-foreground/50 font-mono"
                 />
               </div>
@@ -296,12 +339,14 @@ export function AddServerSheet({ isOpen, onClose, onSave }: AddServerSheetProps)
             
             <button
               onClick={handleSave}
-              disabled={!isValid || isConnecting}
+              disabled={isConnecting}
               className={cn(
                 "relative px-6 py-2.5 text-sm font-medium rounded-xl transition-all flex items-center gap-2 overflow-hidden",
-                isValid && !isConnecting
-                  ? "bg-gradient-to-r from-primary to-primary/80 text-primary-foreground hover:shadow-lg hover:shadow-primary/25 hover:-translate-y-0.5"
-                  : "bg-muted text-muted-foreground"
+                Object.keys(fieldErrors).length > 0
+                  ? "bg-destructive/10 text-destructive border border-destructive/30 hover:bg-destructive/20"
+                  : isValid && !isConnecting
+                    ? "bg-gradient-to-r from-primary to-primary/80 text-primary-foreground hover:shadow-lg hover:shadow-primary/25 hover:-translate-y-0.5"
+                    : "bg-muted text-muted-foreground"
               )}
             >
               {isConnecting ? (
