@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Pin, Trash2, Edit2, MoreHorizontal, MessageSquare } from 'lucide-react'
+import { Pin, Trash2, Edit2, MoreHorizontal } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Session } from '@/lib/types'
 
@@ -43,18 +43,6 @@ export function SessionItem({
       )}
       onClick={onSelect}
     >
-      {/* Icon */}
-      <div className={cn(
-        "flex-shrink-0 mt-0.5",
-        isActive ? "text-primary" : "text-muted-foreground"
-      )}>
-        {session.isPinned ? (
-          <Pin className="w-4 h-4" />
-        ) : (
-          <MessageSquare className="w-4 h-4" />
-        )}
-      </div>
-      
       {/* Title and Preview */}
       <div className="flex-1 min-w-0">
         {isRenaming ? (

@@ -1,6 +1,6 @@
 'use client'
 
-import { X, Plus, ChevronRight, ChevronDown, MessageSquare } from 'lucide-react'
+import { X, Plus, ChevronRight, ChevronDown, MessageSquare, Pin } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Session } from '@/lib/types'
 import { SessionItem } from './session-item'
@@ -103,7 +103,10 @@ export function SessionSidebar({
                 onClick={() => setFavoritesExpanded(!favoritesExpanded)}
                 className="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
               >
-                <span>Pinned</span>
+                <span className="flex items-center gap-1.5">
+                  <Pin className="w-3 h-3" />
+                  Pinned
+                </span>
                 <ChevronRight className={cn(
                   "w-4 h-4 transition-transform",
                   favoritesExpanded && "rotate-90"
@@ -137,7 +140,10 @@ export function SessionSidebar({
               onClick={() => setRecentsExpanded(!recentsExpanded)}
               className="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
             >
-              <span>Recent Sessions</span>
+              <span className="flex items-center gap-1.5">
+                <MessageSquare className="w-3 h-3" />
+                Recent Sessions
+              </span>
               <ChevronDown className={cn(
                 "w-4 h-4 transition-transform",
                 !recentsExpanded && "-rotate-90"
