@@ -137,7 +137,7 @@ export function SessionSidebar({
               onClick={() => setRecentsExpanded(!recentsExpanded)}
               className="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
             >
-              <span>Recent Chats</span>
+              <span>Recent Sessions</span>
               <ChevronDown className={cn(
                 "w-4 h-4 transition-transform",
                 !recentsExpanded && "-rotate-90"

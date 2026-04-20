@@ -36,7 +36,7 @@ export function SessionItem({
   return (
     <div
       className={cn(
-        "group relative flex items-center gap-2.5 px-3 py-2 rounded-lg cursor-pointer transition-all",
+        "group relative flex items-start gap-2.5 px-3 py-2 rounded-lg cursor-pointer transition-all",
         isActive 
           ? "bg-secondary" 
           : "hover:bg-secondary/50"
@@ -45,7 +45,7 @@ export function SessionItem({
     >
       {/* Icon */}
       <div className={cn(
-        "flex-shrink-0",
+        "flex-shrink-0 mt-0.5",
         isActive ? "text-primary" : "text-muted-foreground"
       )}>
         {session.isPinned ? (
@@ -55,7 +55,7 @@ export function SessionItem({
         )}
       </div>
       
-      {/* Title */}
+      {/* Title and Preview */}
       <div className="flex-1 min-w-0">
         {isRenaming ? (
           <input
@@ -75,12 +75,19 @@ export function SessionItem({
             className="w-full bg-transparent text-sm text-foreground outline-none border-b border-primary"
           />
         ) : (
-          <span className={cn(
-            "text-sm truncate block",
-            isActive ? "text-foreground" : "text-foreground/80"
-          )}>
-            {session.title}
-          </span>
+          <>
+            <span className={cn(
+              "text-sm truncate block",
+              isActive ? "text-foreground" : "text-foreground/80"
+            )}>
+              {session.title}
+            </span>
+            {session.preview && (
+              <p className="text-xs text-muted-foreground line-clamp-2 mt-0.5">
+                {session.preview}
+              </p>
+            )}
+          </>
         )}
       </div>
       
