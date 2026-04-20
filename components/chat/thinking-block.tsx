@@ -27,9 +27,9 @@ export function ThinkingBlock({ thinking, isActive = false, duration, showConnec
         className="flex items-center gap-2 py-1 w-full text-left"
       >
         {/* Icon badge */}
-        <div className="relative flex items-center justify-center w-6 h-6 rounded-full bg-primary/10">
+        <div className="relative flex items-center justify-center w-6 h-6 rounded-full bg-secondary border border-border flex-shrink-0">
           <Brain className={cn(
-            "w-3.5 h-3.5 text-primary",
+            "w-3.5 h-3.5 text-muted-foreground",
             isActive && "animate-pulse"
           )} />
         </div>

@@ -42,22 +42,22 @@ export function ToolCallCard({ toolCall, showConnector = false }: ToolCallCardPr
         className="flex items-center gap-2 py-1 w-full text-left"
       >
         {/* Icon badge */}
-        <div className="relative flex items-center justify-center w-6 h-6 rounded-full bg-primary/10">
+        <div className="relative flex items-center justify-center w-6 h-6 rounded-full bg-secondary border border-border flex-shrink-0">
           {isRunning ? (
-            <Loader2 className="w-3.5 h-3.5 text-primary animate-spin" />
+            <Loader2 className="w-3.5 h-3.5 text-muted-foreground animate-spin" />
           ) : (
-            <Icon className="w-3.5 h-3.5 text-primary" />
+            <Icon className="w-3.5 h-3.5 text-muted-foreground" />
           )}
         </div>
         
-        <div className="flex-1 min-w-0">
-          <span className="text-sm text-muted-foreground">
+        <div className="flex-1 min-w-0 flex items-center truncate">
+          <span className="text-sm text-muted-foreground flex-shrink-0">
             {isRunning ? `${toolLabels[toolCall.type].replace('ed', 'ing').replace('Ran', 'Running')}...` : label}
           </span>
           {/* Description/name with divider */}
           {(toolCall.name || toolCall.input) && (
             <>
-              <span className="text-muted-foreground/40 mx-1.5">·</span>
+              <span className="text-muted-foreground/40 mx-1.5 flex-shrink-0">·</span>
               <span className="text-sm text-muted-foreground/70 truncate">
                 {toolCall.name || toolCall.input}
               </span>
