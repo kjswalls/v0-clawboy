@@ -1,6 +1,6 @@
 'use client'
 
-import { X, Plus, Search, ChevronRight, ChevronDown, MessageSquare, Home, FolderOpen, Sparkles } from 'lucide-react'
+import { X, Plus, Search, ChevronRight, ChevronDown, MessageSquare, Home, FolderOpen, Sparkles, Zap } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Session } from '@/lib/types'
 import { SessionItem } from './session-item'
@@ -30,7 +30,7 @@ export function SessionSidebar({
   onRenameSession,
 }: SessionSidebarProps) {
   const [searchQuery, setSearchQuery] = useState('')
-  const [favoritesExpanded, setFavoritesExpanded] = useState(false)
+  const [favoritesExpanded, setFavoritesExpanded] = useState(true)
   const [recentsExpanded, setRecentsExpanded] = useState(true)
   
   const pinnedSessions = sessions.filter(s => s.isPinned)
@@ -60,23 +60,34 @@ export function SessionSidebar({
       {/* Sidebar */}
       <div 
         className={cn(
-          "fixed inset-y-0 left-0 w-[280px] max-w-[85vw] bg-card z-50 flex flex-col transition-transform duration-300 ease-out",
+          "fixed inset-y-0 left-0 w-[300px] max-w-[85vw] bg-background z-50 flex flex-col transition-transform duration-300 ease-out",
           isOpen ? "translate-x-0" : "-translate-x-full"
         )}
       >
-        {/* Header */}
-        <div className="safe-area-top">
-          <div className="flex items-center justify-between px-4 py-3">
-            <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-full bg-gradient-to-br from-violet-400 to-sky-400 flex items-center justify-center">
-                <Sparkles className="w-3.5 h-3.5 text-white" />
+        {/* Decorative top gradient line */}
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
+        
+        {/* Header with visual flair */}
+        <div className="relative safe-area-top">
+          {/* Background glow effect */}
+          <div className="absolute top-0 left-1/4 w-48 h-24 bg-primary/10 blur-3xl rounded-full pointer-events-none" />
+          
+          <div className="relative flex items-center justify-between px-5 py-4">
+            <div className="flex items-center gap-3">
+              {/* Animated icon container */}
+              <div className="relative">
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/20 flex items-center justify-center">
+                  <Sparkles className="w-5 h-5 text-primary" />
+                </div>
               </div>
-              <span className="text-sm font-medium text-foreground">ClawBoy</span>
-              <ChevronDown className="w-3.5 h-3.5 text-muted-foreground" />
+              <div>
+                <h2 className="text-base font-semibold text-foreground">ClawBoy</h2>
+                <p className="text-xs text-muted-foreground">Your AI Assistant</p>
+              </div>
             </div>
             <button
               onClick={onClose}
-              className="p-1.5 text-muted-foreground hover:text-foreground rounded-lg hover:bg-secondary transition-colors"
+              className="p-2 text-muted-foreground hover:text-foreground rounded-xl hover:bg-secondary transition-colors"
               aria-label="Close sidebar"
             >
               <X className="w-5 h-5" />
@@ -85,118 +96,141 @@ export function SessionSidebar({
         </div>
         
         {/* New Chat Button */}
-        <div className="px-3 pb-3">
+        <div className="px-4 pb-4">
           <button
             onClick={() => {
               onNewSession()
               onClose()
             }}
-            className="w-full flex items-center justify-between px-3 py-2.5 rounded-lg bg-secondary hover:bg-muted text-foreground text-sm font-medium transition-colors"
+            className="w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-primary to-primary/80 text-primary-foreground text-sm font-medium transition-all hover:shadow-lg hover:shadow-primary/25 hover:-translate-y-0.5"
           >
+            <Zap className="w-4 h-4" />
             <span>New Chat</span>
-            <ChevronDown className="w-4 h-4 text-muted-foreground" />
           </button>
         </div>
         
-        {/* Navigation Items */}
-        <nav className="px-3 space-y-0.5">
-          <button className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors text-sm">
-            <Search className="w-4 h-4" />
-            Search
-          </button>
-          <button className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors text-sm">
-            <Home className="w-4 h-4" />
-            Home
-          </button>
-          <button className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors text-sm">
-            <FolderOpen className="w-4 h-4" />
-            Projects
-          </button>
-          <button className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors text-sm">
-            <MessageSquare className="w-4 h-4" />
-            Chats
-          </button>
-        </nav>
-        
-        {/* Divider */}
-        <div className="my-3 mx-3 h-px bg-border" />
+        {/* Navigation Section */}
+        <div className="px-4 pb-4">
+          <div className="flex items-center gap-2 px-1 pb-2">
+            <Home className="w-3.5 h-3.5 text-primary" />
+            <span className="text-xs font-medium text-primary uppercase tracking-wider">Navigation</span>
+          </div>
+          
+          <div className="bg-card rounded-2xl border border-border p-1.5 space-y-0.5">
+            <button className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors text-sm">
+              <Search className="w-4 h-4" />
+              Search
+            </button>
+            <button className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors text-sm">
+              <Home className="w-4 h-4" />
+              Home
+            </button>
+            <button className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors text-sm">
+              <FolderOpen className="w-4 h-4" />
+              Projects
+            </button>
+          </div>
+        </div>
         
         {/* Sessions List */}
-        <div className="flex-1 overflow-y-auto px-3 pb-4 scrollbar-thin">
+        <div className="flex-1 overflow-y-auto px-4 pb-4 scrollbar-thin">
           {/* Favorites/Pinned Section */}
-          <button 
-            onClick={() => setFavoritesExpanded(!favoritesExpanded)}
-            className="w-full flex items-center justify-between px-3 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <span>Favorites</span>
-            <ChevronRight className={cn(
-              "w-4 h-4 transition-transform duration-200",
-              favoritesExpanded && "rotate-90"
-            )} />
-          </button>
-          
-          {favoritesExpanded && filteredPinned.length > 0 && (
-            <div className="space-y-0.5 mb-2 animate-in slide-in-from-top-2 duration-200">
-              {filteredPinned.map(session => (
-                <SessionItem
-                  key={session.id}
-                  session={session}
-                  isActive={session.id === activeSessionId}
-                  onSelect={() => {
-                    onSelectSession(session.id)
-                    onClose()
-                  }}
-                  onPin={() => onPinSession(session.id)}
-                  onDelete={() => onDeleteSession(session.id)}
-                  onRename={(title) => onRenameSession(session.id, title)}
-                />
-              ))}
-            </div>
-          )}
-          
-          {/* Recent Chats Section */}
-          <button 
-            onClick={() => setRecentsExpanded(!recentsExpanded)}
-            className="w-full flex items-center justify-between px-3 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-          >
-            <span>Recent Chats</span>
-            <ChevronDown className={cn(
-              "w-4 h-4 transition-transform duration-200",
-              !recentsExpanded && "-rotate-90"
-            )} />
-          </button>
-          
-          {recentsExpanded && (
-            <div className="space-y-0.5 animate-in slide-in-from-top-2 duration-200">
-              {filteredUnpinned.map(session => (
-                <SessionItem
-                  key={session.id}
-                  session={session}
-                  isActive={session.id === activeSessionId}
-                  onSelect={() => {
-                    onSelectSession(session.id)
-                    onClose()
-                  }}
-                  onPin={() => onPinSession(session.id)}
-                  onDelete={() => onDeleteSession(session.id)}
-                  onRename={(title) => onRenameSession(session.id, title)}
-                />
-              ))}
+          {filteredPinned.length > 0 && (
+            <div className="mb-4">
+              <button 
+                onClick={() => setFavoritesExpanded(!favoritesExpanded)}
+                className="w-full flex items-center gap-2 px-1 pb-2"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-primary" />
+                <span className="text-xs font-medium text-primary uppercase tracking-wider">Favorites</span>
+                <div className="flex-1" />
+                <ChevronRight className={cn(
+                  "w-4 h-4 text-muted-foreground transition-transform duration-200",
+                  favoritesExpanded && "rotate-90"
+                )} />
+              </button>
               
-              {filteredUnpinned.length > 5 && (
-                <button className="w-full flex items-center gap-3 px-3 py-2 text-sm text-muted-foreground hover:text-foreground transition-colors">
-                  <span className="text-muted-foreground">...</span>
-                  More
-                </button>
+              {favoritesExpanded && (
+                <div className="bg-card rounded-2xl border border-border p-1.5 space-y-0.5 animate-in slide-in-from-top-2 duration-200">
+                  {filteredPinned.map(session => (
+                    <SessionItem
+                      key={session.id}
+                      session={session}
+                      isActive={session.id === activeSessionId}
+                      onSelect={() => {
+                        onSelectSession(session.id)
+                        onClose()
+                      }}
+                      onPin={() => onPinSession(session.id)}
+                      onDelete={() => onDeleteSession(session.id)}
+                      onRename={(title) => onRenameSession(session.id, title)}
+                    />
+                  ))}
+                </div>
               )}
             </div>
           )}
           
-          {filteredPinned.length === 0 && filteredUnpinned.length === 0 && (
-            <div className="flex flex-col items-center justify-center py-12 text-center">
-              <p className="text-muted-foreground text-sm">No sessions found</p>
-            </div>
-          )}
+          {/* Recent Chats Section */}
+          <div>
+            <button 
+              onClick={() => setRecentsExpanded(!recentsExpanded)}
+              className="w-full flex items-center gap-2 px-1 pb-2"
+            >
+              <MessageSquare className="w-3.5 h-3.5 text-primary" />
+              <span className="text-xs font-medium text-primary uppercase tracking-wider">Recent Chats</span>
+              <div className="flex-1" />
+              <ChevronDown className={cn(
+                "w-4 h-4 text-muted-foreground transition-transform duration-200",
+                !recentsExpanded && "-rotate-90"
+              )} />
+            </button>
+            
+            {recentsExpanded && (
+              <div className="bg-card rounded-2xl border border-border p-1.5 space-y-0.5 animate-in slide-in-from-top-2 duration-200">
+                {filteredUnpinned.length > 0 ? (
+                  <>
+                    {filteredUnpinned.map(session => (
+                      <SessionItem
+                        key={session.id}
+                        session={session}
+                        isActive={session.id === activeSessionId}
+                        onSelect={() => {
+                          onSelectSession(session.id)
+                          onClose()
+                        }}
+                        onPin={() => onPinSession(session.id)}
+                        onDelete={() => onDeleteSession(session.id)}
+                        onRename={(title) => onRenameSession(session.id, title)}
+                      />
+                    ))}
+                    
+                    {filteredUnpinned.length > 5 && (
+                      <button className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl text-sm text-muted-foreground hover:text-foreground hover:bg-secondary/50 transition-colors">
+                        <span>View More</span>
+                        <ChevronRight className="w-3.5 h-3.5" />
+                      </button>
+                    )}
+                  </>
+                ) : (
+                  <div className="flex flex-col items-center justify-center py-8 text-center">
+                    <div className="w-10 h-10 rounded-xl bg-secondary flex items-center justify-center mb-3">
+                      <MessageSquare className="w-5 h-5 text-muted-foreground" />
+                    </div>
+                    <p className="text-muted-foreground text-sm">No recent chats</p>
+                    <p className="text-muted-foreground/60 text-xs mt-1">Start a new conversation</p>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+        
+        {/* Footer */}
+        <div className="border-t border-border bg-card/50 backdrop-blur-sm px-5 py-4">
+          <p className="text-xs text-muted-foreground text-center">
+            {sessions.length} conversation{sessions.length !== 1 ? 's' : ''} total
+          </p>
         </div>
       </div>
     </>
