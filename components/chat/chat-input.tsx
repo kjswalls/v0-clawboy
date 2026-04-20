@@ -311,7 +311,7 @@ export function ChatInput({
             className={cn(
               "p-1.5 transition-all rounded-lg hover:bg-secondary",
               showThinking 
-                ? "text-primary bg-primary/10 shadow-[0_0_10px_rgba(167,139,250,0.3)]" 
+                ? "text-primary bg-primary/10 shadow-[0_0_10px_rgba(168,85,247,0.3)]" 
                 : "text-muted-foreground hover:text-foreground"
             )}
             aria-label="Toggle thinking visibility"
@@ -323,7 +323,7 @@ export function ChatInput({
             className={cn(
               "p-1.5 transition-all rounded-lg hover:bg-secondary",
               showToolCalls 
-                ? "text-primary bg-primary/10 shadow-[0_0_10px_rgba(167,139,250,0.3)]" 
+                ? "text-primary bg-primary/10 shadow-[0_0_10px_rgba(168,85,247,0.3)]" 
                 : "text-muted-foreground hover:text-foreground"
             )}
             aria-label="Toggle tool calls visibility"
@@ -341,9 +341,9 @@ export function ChatInput({
         "relative rounded-2xl transition-all duration-300",
         isThinking && "rainbow-glow"
       )}>
-        {/* Dreamy purple-blue glow effect (visible when thinking) */}
+        {/* Purple/blue glow effect (visible when thinking) */}
         {isThinking && (
-          <div className="absolute -inset-[2px] rounded-2xl bg-gradient-to-r from-violet-400 via-sky-300 to-violet-400 opacity-75 blur-sm animate-rainbow-rotate" />
+          <div className="absolute -inset-[2px] rounded-2xl bg-gradient-to-r from-purple-500 via-blue-500 to-purple-500 opacity-75 blur-sm animate-rainbow-rotate" />
         )}
         
         <div className={cn(
@@ -502,7 +502,7 @@ export function ChatInput({
                   "p-2 rounded-lg transition-all ml-0.5",
                   (value.trim() || attachments.length > 0) && !disabled
                     ? isThinking 
-                      ? "bg-gradient-to-r from-violet-400 to-sky-400 text-white hover:from-violet-500 hover:to-sky-500 shadow-lg shadow-violet-400/25"
+                      ? "bg-gradient-to-r from-purple-500 to-blue-500 text-white hover:from-purple-600 hover:to-blue-600 shadow-lg shadow-purple-500/25"
                       : "bg-foreground text-background hover:bg-foreground/90"
                     : "bg-muted text-muted-foreground"
                 )}
