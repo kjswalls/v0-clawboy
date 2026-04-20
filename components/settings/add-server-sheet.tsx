@@ -1,16 +1,8 @@
 'use client'
 
 import { useState } from 'react'
-import { Loader2, X } from 'lucide-react'
+import { Loader2, Server, Wifi, Key, Lock, Zap, ChevronRight, AlertCircle, Sparkles } from 'lucide-react'
 import { cn } from '@/lib/utils'
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetDescription,
-  SheetFooter,
-} from '@/components/ui/sheet'
 
 interface AddServerSheetProps {
   isOpen: boolean
@@ -80,162 +72,259 @@ export function AddServerSheet({ isOpen, onClose, onSave }: AddServerSheetProps)
 
   const isValid = name.trim() && address.trim()
 
+  if (!isOpen) return null
+
   return (
-    <Sheet open={isOpen} onOpenChange={(open) => !open && handleCancel()}>
-      <SheetContent 
-        side="bottom" 
-        className="h-[85vh] rounded-t-2xl px-0 pb-0 flex flex-col"
-      >
-        {/* Custom close button - hide the default one */}
-        <style jsx global>{`
-          [data-slot="sheet-content"] > button[data-slot="sheet-close"] {
-            display: none;
-          }
-        `}</style>
+    <div className="fixed inset-0 z-50 flex flex-col">
+      {/* Backdrop */}
+      <div 
+        className="absolute inset-0 bg-black/60 backdrop-blur-sm animate-in fade-in duration-300"
+        onClick={handleCancel}
+      />
+      
+      {/* Sheet */}
+      <div className="relative mt-auto h-full bg-background flex flex-col animate-in slide-in-from-bottom duration-300">
+        {/* Decorative top gradient line */}
+        <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/50 to-transparent" />
         
-        <SheetHeader className="px-4 pb-2">
-          <div className="flex items-center justify-between">
-            <div>
-              <SheetTitle className="text-lg">Add Server Profile</SheetTitle>
-              <SheetDescription>
-                Configure a new server connection
-              </SheetDescription>
+        {/* Header with visual flair */}
+        <div className="relative px-6 pt-8 pb-6">
+          {/* Background glow effect */}
+          <div className="absolute top-0 left-1/2 -translate-x-1/2 w-64 h-32 bg-primary/10 blur-3xl rounded-full pointer-events-none" />
+          
+          <div className="relative flex items-start justify-between">
+            <div className="flex items-start gap-4">
+              {/* Animated icon container */}
+              <div className="relative">
+                <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-primary/20 to-primary/5 border border-primary/20 flex items-center justify-center">
+                  <Server className="w-7 h-7 text-primary" />
+                </div>
+                <div className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-primary/20 flex items-center justify-center">
+                  <Sparkles className="w-2.5 h-2.5 text-primary" />
+                </div>
+              </div>
+              
+              <div className="pt-1">
+                <h2 className="text-xl font-semibold text-foreground">New Connection</h2>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Configure your server details below
+                </p>
+              </div>
             </div>
+            
             <button
               onClick={handleCancel}
-              className="p-2 text-muted-foreground hover:text-foreground rounded-lg hover:bg-secondary transition-colors"
-              aria-label="Close"
+              className="px-3 py-1.5 text-xs font-medium text-muted-foreground hover:text-foreground rounded-full border border-border hover:border-foreground/20 transition-colors"
             >
-              <X className="w-5 h-5" />
+              Cancel
             </button>
           </div>
-        </SheetHeader>
+        </div>
 
-        <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
-          {/* Server Name */}
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-foreground">
-              Server Name
-            </label>
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="My Home Server"
-              className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-sm outline-none focus:border-foreground/30 transition-colors placeholder:text-muted-foreground"
-            />
-          </div>
+        {/* Form Content */}
+        <div className="flex-1 overflow-y-auto px-6 pb-6 space-y-6">
+          {/* Connection Details Section */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-2">
+              <Wifi className="w-4 h-4 text-primary" />
+              <span className="text-xs font-medium text-primary uppercase tracking-wider">Connection Details</span>
+            </div>
+            
+            <div className="bg-card rounded-2xl border border-border p-4 space-y-4">
+              {/* Server Name */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <label className="text-sm font-medium text-foreground">Server Name</label>
+                  <span className="text-xs text-muted-foreground">Required</span>
+                </div>
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="e.g. Home Server, Cloud GPU, Lab Machine"
+                  className="w-full bg-secondary/50 border border-border rounded-xl px-4 py-3 text-sm outline-none focus:border-primary/50 focus:bg-secondary transition-all placeholder:text-muted-foreground/50"
+                />
+                <p className="text-xs text-muted-foreground">A friendly name to identify this connection</p>
+              </div>
 
-          {/* Server Address */}
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-foreground">
-              Server Address
-            </label>
-            <input
-              type="text"
-              value={address}
-              onChange={(e) => setAddress(e.target.value)}
-              placeholder="192.168.1.100 or server.example.com"
-              className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-sm outline-none focus:border-foreground/30 transition-colors placeholder:text-muted-foreground"
-            />
-          </div>
+              {/* Server Address */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <label className="text-sm font-medium text-foreground">Server Address</label>
+                  <span className="text-xs text-muted-foreground">Required</span>
+                </div>
+                <input
+                  type="text"
+                  value={address}
+                  onChange={(e) => setAddress(e.target.value)}
+                  placeholder="192.168.1.100 or api.myserver.com"
+                  className="w-full bg-secondary/50 border border-border rounded-xl px-4 py-3 text-sm outline-none focus:border-primary/50 focus:bg-secondary transition-all placeholder:text-muted-foreground/50 font-mono"
+                />
+                <p className="text-xs text-muted-foreground">IP address or domain name of your server</p>
+              </div>
 
-          {/* Port */}
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-foreground">
-              Port
-            </label>
-            <input
-              type="text"
-              value={port}
-              onChange={(e) => setPort(e.target.value)}
-              placeholder="8080"
-              className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-sm outline-none focus:border-foreground/30 transition-colors placeholder:text-muted-foreground"
-            />
-          </div>
-
-          {/* Authentication Type */}
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-foreground">
-              Authentication
-            </label>
-            <div className="flex gap-2">
-              <button
-                onClick={() => setAuthType('token')}
-                className={cn(
-                  "flex-1 px-4 py-3 text-sm font-medium rounded-xl border transition-colors",
-                  authType === 'token'
-                    ? "bg-primary/10 border-primary/30 text-foreground"
-                    : "bg-secondary border-border text-muted-foreground hover:text-foreground"
-                )}
-              >
-                Token
-              </button>
-              <button
-                onClick={() => setAuthType('password')}
-                className={cn(
-                  "flex-1 px-4 py-3 text-sm font-medium rounded-xl border transition-colors",
-                  authType === 'password'
-                    ? "bg-primary/10 border-primary/30 text-foreground"
-                    : "bg-secondary border-border text-muted-foreground hover:text-foreground"
-                )}
-              >
-                Password
-              </button>
+              {/* Port */}
+              <div className="space-y-2">
+                <div className="flex items-center justify-between">
+                  <label className="text-sm font-medium text-foreground">Port</label>
+                  <span className="text-xs text-muted-foreground">Default: 8080</span>
+                </div>
+                <input
+                  type="text"
+                  value={port}
+                  onChange={(e) => setPort(e.target.value)}
+                  placeholder="8080"
+                  className="w-full bg-secondary/50 border border-border rounded-xl px-4 py-3 text-sm outline-none focus:border-primary/50 focus:bg-secondary transition-all placeholder:text-muted-foreground/50 font-mono"
+                />
+              </div>
             </div>
           </div>
 
-          {/* Auth Value */}
-          <div className="space-y-2">
-            <label className="text-sm font-medium text-foreground">
-              {authType === 'token' ? 'API Token' : 'Password'}
-            </label>
-            <input
-              type="password"
-              value={authValue}
-              onChange={(e) => setAuthValue(e.target.value)}
-              placeholder={authType === 'token' ? 'Enter your API token' : 'Enter your password'}
-              className="w-full bg-secondary border border-border rounded-xl px-4 py-3 text-sm outline-none focus:border-foreground/30 transition-colors placeholder:text-muted-foreground"
-            />
+          {/* Authentication Section */}
+          <div className="space-y-4">
+            <div className="flex items-center gap-2">
+              <Lock className="w-4 h-4 text-primary" />
+              <span className="text-xs font-medium text-primary uppercase tracking-wider">Authentication</span>
+            </div>
+            
+            <div className="bg-card rounded-2xl border border-border p-4 space-y-4">
+              {/* Auth Type Toggle */}
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-foreground">Method</label>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    onClick={() => setAuthType('token')}
+                    className={cn(
+                      "relative flex items-center gap-3 px-4 py-3.5 rounded-xl border transition-all",
+                      authType === 'token'
+                        ? "bg-primary/10 border-primary/30 shadow-[0_0_20px_rgba(167,139,250,0.15)]"
+                        : "bg-secondary/50 border-border hover:border-foreground/20"
+                    )}
+                  >
+                    <div className={cn(
+                      "w-8 h-8 rounded-lg flex items-center justify-center transition-colors",
+                      authType === 'token' ? "bg-primary/20" : "bg-muted"
+                    )}>
+                      <Key className={cn("w-4 h-4", authType === 'token' ? "text-primary" : "text-muted-foreground")} />
+                    </div>
+                    <div className="text-left">
+                      <div className={cn("text-sm font-medium", authType === 'token' ? "text-foreground" : "text-muted-foreground")}>
+                        API Token
+                      </div>
+                      <div className="text-xs text-muted-foreground">Secure key</div>
+                    </div>
+                    {authType === 'token' && (
+                      <div className="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary" />
+                    )}
+                  </button>
+                  
+                  <button
+                    onClick={() => setAuthType('password')}
+                    className={cn(
+                      "relative flex items-center gap-3 px-4 py-3.5 rounded-xl border transition-all",
+                      authType === 'password'
+                        ? "bg-primary/10 border-primary/30 shadow-[0_0_20px_rgba(167,139,250,0.15)]"
+                        : "bg-secondary/50 border-border hover:border-foreground/20"
+                    )}
+                  >
+                    <div className={cn(
+                      "w-8 h-8 rounded-lg flex items-center justify-center transition-colors",
+                      authType === 'password' ? "bg-primary/20" : "bg-muted"
+                    )}>
+                      <Lock className={cn("w-4 h-4", authType === 'password' ? "text-primary" : "text-muted-foreground")} />
+                    </div>
+                    <div className="text-left">
+                      <div className={cn("text-sm font-medium", authType === 'password' ? "text-foreground" : "text-muted-foreground")}>
+                        Password
+                      </div>
+                      <div className="text-xs text-muted-foreground">User credentials</div>
+                    </div>
+                    {authType === 'password' && (
+                      <div className="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary" />
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              {/* Auth Value */}
+              <div className="space-y-2">
+                <label className="text-sm font-medium text-foreground">
+                  {authType === 'token' ? 'API Token' : 'Password'}
+                </label>
+                <div className="relative">
+                  <input
+                    type="password"
+                    value={authValue}
+                    onChange={(e) => setAuthValue(e.target.value)}
+                    placeholder={authType === 'token' ? 'sk-xxxx-xxxx-xxxx' : 'Enter your password'}
+                    className="w-full bg-secondary/50 border border-border rounded-xl px-4 py-3 text-sm outline-none focus:border-primary/50 focus:bg-secondary transition-all placeholder:text-muted-foreground/50 font-mono"
+                  />
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  {authType === 'token' 
+                    ? 'Your API token will be stored securely on this device'
+                    : 'Your password will be encrypted and stored locally'
+                  }
+                </p>
+              </div>
+            </div>
           </div>
 
           {/* Error Message */}
           {error && (
-            <div className="bg-destructive/10 border border-destructive/30 rounded-xl px-4 py-3">
-              <p className="text-sm text-destructive">{error}</p>
+            <div className="flex items-start gap-3 bg-destructive/10 border border-destructive/20 rounded-2xl px-4 py-4 animate-in slide-in-from-top-2 duration-200">
+              <AlertCircle className="w-5 h-5 text-destructive shrink-0 mt-0.5" />
+              <div>
+                <p className="text-sm font-medium text-destructive">Connection Failed</p>
+                <p className="text-xs text-destructive/80 mt-1">{error}</p>
+              </div>
             </div>
           )}
         </div>
 
-        <SheetFooter className="border-t border-border px-4 py-4 gap-2 flex-row">
-          <button
-            onClick={handleClear}
-            className="px-4 py-2.5 text-sm font-medium rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
-          >
-            Clear
-          </button>
-          <div className="flex-1" />
-          <button
-            onClick={handleCancel}
-            className="px-4 py-2.5 text-sm font-medium rounded-xl border border-border hover:bg-secondary transition-colors"
-          >
-            Cancel
-          </button>
-          <button
-            onClick={handleSave}
-            disabled={!isValid || isConnecting}
-            className={cn(
-              "px-6 py-2.5 text-sm font-medium rounded-xl transition-colors flex items-center gap-2",
-              isValid && !isConnecting
-                ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                : "bg-muted text-muted-foreground"
-            )}
-          >
-            {isConnecting && <Loader2 className="w-4 h-4 animate-spin" />}
-            {isConnecting ? 'Connecting...' : 'Save'}
-          </button>
-        </SheetFooter>
-      </SheetContent>
-    </Sheet>
+        {/* Footer Actions */}
+        <div className="border-t border-border bg-card/50 backdrop-blur-sm px-6 py-4">
+          <div className="flex items-center gap-3">
+            <button
+              onClick={handleClear}
+              className="px-4 py-2.5 text-sm font-medium rounded-xl text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+            >
+              Clear Form
+            </button>
+            
+            <div className="flex-1" />
+            
+            <button
+              onClick={handleSave}
+              disabled={!isValid || isConnecting}
+              className={cn(
+                "relative px-6 py-2.5 text-sm font-medium rounded-xl transition-all flex items-center gap-2 overflow-hidden",
+                isValid && !isConnecting
+                  ? "bg-gradient-to-r from-primary to-primary/80 text-primary-foreground hover:shadow-lg hover:shadow-primary/25 hover:-translate-y-0.5"
+                  : "bg-muted text-muted-foreground"
+              )}
+            >
+              {isConnecting ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <span>Testing Connection...</span>
+                </>
+              ) : (
+                <>
+                  <Zap className="w-4 h-4" />
+                  <span>Connect Server</span>
+                  <ChevronRight className="w-4 h-4" />
+                </>
+              )}
+            </button>
+          </div>
+          
+          {/* Connection hint */}
+          <p className="text-xs text-muted-foreground text-center mt-3">
+            We&apos;ll test the connection before saving your profile
+          </p>
+        </div>
+      </div>
+    </div>
   )
 }
