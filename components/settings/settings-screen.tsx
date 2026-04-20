@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowLeft, Server, Moon, Sun, Bot, Smartphone, Plus, Trash2, Check, ChevronRight } from 'lucide-react'
+import { ArrowLeft, Server, Moon, Sun, Bot, Smartphone, Plus, Trash2, Check, ChevronRight, ScrollText, Settings, Cog } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { ServerProfile, ConnectionStatus } from '@/lib/types'
 
@@ -122,6 +122,22 @@ export function SettingsScreen({
                     <span className="text-xs text-muted-foreground">{statusLabels[connectionStatus]}</span>
                   </div>
                 </div>
+                
+                {/* Gateway action buttons */}
+                <div className="flex gap-2 pt-3 border-t border-border">
+                  <button
+                    className="flex-1 flex items-center justify-center gap-2 px-3 py-2 text-sm font-medium rounded-lg bg-secondary hover:bg-muted transition-colors text-foreground"
+                  >
+                    <ScrollText className="w-4 h-4" />
+                    Gateway Logs
+                  </button>
+                  <button
+                    className="flex-1 flex items-center justify-center gap-2 px-3 py-2 text-sm font-medium rounded-lg bg-secondary hover:bg-muted transition-colors text-foreground"
+                  >
+                    <Settings className="w-4 h-4" />
+                    Settings
+                  </button>
+                </div>
               </div>
             )}
             
@@ -150,15 +166,28 @@ export function SettingsScreen({
                       <p className="text-xs text-muted-foreground">{profile.url}</p>
                     </div>
                   </div>
-                  <button
-                    onClick={(e) => {
-                      e.stopPropagation()
-                      onDeleteProfile(profile.id)
-                    }}
-                    className="p-2 text-muted-foreground hover:text-destructive rounded-lg hover:bg-secondary transition-colors"
-                  >
-                    <Trash2 className="w-4 h-4" />
-                  </button>
+                  <div className="flex items-center gap-1">
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        // TODO: Open profile settings
+                      }}
+                      className="p-2 text-muted-foreground hover:text-foreground rounded-lg hover:bg-secondary transition-colors"
+                      aria-label="Configure profile"
+                    >
+                      <Cog className="w-4 h-4" />
+                    </button>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        onDeleteProfile(profile.id)
+                      }}
+                      className="p-2 text-muted-foreground hover:text-destructive rounded-lg hover:bg-secondary transition-colors"
+                      aria-label="Delete profile"
+                    >
+                      <Trash2 className="w-4 h-4" />
+                    </button>
+                  </div>
                 </button>
               ))}
             </div>
