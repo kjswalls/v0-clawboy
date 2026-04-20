@@ -113,9 +113,12 @@ export function SettingsScreen({
           </div>
         </div>
 
-        {/* Active Connection Card */}
-        {activeProfile && (
-          <div className="px-4 pt-4">
+        {/* Connection Section */}
+        <section className="px-4 pt-6">
+          <h2 className="text-sm font-semibold text-foreground mb-3">Connection</h2>
+          
+          {/* Current Server Card */}
+          {activeProfile && (
             <div className="bg-card rounded-xl border border-border px-3 py-2.5">
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-lg bg-secondary flex items-center justify-center">
@@ -142,55 +145,36 @@ export function SettingsScreen({
                     {statusLabels[connectionStatus]}
                   </span>
                 </div>
-                <button 
-                  onClick={() => {
-                    setEditingProfile(activeProfile)
-                    setShowAddProfile(true)
-                  }}
-                  className="text-xs font-medium text-foreground px-3 py-1 border border-foreground/30 rounded-lg hover:bg-foreground/5 transition-colors"
-                >
-                  Edit connection
-                </button>
+                <div className="flex items-center gap-2">
+                  <button 
+                    className="flex items-center gap-1.5 text-xs font-medium text-foreground px-3 py-1 border border-foreground/30 rounded-lg hover:bg-foreground/5 transition-colors"
+                  >
+                    <ScrollText className="w-3 h-3" />
+                    Gateway logs
+                  </button>
+                  <button 
+                    onClick={() => {
+                      setEditingProfile(activeProfile)
+                      setShowAddProfile(true)
+                    }}
+                    className="flex items-center gap-1.5 text-xs font-medium text-foreground px-3 py-1 border border-foreground/30 rounded-lg hover:bg-foreground/5 transition-colors"
+                  >
+                    <Settings className="w-3 h-3" />
+                    Edit connection
+                  </button>
+                </div>
               </div>
             </div>
-          </div>
-        )}
+          )}
+        </section>
         
-        {/* Connection Section */}
+        {/* General Section */}
         <section className="px-4 pt-6">
-          <h2 className="text-sm font-semibold text-foreground mb-3">Connection</h2>
+          <h2 className="text-sm font-semibold text-foreground mb-3">General</h2>
           
-          <div className="bg-card rounded-xl border border-border divide-y divide-border">
-            {/* Gateway Logs */}
-            <button className="w-full flex items-center gap-2.5 px-3 py-2.5 hover:bg-secondary/50 transition-colors first:rounded-t-xl last:rounded-b-xl">
-              <ScrollText className="w-4 h-4 text-muted-foreground shrink-0" />
-              <div className="flex-1 text-left">
-                <p className="text-sm font-medium text-foreground">Gateway logs</p>
-                <p className="text-xs text-muted-foreground">View connection history and debug info</p>
-              </div>
-              <ChevronRight className="w-4 h-4 text-muted-foreground" />
-            </button>
-            
-            {/* Server Settings */}
-            <button 
-              onClick={() => {
-                if (activeProfile) {
-                  setEditingProfile(activeProfile)
-                  setShowAddProfile(true)
-                }
-              }}
-              className="w-full flex items-center gap-2.5 px-3 py-2.5 hover:bg-secondary/50 transition-colors first:rounded-t-xl last:rounded-b-xl"
-            >
-              <Settings className="w-4 h-4 text-muted-foreground shrink-0" />
-              <div className="flex-1 text-left">
-                <p className="text-sm font-medium text-foreground">Server settings</p>
-                <p className="text-xs text-muted-foreground">Configure connection and authentication</p>
-              </div>
-              <ChevronRight className="w-4 h-4 text-muted-foreground" />
-            </button>
-            
+          <div className="bg-card rounded-xl border border-border">
             {/* Notifications */}
-            <button className="w-full flex items-center gap-2.5 px-3 py-2.5 hover:bg-secondary/50 transition-colors first:rounded-t-xl last:rounded-b-xl">
+            <button className="w-full flex items-center gap-2.5 px-3 py-2.5 hover:bg-secondary/50 transition-colors rounded-xl">
               <Bell className="w-4 h-4 text-muted-foreground shrink-0" />
               <div className="flex-1 text-left">
                 <p className="text-sm font-medium text-foreground">Notifications</p>
