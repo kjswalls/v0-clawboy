@@ -40,6 +40,7 @@ export function ChatScreen({
   const scrollRef = useRef<HTMLDivElement>(null)
   const [showThinking, setShowThinking] = useState(true)
   const [showToolCalls, setShowToolCalls] = useState(true)
+  const [isScrolledFromTop, setIsScrolledFromTop] = useState(false)
   const isEmpty = messages.length === 0
 
   useEffect(() => {
@@ -47,6 +48,12 @@ export function ChatScreen({
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight
     }
   }, [messages])
+
+  const handleScroll = () => {
+    if (scrollRef.current) {
+      setIsScrolledFromTop(scrollRef.current.scrollTop > 10)
+    }
+  }
 
   return (
     <div className="flex flex-col h-full bg-background">
@@ -59,11 +66,17 @@ export function ChatScreen({
         <EmptyState onSuggestionClick={onSend} />
       ) : (
         <div className="relative flex-1 overflow-hidden">
-          {/* Top fade gradient */}
-          <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-background to-transparent z-10 pointer-events-none" />
+          {/* Top fade gradient - only visible when scrolled */}
+          <div 
+            className={cn(
+              "absolute top-0 left-0 right-0 h-8 bg-gradient-to-b from-background to-transparent z-10 pointer-events-none transition-opacity duration-200",
+              isScrolledFromTop ? "opacity-100" : "opacity-0"
+            )} 
+          />
           
           <div 
             ref={scrollRef}
+            onScroll={handleScroll}
             className={cn(
               "h-full overflow-y-auto px-4 py-4 space-y-4 scrollbar-thin"
             )}
