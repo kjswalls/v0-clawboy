@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { ArrowLeft, Loader2, Server, Wifi, Key, Lock, AlertCircle, ChevronRight, LogOut } from 'lucide-react'
+import { ArrowLeft, Loader2, Server, Wifi, Key, Lock, AlertCircle, ChevronRight, Trash2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 interface EditingProfile {
@@ -340,10 +340,10 @@ export function AddServerSheet({ isOpen, onClose, onSave, editingProfile }: AddS
           <div className="flex items-center justify-end gap-2">
             {editingProfile && (
               <button
-                className="flex items-center gap-1.5 text-xs font-medium text-destructive px-3 py-1.5 bg-secondary rounded-lg border border-border hover:bg-destructive/5 transition-colors"
+                className="p-1.5 text-muted-foreground hover:text-destructive rounded-lg hover:bg-secondary transition-colors"
+                aria-label="Delete profile"
               >
-                <LogOut className="w-3 h-3" />
-                Disconnect
+                <Trash2 className="w-3.5 h-3.5" />
               </button>
             )}
             <button
