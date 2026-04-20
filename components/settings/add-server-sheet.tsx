@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { ArrowLeft, Loader2, Server, Wifi, AlertCircle, ChevronRight, LogOut } from 'lucide-react'
+import { ArrowLeft, Loader2, Server, Wifi, Key, Lock, AlertCircle, ChevronRight, LogOut } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 interface EditingProfile {
@@ -281,6 +281,7 @@ export function AddServerSheet({ isOpen, onClose, onSave, editingProfile }: AddS
                         : "bg-secondary text-muted-foreground hover:text-foreground"
                     )}
                   >
+                    <Key className="w-3.5 h-3.5" />
                     Token
                   </button>
                   <button
@@ -292,6 +293,7 @@ export function AddServerSheet({ isOpen, onClose, onSave, editingProfile }: AddS
                         : "bg-secondary text-muted-foreground hover:text-foreground"
                     )}
                   >
+                    <Lock className="w-3.5 h-3.5" />
                     Password
                   </button>
                 </div>
