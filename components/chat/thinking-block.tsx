@@ -19,20 +19,17 @@ export function ThinkingBlock({ thinking, isActive = false, duration, showConnec
     <div className="group relative">
       {/* Vertical connector line */}
       {showConnector && (
-        <div className="absolute left-[11px] -top-2 h-2 border-l-2 border-dashed border-primary/40" />
+        <div className="absolute left-[7px] -top-1 h-1 border-l-2 border-dashed border-primary/40" />
       )}
       
       <button
         onClick={() => setIsExpanded(!isExpanded)}
         className="flex items-center gap-2 py-1 w-full text-left"
       >
-        {/* Icon badge */}
-        <div className="relative flex items-center justify-center w-6 h-6 rounded-full bg-secondary border border-border flex-shrink-0">
-          <Brain className={cn(
-            "w-3.5 h-3.5 text-muted-foreground",
-            isActive && "animate-pulse"
-          )} />
-        </div>
+        <Brain className={cn(
+          "w-4 h-4 text-muted-foreground flex-shrink-0",
+          isActive && "animate-pulse"
+        )} />
         
         <span className={cn(
           "text-sm text-muted-foreground flex-1",
