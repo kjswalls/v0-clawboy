@@ -36,22 +36,22 @@ export function SessionItem({
   return (
     <div
       className={cn(
-        "group relative flex items-center gap-3 px-3 py-2.5 rounded-xl cursor-pointer transition-all",
+        "group relative flex items-center gap-2.5 px-3 py-2 rounded-lg cursor-pointer transition-all",
         isActive 
-          ? "bg-primary/10 shadow-[0_0_20px_rgba(167,139,250,0.1)]" 
+          ? "bg-secondary" 
           : "hover:bg-secondary/50"
       )}
       onClick={onSelect}
     >
       {/* Icon */}
       <div className={cn(
-        "w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 transition-colors",
-        isActive ? "bg-primary/20" : "bg-secondary"
+        "flex-shrink-0",
+        isActive ? "text-primary" : "text-muted-foreground"
       )}>
         {session.isPinned ? (
-          <Pin className={cn("w-4 h-4", isActive ? "text-primary" : "text-muted-foreground")} />
+          <Pin className="w-4 h-4" />
         ) : (
-          <MessageSquare className={cn("w-4 h-4", isActive ? "text-primary" : "text-muted-foreground")} />
+          <MessageSquare className="w-4 h-4" />
         )}
       </div>
       
@@ -91,9 +91,9 @@ export function SessionItem({
           setShowActions(!showActions)
         }}
         className={cn(
-          "p-1.5 rounded-lg transition-all flex-shrink-0",
-          showActions ? "opacity-100 bg-secondary" : "opacity-0 group-hover:opacity-100",
-          "hover:bg-secondary"
+          "p-1 rounded transition-opacity flex-shrink-0",
+          showActions ? "opacity-100" : "opacity-0 group-hover:opacity-100",
+          "hover:bg-muted"
         )}
       >
         <MoreHorizontal className="w-4 h-4 text-muted-foreground" />
@@ -109,16 +109,16 @@ export function SessionItem({
               setShowActions(false)
             }} 
           />
-          <div className="absolute right-0 top-full mt-1 z-20 bg-card border border-border rounded-xl shadow-xl p-1.5 min-w-[150px] animate-in fade-in slide-in-from-top-2 duration-150">
+          <div className="absolute right-0 top-full mt-1 z-20 bg-popover border border-border rounded-lg shadow-xl py-1 min-w-[140px] animate-in fade-in slide-in-from-top-2 duration-150">
             <button
               onClick={(e) => {
                 e.stopPropagation()
                 onPin()
                 setShowActions(false)
               }}
-              className="flex items-center gap-2.5 w-full px-3 py-2.5 text-sm text-foreground hover:bg-secondary/50 transition-colors rounded-lg"
+              className="flex items-center gap-2 w-full px-3 py-2 text-sm text-foreground hover:bg-muted transition-colors"
             >
-              <Pin className="w-4 h-4 text-muted-foreground" />
+              <Pin className="w-4 h-4" />
               {session.isPinned ? 'Unpin' : 'Pin'}
             </button>
             <button
@@ -127,9 +127,9 @@ export function SessionItem({
                 setIsRenaming(true)
                 setShowActions(false)
               }}
-              className="flex items-center gap-2.5 w-full px-3 py-2.5 text-sm text-foreground hover:bg-secondary/50 transition-colors rounded-lg"
+              className="flex items-center gap-2 w-full px-3 py-2 text-sm text-foreground hover:bg-muted transition-colors"
             >
-              <Edit2 className="w-4 h-4 text-muted-foreground" />
+              <Edit2 className="w-4 h-4" />
               Rename
             </button>
             <button
@@ -138,7 +138,7 @@ export function SessionItem({
                 onDelete()
                 setShowActions(false)
               }}
-              className="flex items-center gap-2.5 w-full px-3 py-2.5 text-sm text-destructive hover:bg-destructive/10 transition-colors rounded-lg"
+              className="flex items-center gap-2 w-full px-3 py-2 text-sm text-destructive hover:bg-muted transition-colors"
             >
               <Trash2 className="w-4 h-4" />
               Delete
