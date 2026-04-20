@@ -150,7 +150,7 @@ export function SettingsScreen({
                     setEditingProfile(activeProfile)
                     setShowAddProfile(true)
                   }}
-                  className="text-sm font-medium text-primary hover:text-primary/80 transition-colors"
+                  className="text-xs font-medium text-foreground px-3 py-1 border border-foreground/30 rounded-lg hover:bg-foreground/5 transition-colors"
                 >
                   Edit connection
                 </button>
