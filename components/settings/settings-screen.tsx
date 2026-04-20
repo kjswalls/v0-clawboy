@@ -130,14 +130,14 @@ export function SettingsScreen({
                 </div>
               </div>
               
-              <div className="flex items-center justify-between mt-3 pt-3 border-t border-border">
+              <div className="flex items-center justify-between mt-2 pt-2 border-t border-border">
                 <div className="flex items-center gap-1.5">
-                  <div className={cn("w-2 h-2 rounded-full", statusColors[connectionStatus])} />
+                  <div className={cn("w-1.5 h-1.5 rounded-full", statusColors[connectionStatus])} />
                   <span className={cn(
-                    "text-xs font-medium px-2 py-0.5 rounded-full",
-                    connectionStatus === 'connected' ? "bg-green-500/10 text-green-500" :
-                    connectionStatus === 'connecting' ? "bg-yellow-500/10 text-yellow-500" :
-                    "bg-red-500/10 text-red-500"
+                    "text-xs",
+                    connectionStatus === 'connected' ? "text-green-500" :
+                    connectionStatus === 'connecting' ? "text-yellow-500" :
+                    "text-red-500"
                   )}>
                     {statusLabels[connectionStatus]}
                   </span>
@@ -162,8 +162,8 @@ export function SettingsScreen({
           
           <div className="bg-card rounded-xl border border-border divide-y divide-border">
             {/* Gateway Logs */}
-            <button className="w-full flex items-center gap-3 p-4 hover:bg-secondary/50 transition-colors first:rounded-t-xl last:rounded-b-xl">
-              <ScrollText className="w-5 h-5 text-muted-foreground" />
+            <button className="w-full flex items-center gap-2.5 px-3 py-2.5 hover:bg-secondary/50 transition-colors first:rounded-t-xl last:rounded-b-xl">
+              <ScrollText className="w-4 h-4 text-muted-foreground shrink-0" />
               <div className="flex-1 text-left">
                 <p className="text-sm font-medium text-foreground">Gateway logs</p>
                 <p className="text-xs text-muted-foreground">View connection history and debug info</p>
@@ -179,9 +179,9 @@ export function SettingsScreen({
                   setShowAddProfile(true)
                 }
               }}
-              className="w-full flex items-center gap-3 p-4 hover:bg-secondary/50 transition-colors first:rounded-t-xl last:rounded-b-xl"
+              className="w-full flex items-center gap-2.5 px-3 py-2.5 hover:bg-secondary/50 transition-colors first:rounded-t-xl last:rounded-b-xl"
             >
-              <Settings className="w-5 h-5 text-muted-foreground" />
+              <Settings className="w-4 h-4 text-muted-foreground shrink-0" />
               <div className="flex-1 text-left">
                 <p className="text-sm font-medium text-foreground">Server settings</p>
                 <p className="text-xs text-muted-foreground">Configure connection and authentication</p>
@@ -190,8 +190,8 @@ export function SettingsScreen({
             </button>
             
             {/* Notifications */}
-            <button className="w-full flex items-center gap-3 p-4 hover:bg-secondary/50 transition-colors first:rounded-t-xl last:rounded-b-xl">
-              <Bell className="w-5 h-5 text-muted-foreground" />
+            <button className="w-full flex items-center gap-2.5 px-3 py-2.5 hover:bg-secondary/50 transition-colors first:rounded-t-xl last:rounded-b-xl">
+              <Bell className="w-4 h-4 text-muted-foreground shrink-0" />
               <div className="flex-1 text-left">
                 <p className="text-sm font-medium text-foreground">Notifications</p>
                 <p className="text-xs text-muted-foreground">Manage alerts and push notifications</p>
@@ -210,17 +210,17 @@ export function SettingsScreen({
               <div 
                 key={profile.id}
                 className={cn(
-                  "flex items-center gap-3 p-4 hover:bg-secondary/50 transition-colors cursor-pointer",
+                  "flex items-center gap-2.5 px-3 py-2.5 hover:bg-secondary/50 transition-colors cursor-pointer",
                   index === 0 && "rounded-t-xl",
                   index === serverProfiles.length - 1 && serverProfiles.length > 0 && "rounded-b-xl"
                 )}
                 onClick={() => onSelectProfile(profile.id)}
               >
                 <div className={cn(
-                  "w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0",
+                  "w-4 h-4 rounded-full border-2 flex items-center justify-center shrink-0",
                   profile.isActive ? "border-primary bg-primary" : "border-muted-foreground/30"
                 )}>
-                  {profile.isActive && <Check className="w-3 h-3 text-primary-foreground" />}
+                  {profile.isActive && <Check className="w-2.5 h-2.5 text-primary-foreground" />}
                 </div>
                 <div className="flex-1 text-left min-w-0">
                   <div className="flex items-center gap-2">
@@ -240,20 +240,20 @@ export function SettingsScreen({
                       setEditingProfile(profile)
                       setShowAddProfile(true)
                     }}
-                    className="p-2 text-muted-foreground hover:text-foreground rounded-lg hover:bg-secondary transition-colors"
+                    className="p-1.5 text-muted-foreground hover:text-foreground rounded-lg hover:bg-secondary transition-colors"
                     aria-label="Configure profile"
                   >
-                    <Settings className="w-4 h-4" />
+                    <Settings className="w-3.5 h-3.5" />
                   </button>
                   <button
                     onClick={(e) => {
                       e.stopPropagation()
                       onDeleteProfile(profile.id)
                     }}
-                    className="p-2 text-muted-foreground hover:text-destructive rounded-lg hover:bg-secondary transition-colors"
+                    className="p-1.5 text-muted-foreground hover:text-destructive rounded-lg hover:bg-secondary transition-colors"
                     aria-label="Delete profile"
                   >
-                    <Trash2 className="w-4 h-4" />
+                    <Trash2 className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>
@@ -265,9 +265,9 @@ export function SettingsScreen({
                 setEditingProfile(null)
                 setShowAddProfile(true)
               }}
-              className="w-full flex items-center gap-3 p-4 hover:bg-secondary/50 transition-colors rounded-b-xl"
+              className="w-full flex items-center gap-2.5 px-3 py-2.5 hover:bg-secondary/50 transition-colors rounded-b-xl"
             >
-              <Plus className="w-5 h-5 text-primary" />
+              <Plus className="w-4 h-4 text-primary" />
               <span className="text-sm font-medium text-primary">Add server profile</span>
             </button>
           </div>
@@ -280,18 +280,18 @@ export function SettingsScreen({
           <div className="bg-card rounded-xl border border-border">
             <button
               onClick={onToggleTheme}
-              className="w-full flex items-center gap-3 p-4 hover:bg-secondary/50 transition-colors rounded-xl"
+              className="w-full flex items-center gap-2.5 px-3 py-2.5 hover:bg-secondary/50 transition-colors rounded-xl"
             >
               {isDarkMode ? (
-                <Moon className="w-5 h-5 text-muted-foreground" />
+                <Moon className="w-4 h-4 text-muted-foreground shrink-0" />
               ) : (
-                <Sun className="w-5 h-5 text-muted-foreground" />
+                <Sun className="w-4 h-4 text-muted-foreground shrink-0" />
               )}
               <div className="flex-1 text-left">
                 <p className="text-sm font-medium text-foreground">Theme</p>
                 <p className="text-xs text-muted-foreground">Switch between light and dark mode</p>
               </div>
-              <span className="text-sm text-muted-foreground">
+              <span className="text-xs text-muted-foreground">
                 {isDarkMode ? 'Dark' : 'Light'}
               </span>
             </button>
@@ -300,8 +300,8 @@ export function SettingsScreen({
         
         {/* Disconnect Button */}
         <section className="px-4 pt-6 pb-6">
-          <button className="w-full flex items-center gap-3 p-4 bg-card rounded-xl border border-border hover:bg-destructive/5 hover:border-destructive/30 transition-colors">
-            <LogOut className="w-5 h-5 text-destructive" />
+          <button className="w-full flex items-center gap-2.5 px-3 py-2.5 bg-card rounded-xl border border-border hover:bg-destructive/5 hover:border-destructive/30 transition-colors">
+            <LogOut className="w-4 h-4 text-destructive" />
             <span className="text-sm font-medium text-destructive">Disconnect</span>
           </button>
         </section>
