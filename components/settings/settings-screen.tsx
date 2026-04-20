@@ -144,7 +144,7 @@ export function SettingsScreen({
                 </div>
               </div>
               
-              <div className="flex items-center justify-end mt-2 pt-2 border-t border-border">
+              <div className="flex items-center mt-2 pt-2 border-t border-border">
                 <div className="flex items-center gap-2">
                   <button 
                     className="flex items-center gap-1.5 text-xs font-medium text-foreground px-3 py-1 border border-foreground/30 rounded-lg hover:bg-foreground/5 transition-colors"
