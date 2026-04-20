@@ -131,9 +131,6 @@ export function SettingsScreen({
                     {activeProfile.url}
                   </p>
                 </div>
-              </div>
-              
-              <div className="flex items-center justify-between mt-2 pt-2 border-t border-border">
                 <div className="flex items-center gap-1.5">
                   <div className={cn("w-1.5 h-1.5 rounded-full", statusColors[connectionStatus])} />
                   <span className={cn(
@@ -145,6 +142,9 @@ export function SettingsScreen({
                     {statusLabels[connectionStatus]}
                   </span>
                 </div>
+              </div>
+              
+              <div className="flex items-center justify-end mt-2 pt-2 border-t border-border">
                 <div className="flex items-center gap-2">
                   <button 
                     className="flex items-center gap-1.5 text-xs font-medium text-foreground px-3 py-1 border border-foreground/30 rounded-lg hover:bg-foreground/5 transition-colors"
