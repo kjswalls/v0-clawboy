@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowLeft, Server, Moon, Sun, Plus, Trash2, Check, ScrollText, Settings, Bell, Shield, Wifi, ChevronRight, LogOut, User, Mail, CheckCircle } from 'lucide-react'
+import { ArrowLeft, Server, Moon, Sun, Plus, Trash2, Check, ScrollText, Settings, Bell, Wifi, ChevronRight, LogOut, User } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { ServerProfile, ConnectionStatus } from '@/lib/types'
 import { AddServerSheet } from './add-server-sheet'
@@ -92,32 +92,21 @@ export function SettingsScreen({
         {/* Account Card */}
         <div className="px-4 pt-4">
           <div className="bg-primary/10 rounded-2xl p-1 pb-2">
-            <div className="bg-card rounded-xl p-4">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center">
-                  <User className="w-6 h-6 text-primary-foreground" />
+            <div className="bg-card rounded-xl px-3 py-2.5">
+              <div className="flex items-center gap-2.5">
+                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center">
+                  <User className="w-4 h-4 text-primary-foreground" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="flex items-center gap-2">
-                    <p className="font-semibold text-foreground">ClawBoy User</p>
-                    <span className="text-sm text-muted-foreground">(@clawboy)</span>
-                  </div>
-                  <p className="text-sm text-muted-foreground flex items-center gap-1.5 mt-0.5">
-                    <Mail className="w-3.5 h-3.5" />
-                    user@clawboy.app
-                  </p>
+                  <p className="text-sm font-medium text-foreground">ClawBoy User</p>
+                  <p className="text-xs text-muted-foreground">user@clawboy.app</p>
                 </div>
               </div>
             </div>
             
             <div className="flex items-center justify-between px-3 pt-1.5">
-              <div className="flex items-center gap-1.5">
-                <CheckCircle className="w-3.5 h-3.5 text-primary" />
-                <span className="text-xs font-medium text-primary">
-                  Verified
-                </span>
-              </div>
-              <button className="text-sm font-medium text-primary hover:text-primary/80 transition-colors">
+              <span className="text-xs text-primary/80">Free plan</span>
+              <button className="text-xs font-medium text-primary hover:text-primary/80 transition-colors">
                 Edit profile
               </button>
             </div>
@@ -161,7 +150,7 @@ export function SettingsScreen({
                     setEditingProfile(activeProfile)
                     setShowAddProfile(true)
                   }}
-                  className="text-sm font-medium text-primary hover:text-primary/80 transition-colors"
+                  className="text-xs font-medium text-foreground px-3 py-1 border border-foreground/30 rounded-lg hover:bg-foreground/5 transition-colors"
                 >
                   Edit connection
                 </button>
@@ -308,27 +297,6 @@ export function SettingsScreen({
               <span className="text-sm text-muted-foreground">
                 {isDarkMode ? 'Dark' : 'Light'}
               </span>
-            </button>
-          </div>
-        </section>
-        
-        {/* Security Section */}
-        <section className="px-4 pt-6">
-          <h2 className="text-sm font-semibold text-foreground mb-3">Security</h2>
-          
-          <div className="bg-card rounded-xl border border-border">
-            <button className="w-full flex items-center gap-3 p-4 hover:bg-secondary/50 transition-colors rounded-xl">
-              <Shield className="w-5 h-5 text-muted-foreground" />
-              <div className="flex-1 text-left">
-                <div className="flex items-center gap-2">
-                  <p className="text-sm font-medium text-foreground">Privacy & Security</p>
-                  <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-green-500/10 text-green-500">
-                    Secure
-                  </span>
-                </div>
-                <p className="text-xs text-muted-foreground">Manage tokens and data privacy</p>
-              </div>
-              <ChevronRight className="w-4 h-4 text-muted-foreground" />
             </button>
           </div>
         </section>
