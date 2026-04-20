@@ -1,6 +1,6 @@
 'use client'
 
-import { X, Plus, Search, ChevronRight, ChevronDown, MessageSquare, Home, LayoutGrid } from 'lucide-react'
+import { X, Plus, ChevronRight, ChevronDown, MessageSquare } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Session } from '@/lib/types'
 import { SessionItem } from './session-item'
@@ -67,7 +67,7 @@ export function SessionSidebar({
         {/* Header */}
         <div className="safe-area-top">
           <div className="flex items-center justify-between px-4 py-2">
-            <span className="text-sm font-medium text-foreground">Chats</span>
+            <span className="text-sm font-medium text-foreground">Sessions</span>
             <button
               onClick={onClose}
               className="p-1.5 text-muted-foreground hover:text-foreground rounded-lg hover:bg-secondary transition-colors"
@@ -92,25 +92,7 @@ export function SessionSidebar({
           </button>
         </div>
         
-        {/* Navigation Items */}
-        <div className="px-3 pb-2 space-y-0.5">
-          <button className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors text-sm">
-            <Search className="w-4 h-4" />
-            Search
-          </button>
-          <button className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors text-sm">
-            <Home className="w-4 h-4" />
-            Home
-          </button>
-          <button className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors text-sm">
-            <LayoutGrid className="w-4 h-4" />
-            Projects
-          </button>
-          <button className="w-full flex items-center gap-3 px-3 py-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors text-sm">
-            <MessageSquare className="w-4 h-4" />
-            Chats
-          </button>
-        </div>
+        
         
         {/* Sessions List */}
         <div className="flex-1 overflow-y-auto px-3 pb-3 scrollbar-thin">
@@ -121,7 +103,7 @@ export function SessionSidebar({
                 onClick={() => setFavoritesExpanded(!favoritesExpanded)}
                 className="w-full flex items-center justify-between px-3 py-2 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors"
               >
-                <span>Favorites</span>
+                <span>Pinned</span>
                 <ChevronRight className={cn(
                   "w-4 h-4 transition-transform",
                   favoritesExpanded && "rotate-90"
