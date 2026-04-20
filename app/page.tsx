@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useRef, useCallback } from 'react'
 import { useTheme } from 'next-themes'
 import { ChatScreen } from '@/components/chat/chat-screen'
 import { SessionSidebar } from '@/components/sidebar/session-sidebar'
@@ -18,6 +18,42 @@ export default function Home() {
   // State management
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
+  
+  // Swipe gesture tracking
+  const touchStartX = useRef<number>(0)
+  const touchStartY = useRef<number>(0)
+  const touchEndX = useRef<number>(0)
+  
+  const handleTouchStart = useCallback((e: React.TouchEvent) => {
+    touchStartX.current = e.touches[0].clientX
+    touchStartY.current = e.touches[0].clientY
+  }, [])
+  
+  const handleTouchMove = useCallback((e: React.TouchEvent) => {
+    touchEndX.current = e.touches[0].clientX
+  }, [])
+  
+  const handleTouchEnd = useCallback(() => {
+    const deltaX = touchEndX.current - touchStartX.current
+    const deltaY = Math.abs(touchEndX.current - touchStartY.current)
+    const minSwipeDistance = 80
+    
+    // Only trigger if horizontal swipe is dominant and long enough
+    if (Math.abs(deltaX) > minSwipeDistance && Math.abs(deltaX) > deltaY) {
+      if (deltaX > 0 && !settingsOpen) {
+        // Swipe right - open sessions sidebar
+        setSidebarOpen(true)
+      } else if (deltaX < 0 && !sidebarOpen) {
+        // Swipe left - open settings
+        setSettingsOpen(true)
+      }
+    }
+    
+    // Reset
+    touchStartX.current = 0
+    touchEndX.current = 0
+    touchStartY.current = 0
+  }, [sidebarOpen, settingsOpen])
   const [sessions, setSessions] = useState<Session[]>(demoSessions)
   const [activeSessionId, setActiveSessionId] = useState<string>('1')
   const [messages, setMessages] = useState<Message[]>(demoMessages)
@@ -148,7 +184,12 @@ export default function Home() {
   }
 
   return (
-    <main className="h-dvh w-full overflow-hidden relative">
+    <main 
+      className="h-dvh w-full overflow-hidden relative"
+      onTouchStart={handleTouchStart}
+      onTouchMove={handleTouchMove}
+      onTouchEnd={handleTouchEnd}
+    >
       {/* Main Chat Screen */}
       <ChatScreen
         messages={messages}

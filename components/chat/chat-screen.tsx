@@ -44,35 +44,63 @@ export function ChatScreen({
   const [isScrolledFromTop, setIsScrolledFromTop] = useState(false)
   const [isScrolledFromBottom, setIsScrolledFromBottom] = useState(false)
   const [hasNewMessages, setHasNewMessages] = useState(false)
+  const [userHasScrolledUp, setUserHasScrolledUp] = useState(false)
   const prevMessageCountRef = useRef(messages.length)
+  const prevScrollHeightRef = useRef(0)
+  const isAutoScrollingRef = useRef(false)
   const isEmpty = messages.length === 0
 
-  const scrollToBottom = useCallback(() => {
+  const scrollToBottom = useCallback((instant = false) => {
     if (scrollRef.current) {
+      isAutoScrollingRef.current = true
       scrollRef.current.scrollTo({
         top: scrollRef.current.scrollHeight,
-        behavior: 'smooth'
+        behavior: instant ? 'instant' : 'smooth'
       })
       setHasNewMessages(false)
+      setUserHasScrolledUp(false)
+      // Reset the flag after scroll completes
+      setTimeout(() => {
+        isAutoScrollingRef.current = false
+      }, instant ? 50 : 300)
     }
   }, [])
 
-  // Auto-scroll to bottom when new messages arrive (if already at bottom)
+  // Handle message changes - reset scroll on user message, track new AI messages while scrolled up
   useEffect(() => {
-    if (scrollRef.current) {
-      const { scrollTop, scrollHeight, clientHeight } = scrollRef.current
-      const distanceFromBottom = scrollHeight - scrollTop - clientHeight
-      
-      // If we're near the bottom, auto-scroll
-      if (distanceFromBottom < 100) {
-        scrollRef.current.scrollTop = scrollRef.current.scrollHeight
-      } else if (messages.length > prevMessageCountRef.current) {
-        // New messages arrived while scrolled up
+    const lastMessage = messages[messages.length - 1]
+    if (messages.length > prevMessageCountRef.current) {
+      if (lastMessage?.role === 'user') {
+        // User just sent a message - reset scroll intent and scroll to bottom
+        setUserHasScrolledUp(false)
+        scrollToBottom(true)
+      } else if (userHasScrolledUp && lastMessage?.role === 'assistant') {
+        // New AI message arrived while user is scrolled up
         setHasNewMessages(true)
       }
     }
     prevMessageCountRef.current = messages.length
-  }, [messages])
+  }, [messages, scrollToBottom, userHasScrolledUp])
+
+  // Auto-scroll during streaming if user hasn't scrolled up, show indicator if they have
+  useEffect(() => {
+    if (scrollRef.current) {
+      const currentScrollHeight = scrollRef.current.scrollHeight
+      
+      // Content height changed (streaming new content)
+      if (currentScrollHeight > prevScrollHeightRef.current) {
+        if (userHasScrolledUp) {
+          // User is scrolled up - show new messages indicator
+          setHasNewMessages(true)
+        } else {
+          // User is at bottom - auto-scroll
+          scrollRef.current.scrollTop = scrollRef.current.scrollHeight
+        }
+      }
+      
+      prevScrollHeightRef.current = currentScrollHeight
+    }
+  })
 
   const handleScroll = () => {
     if (scrollRef.current) {
@@ -82,9 +110,15 @@ export function ChatScreen({
       setIsScrolledFromTop(scrollTop > 10)
       setIsScrolledFromBottom(distanceFromBottom > 200)
       
-      // Clear new message indicator when scrolled to bottom
+      // Detect user manually scrolling up (not from our auto-scroll)
+      if (!isAutoScrollingRef.current && distanceFromBottom > 100) {
+        setUserHasScrolledUp(true)
+      }
+      
+      // Clear flags when user scrolls back to bottom
       if (distanceFromBottom < 50) {
         setHasNewMessages(false)
+        setUserHasScrolledUp(false)
       }
     }
   }
@@ -135,7 +169,7 @@ export function ChatScreen({
           
           {/* Scroll to bottom button */}
           <button
-            onClick={scrollToBottom}
+            onClick={() => scrollToBottom()}
             className={cn(
               "absolute bottom-4 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-secondary border border-border shadow-lg transition-all duration-200",
               isScrolledFromBottom 
