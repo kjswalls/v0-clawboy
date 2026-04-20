@@ -1,8 +1,15 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import { Loader2, Server, Wifi, Key, Lock, Zap, ChevronRight, AlertCircle, Sparkles } from 'lucide-react'
 import { cn } from '@/lib/utils'
+
+interface EditingProfile {
+  id: string
+  name: string
+  url: string
+  authToken?: string
+}
 
 interface AddServerSheetProps {
   isOpen: boolean
@@ -14,17 +21,49 @@ interface AddServerSheetProps {
     authType: 'token' | 'password'
     authValue: string
   }) => Promise<boolean>
+  editingProfile?: EditingProfile | null
 }
 
-export function AddServerSheet({ isOpen, onClose, onSave }: AddServerSheetProps) {
-  const [name, setName] = useState('')
-  const [address, setAddress] = useState('')
-  const [port, setPort] = useState('18789')
+export function AddServerSheet({ isOpen, onClose, onSave, editingProfile }: AddServerSheetProps) {
+  // Parse URL and port from editingProfile if present
+  const parseUrlAndPort = (fullUrl: string) => {
+    const match = fullUrl.match(/^(.+):(\d+)$/)
+    if (match) {
+      return { url: match[1], port: match[2] }
+    }
+    return { url: fullUrl, port: '18789' }
+  }
+
+  const initialValues = editingProfile 
+    ? parseUrlAndPort(editingProfile.url)
+    : { url: '', port: '18789' }
+
+  const [name, setName] = useState(editingProfile?.name || '')
+  const [address, setAddress] = useState(initialValues.url)
+  const [port, setPort] = useState(initialValues.port)
   const [authType, setAuthType] = useState<'token' | 'password'>('token')
   const [authValue, setAuthValue] = useState('')
   const [isConnecting, setIsConnecting] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const [fieldErrors, setFieldErrors] = useState<{ name?: boolean; address?: boolean }>({})
+
+  // Reset form when editingProfile changes
+  useEffect(() => {
+    if (editingProfile) {
+      const parsed = parseUrlAndPort(editingProfile.url)
+      setName(editingProfile.name)
+      setAddress(parsed.url)
+      setPort(parsed.port)
+      setAuthValue(editingProfile.authToken || '')
+    } else {
+      setName('')
+      setAddress('')
+      setPort('18789')
+      setAuthValue('')
+    }
+    setError(null)
+    setFieldErrors({})
+  }, [editingProfile])
 
   // Detect Tailscale/tailnet URLs
   const isTailnetUrl = address.includes('.ts.net') || address.includes('tailscale') || address.endsWith('.tail')
@@ -117,9 +156,11 @@ export function AddServerSheet({ isOpen, onClose, onSave }: AddServerSheetProps)
               </div>
               
               <div className="pt-1">
-                <h2 className="text-xl font-semibold text-foreground">New Connection</h2>
+                <h2 className="text-xl font-semibold text-foreground">
+                  {editingProfile ? editingProfile.name : 'New Connection'}
+                </h2>
                 <p className="text-sm text-muted-foreground mt-1">
-                  Configure your server details below
+                  {editingProfile ? editingProfile.url : 'Configure your server details below'}
                 </p>
               </div>
             </div>
@@ -252,7 +293,7 @@ export function AddServerSheet({ isOpen, onClose, onSave }: AddServerSheetProps)
                     </div>
                     <div className="text-left">
                       <div className={cn("text-sm font-medium", authType === 'token' ? "text-foreground" : "text-muted-foreground")}>
-                        API Token
+                        Auth Token
                       </div>
                       <div className="text-xs text-muted-foreground">Secure key</div>
                     </div>
@@ -292,7 +333,7 @@ export function AddServerSheet({ isOpen, onClose, onSave }: AddServerSheetProps)
               {/* Auth Value */}
               <div className="space-y-2">
                 <label className="text-sm font-medium text-foreground">
-                  {authType === 'token' ? 'API Token' : 'Password'}
+                  {authType === 'token' ? 'Auth Token' : 'Password'}
                 </label>
                 <div className="relative">
                   <input
@@ -357,7 +398,7 @@ export function AddServerSheet({ isOpen, onClose, onSave }: AddServerSheetProps)
               ) : (
                 <>
                   <Zap className="w-4 h-4" />
-                  <span>Connect Server</span>
+                  <span>{editingProfile ? 'Save Changes' : 'Connect Server'}</span>
                   <ChevronRight className="w-4 h-4" />
                 </>
               )}

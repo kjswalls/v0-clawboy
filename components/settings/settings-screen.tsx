@@ -45,6 +45,7 @@ export function SettingsScreen({
   onSelectAgent,
 }: SettingsScreenProps) {
   const [showAddProfile, setShowAddProfile] = useState(false)
+  const [editingProfile, setEditingProfile] = useState<ServerProfile | null>(null)
   const [showAgentPicker, setShowAgentPicker] = useState(false)
 
   const handleAddProfile = async (profile: {
@@ -178,7 +179,8 @@ export function SettingsScreen({
                     <button
                       onClick={(e) => {
                         e.stopPropagation()
-                        // TODO: Open profile settings
+                        setEditingProfile(profile)
+                        setShowAddProfile(true)
                       }}
                       className="p-2 text-muted-foreground hover:text-foreground rounded-lg hover:bg-secondary transition-colors"
                       aria-label="Configure profile"
@@ -202,7 +204,10 @@ export function SettingsScreen({
             
             {/* Add new profile button */}
             <button
-              onClick={() => setShowAddProfile(true)}
+              onClick={() => {
+                setEditingProfile(null)
+                setShowAddProfile(true)
+              }}
               className="w-full flex items-center justify-center gap-2 p-3 rounded-xl border border-dashed border-border text-muted-foreground hover:border-ring hover:text-foreground transition-colors"
             >
               <Plus className="w-4 h-4" />
@@ -329,11 +334,15 @@ export function SettingsScreen({
         </section>
       </div>
 
-      {/* Add Server Sheet */}
+      {/* Add/Edit Server Sheet */}
       <AddServerSheet
         isOpen={showAddProfile}
-        onClose={() => setShowAddProfile(false)}
+        onClose={() => {
+          setShowAddProfile(false)
+          setEditingProfile(null)
+        }}
         onSave={handleAddProfile}
+        editingProfile={editingProfile}
       />
     </div>
   )
