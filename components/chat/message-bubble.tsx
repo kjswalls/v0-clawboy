@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import Image from 'next/image'
+import { Copy, Check } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Message } from '@/lib/types'
 import { ThinkingBlock } from './thinking-block'
@@ -127,7 +128,16 @@ function formatTime(date: Date) {
 
 export function MessageBubble({ message, isLatestAssistant = false, isThinking = false, showThinking = true, showToolCalls = true }: MessageBubbleProps) {
   const [expandedImage, setExpandedImage] = useState<string | null>(null)
+  const [copied, setCopied] = useState(false)
   const isUser = message.role === 'user'
+
+  const handleCopy = async () => {
+    if (message.content) {
+      await navigator.clipboard.writeText(message.content)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
+    }
+  }
   const isStreaming = message.isStreaming && !message.content
   const showAvatar = !isUser && isLatestAssistant
 
@@ -206,13 +216,28 @@ export function MessageBubble({ message, isLatestAssistant = false, isThinking =
         </div>
       )}
 
-      {/* Timestamp */}
-      <span className={cn(
-        "text-[11px] text-muted-foreground px-1",
-        isUser ? "text-right" : "text-left"
+      {/* Timestamp and Copy */}
+      <div className={cn(
+        "flex items-center gap-1.5 px-1",
+        isUser ? "flex-row-reverse" : "flex-row"
       )}>
-        {formatTime(message.timestamp)}
-      </span>
+        <span className="text-[11px] text-muted-foreground">
+          {formatTime(message.timestamp)}
+        </span>
+        {message.content && (
+          <button
+            onClick={handleCopy}
+            className="p-0.5 text-muted-foreground/50 hover:text-muted-foreground transition-colors rounded"
+            aria-label="Copy message"
+          >
+            {copied ? (
+              <Check className="w-3 h-3 text-green-500" />
+            ) : (
+              <Copy className="w-3 h-3" />
+            )}
+          </button>
+        )}
+      </div>
 
       {/* Fullscreen image modal */}
       {expandedImage && (
