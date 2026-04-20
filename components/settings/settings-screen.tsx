@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowLeft, Server, Moon, Sun, Plus, Trash2, Check, ScrollText, Settings, Bell, Wifi, ChevronRight, LogOut, User } from 'lucide-react'
+import { ArrowLeft, Server, Moon, Sun, Plus, Trash2, Check, ScrollText, Settings, Bell, Wifi, ChevronRight, User } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { ServerProfile, ConnectionStatus } from '@/lib/types'
 import { AddServerSheet } from './add-server-sheet'
@@ -279,14 +279,6 @@ export function SettingsScreen({
               </span>
             </button>
           </div>
-        </section>
-        
-        {/* Disconnect Button */}
-        <section className="px-4 pt-6 pb-6">
-          <button className="w-full flex items-center gap-2.5 px-3 py-2.5 bg-card rounded-xl border border-border hover:bg-destructive/5 hover:border-destructive/30 transition-colors">
-            <LogOut className="w-4 h-4 text-destructive" />
-            <span className="text-sm font-medium text-destructive">Disconnect</span>
-          </button>
         </section>
         
         {/* App Info */}

@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { ArrowLeft, Loader2, Server, Wifi, Key, Lock, Zap, AlertCircle, ChevronRight } from 'lucide-react'
+import { ArrowLeft, Loader2, Server, Wifi, Key, Lock, Zap, AlertCircle, ChevronRight, LogOut } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 interface EditingProfile {
@@ -157,14 +157,14 @@ export function AddServerSheet({ isOpen, onClose, onSave, editingProfile }: AddS
           {/* Server Info Card (when editing) */}
           {editingProfile && (
             <div className="px-4 pt-4">
-              <div className="bg-card rounded-xl border border-border p-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-xl bg-secondary flex items-center justify-center">
-                    <Server className="w-6 h-6 text-muted-foreground" />
+              <div className="bg-card rounded-xl border border-border px-3 py-2.5">
+                <div className="flex items-center gap-2.5">
+                  <div className="w-9 h-9 rounded-lg bg-secondary flex items-center justify-center">
+                    <Server className="w-4 h-4 text-muted-foreground" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <p className="font-medium text-foreground">{editingProfile.name}</p>
-                    <p className="text-sm text-muted-foreground truncate">{editingProfile.url}</p>
+                    <p className="text-sm font-medium text-foreground">{editingProfile.name}</p>
+                    <p className="text-xs text-muted-foreground truncate">{editingProfile.url}</p>
                   </div>
                 </div>
               </div>
@@ -177,19 +177,19 @@ export function AddServerSheet({ isOpen, onClose, onSave, editingProfile }: AddS
             
             <div className="bg-card rounded-xl border border-border divide-y divide-border">
               {/* Server Name */}
-              <div className="p-4">
-                <div className="flex items-start gap-3">
+              <div className="px-3 py-2.5">
+                <div className="flex items-start gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center shrink-0 mt-0.5">
                     <Server className={cn("w-4 h-4", fieldErrors.name ? "text-destructive" : "text-muted-foreground")} />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between mb-1">
+                    <div className="flex items-center justify-between mb-0.5">
                       <label className={cn("text-sm font-medium", fieldErrors.name ? "text-destructive" : "text-foreground")}>
                         Server Name
                       </label>
                       <span className={cn("text-xs", fieldErrors.name ? "text-destructive" : "text-muted-foreground")}>Required</span>
                     </div>
-                    <p className="text-xs text-muted-foreground mb-2">A friendly name to identify this connection</p>
+                    <p className="text-xs text-muted-foreground mb-1.5">A friendly name to identify this connection</p>
                     <input
                       type="text"
                       value={name}
@@ -199,7 +199,7 @@ export function AddServerSheet({ isOpen, onClose, onSave, editingProfile }: AddS
                       }}
                       placeholder="e.g. Home Server, Cloud GPU"
                       className={cn(
-                        "w-full bg-secondary border rounded-lg px-3 py-2 text-sm outline-none transition-all placeholder:text-muted-foreground/50",
+                        "w-full bg-secondary border rounded-lg px-2.5 py-1.5 text-sm outline-none transition-all placeholder:text-muted-foreground/50",
                         fieldErrors.name 
                           ? "border-destructive focus:border-destructive" 
                           : "border-transparent focus:border-primary/50"
@@ -210,19 +210,19 @@ export function AddServerSheet({ isOpen, onClose, onSave, editingProfile }: AddS
               </div>
 
               {/* Server Address */}
-              <div className="p-4">
-                <div className="flex items-start gap-3">
+              <div className="px-3 py-2.5">
+                <div className="flex items-start gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center shrink-0 mt-0.5">
                     <Wifi className={cn("w-4 h-4", fieldErrors.address ? "text-destructive" : "text-muted-foreground")} />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between mb-1">
+                    <div className="flex items-center justify-between mb-0.5">
                       <label className={cn("text-sm font-medium", fieldErrors.address ? "text-destructive" : "text-foreground")}>
                         Server Address
                       </label>
                       <span className={cn("text-xs", fieldErrors.address ? "text-destructive" : "text-muted-foreground")}>Required</span>
                     </div>
-                    <p className="text-xs text-muted-foreground mb-2">IP address or domain name</p>
+                    <p className="text-xs text-muted-foreground mb-1.5">IP address or domain name</p>
                     <input
                       type="text"
                       value={address}
@@ -232,7 +232,7 @@ export function AddServerSheet({ isOpen, onClose, onSave, editingProfile }: AddS
                       }}
                       placeholder="192.168.1.100 or server.example.com"
                       className={cn(
-                        "w-full bg-secondary border rounded-lg px-3 py-2 text-sm outline-none transition-all placeholder:text-muted-foreground/50 font-mono",
+                        "w-full bg-secondary border rounded-lg px-2.5 py-1.5 text-sm outline-none transition-all placeholder:text-muted-foreground/50 font-mono",
                         fieldErrors.address 
                           ? "border-destructive focus:border-destructive" 
                           : "border-transparent focus:border-primary/50"
@@ -243,23 +243,23 @@ export function AddServerSheet({ isOpen, onClose, onSave, editingProfile }: AddS
               </div>
 
               {/* Port */}
-              <div className="p-4">
-                <div className="flex items-start gap-3">
+              <div className="px-3 py-2.5">
+                <div className="flex items-start gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center shrink-0 mt-0.5">
                     <Zap className="w-4 h-4 text-muted-foreground" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between mb-1">
+                    <div className="flex items-center justify-between mb-0.5">
                       <label className="text-sm font-medium text-foreground">Port</label>
                       <span className="text-xs text-muted-foreground">Default: 18789</span>
                     </div>
-                    <p className="text-xs text-muted-foreground mb-2">Server port number</p>
+                    <p className="text-xs text-muted-foreground mb-1.5">Server port number</p>
                     <input
                       type="text"
                       value={port}
                       onChange={(e) => setPort(e.target.value)}
                       placeholder="18789"
-                      className="w-full bg-secondary border border-transparent rounded-lg px-3 py-2 text-sm outline-none focus:border-primary/50 transition-all placeholder:text-muted-foreground/50 font-mono"
+                      className="w-full bg-secondary border border-transparent rounded-lg px-2.5 py-1.5 text-sm outline-none focus:border-primary/50 transition-all placeholder:text-muted-foreground/50 font-mono"
                     />
                   </div>
                 </div>
@@ -290,36 +290,36 @@ export function AddServerSheet({ isOpen, onClose, onSave, editingProfile }: AddS
             
             <div className="bg-card rounded-xl border border-border divide-y divide-border">
               {/* Auth Type */}
-              <div className="p-4">
-                <div className="flex items-start gap-3">
+              <div className="px-3 py-2.5">
+                <div className="flex items-start gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center shrink-0 mt-0.5">
                     <Lock className="w-4 h-4 text-muted-foreground" />
                   </div>
                   <div className="flex-1 min-w-0">
-                    <label className="text-sm font-medium text-foreground mb-2 block">Method</label>
+                    <label className="text-sm font-medium text-foreground mb-1.5 block">Method</label>
                     <div className="flex gap-2">
                       <button
                         onClick={() => setAuthType('token')}
                         className={cn(
-                          "flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium transition-all",
+                          "flex-1 flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-medium transition-all",
                           authType === 'token'
                             ? "bg-primary/10 text-primary border border-primary/30"
                             : "bg-secondary text-muted-foreground hover:text-foreground"
                         )}
                       >
-                        <Key className="w-4 h-4" />
+                        <Key className="w-3.5 h-3.5" />
                         Token
                       </button>
                       <button
                         onClick={() => setAuthType('password')}
                         className={cn(
-                          "flex-1 flex items-center justify-center gap-2 px-3 py-2.5 rounded-lg text-sm font-medium transition-all",
+                          "flex-1 flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-medium transition-all",
                           authType === 'password'
                             ? "bg-primary/10 text-primary border border-primary/30"
                             : "bg-secondary text-muted-foreground hover:text-foreground"
                         )}
                       >
-                        <Lock className="w-4 h-4" />
+                        <Lock className="w-3.5 h-3.5" />
                         Password
                       </button>
                     </div>
@@ -328,8 +328,8 @@ export function AddServerSheet({ isOpen, onClose, onSave, editingProfile }: AddS
               </div>
 
               {/* Auth Value */}
-              <div className="p-4">
-                <div className="flex items-start gap-3">
+              <div className="px-3 py-2.5">
+                <div className="flex items-start gap-2.5">
                   <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center shrink-0 mt-0.5">
                     {authType === 'token' ? (
                       <Key className="w-4 h-4 text-muted-foreground" />
@@ -338,10 +338,10 @@ export function AddServerSheet({ isOpen, onClose, onSave, editingProfile }: AddS
                     )}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <label className="text-sm font-medium text-foreground mb-1 block">
+                    <label className="text-sm font-medium text-foreground mb-0.5 block">
                       {authType === 'token' ? 'Auth Token' : 'Password'}
                     </label>
-                    <p className="text-xs text-muted-foreground mb-2">
+                    <p className="text-xs text-muted-foreground mb-1.5">
                       {authType === 'token' ? 'Stored securely on this device' : 'Encrypted and stored locally'}
                     </p>
                     <input
@@ -349,7 +349,7 @@ export function AddServerSheet({ isOpen, onClose, onSave, editingProfile }: AddS
                       value={authValue}
                       onChange={(e) => setAuthValue(e.target.value)}
                       placeholder={authType === 'token' ? 'sk-xxxx-xxxx-xxxx' : 'Enter password'}
-                      className="w-full bg-secondary border border-transparent rounded-lg px-3 py-2 text-sm outline-none focus:border-primary/50 transition-all placeholder:text-muted-foreground/50 font-mono"
+                      className="w-full bg-secondary border border-transparent rounded-lg px-2.5 py-1.5 text-sm outline-none focus:border-primary/50 transition-all placeholder:text-muted-foreground/50 font-mono"
                     />
                   </div>
                 </div>
@@ -376,30 +376,40 @@ export function AddServerSheet({ isOpen, onClose, onSave, editingProfile }: AddS
 
         {/* Footer */}
         <div className="border-t border-border bg-card/50 px-4 py-4 safe-area-bottom">
-          <button
-            onClick={handleSave}
-            disabled={isConnecting}
-            className={cn(
-              "w-full flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-medium transition-all",
-              Object.keys(fieldErrors).length > 0
-                ? "bg-destructive/10 text-destructive border border-destructive/30"
-                : isValid && !isConnecting
-                  ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                  : "bg-muted text-muted-foreground"
+          <div className="flex items-center gap-3">
+            {editingProfile && (
+              <button
+                className="flex items-center gap-1.5 text-xs font-medium text-destructive px-3 py-1.5 border border-destructive/30 rounded-lg hover:bg-destructive/5 transition-colors"
+              >
+                <LogOut className="w-3 h-3" />
+                Disconnect
+              </button>
             )}
-          >
-            {isConnecting ? (
-              <>
-                <Loader2 className="w-4 h-4 animate-spin" />
-                <span>Testing Connection...</span>
-              </>
-            ) : (
-              <>
-                <span>{editingProfile ? 'Save Changes' : 'Connect Server'}</span>
-                <ChevronRight className="w-4 h-4" />
-              </>
-            )}
-          </button>
+            <button
+              onClick={handleSave}
+              disabled={isConnecting}
+              className={cn(
+                "flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all",
+                Object.keys(fieldErrors).length > 0
+                  ? "bg-destructive/10 text-destructive border border-destructive/30"
+                  : isValid && !isConnecting
+                    ? "bg-primary text-primary-foreground hover:bg-primary/90"
+                    : "bg-muted text-muted-foreground"
+              )}
+            >
+              {isConnecting ? (
+                <>
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <span>Testing Connection...</span>
+                </>
+              ) : (
+                <>
+                  <span>{editingProfile ? 'Save Changes' : 'Connect Server'}</span>
+                  <ChevronRight className="w-4 h-4" />
+                </>
+              )}
+            </button>
+          </div>
         </div>
       </div>
     </div>
