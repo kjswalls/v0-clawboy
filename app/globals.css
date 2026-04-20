@@ -3,26 +3,26 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* ClawBoy - Pure black background with gray inputs and purple accent */
+/* ClawBoy - Light mode matching v0 aesthetic */
 :root {
-  --background: #000000;
-  --foreground: #fafafa;
-  --card: #1a1a1a;
-  --card-foreground: #fafafa;
-  --popover: #1a1a1a;
-  --popover-foreground: #fafafa;
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
   --primary: #a855f7;
   --primary-foreground: #fafafa;
-  --secondary: #262626;
-  --secondary-foreground: #fafafa;
-  --muted: #333333;
-  --muted-foreground: #737373;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #0a0a0a;
+  --muted: #e4e4e7;
+  --muted-foreground: #71717a;
   --accent: #a855f7;
   --accent-foreground: #fafafa;
   --destructive: #dc2626;
   --destructive-foreground: #fafafa;
-  --border: #333333;
-  --input: #262626;
+  --border: #e4e4e7;
+  --input: #f4f4f5;
   --ring: #a855f7;
   --chart-1: #a855f7;
   --chart-2: #22d3ee;
@@ -30,28 +30,28 @@
   --chart-4: #4ade80;
   --chart-5: #f97316;
   --radius: 0.75rem;
-  --sidebar: #0a0a0a;
-  --sidebar-foreground: #fafafa;
+  --sidebar: #fafafa;
+  --sidebar-foreground: #0a0a0a;
   --sidebar-primary: #a855f7;
   --sidebar-primary-foreground: #fafafa;
-  --sidebar-accent: #262626;
-  --sidebar-accent-foreground: #fafafa;
-  --sidebar-border: #333333;
+  --sidebar-accent: #f4f4f5;
+  --sidebar-accent-foreground: #0a0a0a;
+  --sidebar-border: #e4e4e7;
   --sidebar-ring: #a855f7;
   
   /* Custom ClawBoy tokens */
-  --user-bubble: #333333;
-  --user-bubble-foreground: #fafafa;
+  --user-bubble: #f4f4f5;
+  --user-bubble-foreground: #0a0a0a;
   --ai-bubble: transparent;
-  --ai-bubble-foreground: #fafafa;
+  --ai-bubble-foreground: #0a0a0a;
   --thinking: #a855f7;
   --thinking-foreground: #fafafa;
   --tool: #a855f7;
   --tool-foreground: #fafafa;
   --success: #22c55e;
-  --success-foreground: #000000;
+  --success-foreground: #ffffff;
   --warning: #eab308;
-  --warning-foreground: #000000;
+  --warning-foreground: #ffffff;
 }
 
 .dark {
