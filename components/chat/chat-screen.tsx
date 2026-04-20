@@ -66,16 +66,21 @@ export function ChatScreen({
     }
   }, [])
 
-  // Reset user scroll intent when a new user message is sent (message count increases with a user message)
+  // Handle message changes - reset scroll on user message, track new AI messages while scrolled up
   useEffect(() => {
     const lastMessage = messages[messages.length - 1]
-    if (lastMessage?.role === 'user' && messages.length > prevMessageCountRef.current) {
-      // User just sent a message - reset scroll intent and scroll to bottom
-      setUserHasScrolledUp(false)
-      scrollToBottom(true)
+    if (messages.length > prevMessageCountRef.current) {
+      if (lastMessage?.role === 'user') {
+        // User just sent a message - reset scroll intent and scroll to bottom
+        setUserHasScrolledUp(false)
+        scrollToBottom(true)
+      } else if (userHasScrolledUp && lastMessage?.role === 'assistant') {
+        // New AI message arrived while user is scrolled up
+        setHasNewMessages(true)
+      }
     }
     prevMessageCountRef.current = messages.length
-  }, [messages, scrollToBottom])
+  }, [messages, scrollToBottom, userHasScrolledUp])
 
   // Auto-scroll during streaming if user hasn't scrolled up
   useEffect(() => {
@@ -102,7 +107,6 @@ export function ChatScreen({
       // Detect user manually scrolling up (not from our auto-scroll)
       if (!isAutoScrollingRef.current && distanceFromBottom > 100) {
         setUserHasScrolledUp(true)
-        setHasNewMessages(true)
       }
       
       // Clear flags when user scrolls back to bottom
