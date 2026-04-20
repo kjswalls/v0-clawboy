@@ -23,23 +23,35 @@ export default function Home() {
   const touchStartX = useRef<number>(0)
   const touchStartY = useRef<number>(0)
   const touchEndX = useRef<number>(0)
+  const touchEndY = useRef<number>(0)
+  const hasMoved = useRef<boolean>(false)
   
   const handleTouchStart = useCallback((e: React.TouchEvent) => {
     touchStartX.current = e.touches[0].clientX
     touchStartY.current = e.touches[0].clientY
+    touchEndX.current = e.touches[0].clientX
+    touchEndY.current = e.touches[0].clientY
+    hasMoved.current = false
   }, [])
   
   const handleTouchMove = useCallback((e: React.TouchEvent) => {
     touchEndX.current = e.touches[0].clientX
+    touchEndY.current = e.touches[0].clientY
+    hasMoved.current = true
   }, [])
   
   const handleTouchEnd = useCallback(() => {
+    // Only process if there was actual movement (not just a tap)
+    if (!hasMoved.current) {
+      return
+    }
+    
     const deltaX = touchEndX.current - touchStartX.current
-    const deltaY = Math.abs(touchEndX.current - touchStartY.current)
+    const deltaY = Math.abs(touchEndY.current - touchStartY.current)
     const minSwipeDistance = 80
     
     // Only trigger if horizontal swipe is dominant and long enough
-    if (Math.abs(deltaX) > minSwipeDistance && Math.abs(deltaX) > deltaY) {
+    if (Math.abs(deltaX) > minSwipeDistance && Math.abs(deltaX) > deltaY * 2) {
       if (deltaX > 0 && !settingsOpen) {
         // Swipe right - open sessions sidebar
         setSidebarOpen(true)
@@ -53,6 +65,8 @@ export default function Home() {
     touchStartX.current = 0
     touchEndX.current = 0
     touchStartY.current = 0
+    touchEndY.current = 0
+    hasMoved.current = false
   }, [sidebarOpen, settingsOpen])
   const [sessions, setSessions] = useState<Session[]>(demoSessions)
   const [activeSessionId, setActiveSessionId] = useState<string>('1')
