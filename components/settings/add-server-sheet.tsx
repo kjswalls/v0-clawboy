@@ -1,7 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { ArrowLeft, Loader2, Server, Wifi, Key, Lock, Zap, AlertCircle, ChevronRight, LogOut } from 'lucide-react'
+import { ArrowLeft, Loader2, Server, Wifi, AlertCircle, ChevronRight, LogOut } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 interface EditingProfile {
@@ -178,91 +178,70 @@ export function AddServerSheet({ isOpen, onClose, onSave, editingProfile }: AddS
             <div className="bg-card rounded-xl border border-border divide-y divide-border">
               {/* Server Name */}
               <div className="px-3 py-2.5">
-                <div className="flex items-start gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center shrink-0 mt-0.5">
-                    <Server className={cn("w-4 h-4", fieldErrors.name ? "text-destructive" : "text-muted-foreground")} />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between mb-0.5">
-                      <label className={cn("text-sm font-medium", fieldErrors.name ? "text-destructive" : "text-foreground")}>
-                        Server Name
-                      </label>
-                      <span className={cn("text-xs", fieldErrors.name ? "text-destructive" : "text-muted-foreground")}>Required</span>
-                    </div>
-                    <p className="text-xs text-muted-foreground mb-1.5">A friendly name to identify this connection</p>
-                    <input
-                      type="text"
-                      value={name}
-                      onChange={(e) => {
-                        setName(e.target.value)
-                        if (fieldErrors.name) setFieldErrors(prev => ({ ...prev, name: false }))
-                      }}
-                      placeholder="e.g. Home Server, Cloud GPU"
-                      className={cn(
-                        "w-full bg-secondary border rounded-lg px-2.5 py-1.5 text-sm outline-none transition-all placeholder:text-muted-foreground/50",
-                        fieldErrors.name 
-                          ? "border-destructive focus:border-destructive" 
-                          : "border-transparent focus:border-primary/50"
-                      )}
-                    />
-                  </div>
+                <div className="flex items-center justify-between mb-0.5">
+                  <label className={cn("text-sm font-medium", fieldErrors.name ? "text-destructive" : "text-foreground")}>
+                    Server Name
+                  </label>
+                  <span className={cn("text-xs", fieldErrors.name ? "text-destructive" : "text-muted-foreground")}>Required</span>
                 </div>
+                <p className="text-xs text-muted-foreground mb-1.5">A friendly name to identify this connection</p>
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => {
+                    setName(e.target.value)
+                    if (fieldErrors.name) setFieldErrors(prev => ({ ...prev, name: false }))
+                  }}
+                  placeholder="e.g. Home Server, Cloud GPU"
+                  className={cn(
+                    "w-full bg-secondary border rounded-lg px-2.5 py-1.5 text-sm outline-none transition-all placeholder:text-muted-foreground/50",
+                    fieldErrors.name 
+                      ? "border-destructive focus:border-destructive" 
+                      : "border-transparent focus:border-primary/50"
+                  )}
+                />
               </div>
 
               {/* Server Address */}
               <div className="px-3 py-2.5">
-                <div className="flex items-start gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center shrink-0 mt-0.5">
-                    <Wifi className={cn("w-4 h-4", fieldErrors.address ? "text-destructive" : "text-muted-foreground")} />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between mb-0.5">
-                      <label className={cn("text-sm font-medium", fieldErrors.address ? "text-destructive" : "text-foreground")}>
-                        Server Address
-                      </label>
-                      <span className={cn("text-xs", fieldErrors.address ? "text-destructive" : "text-muted-foreground")}>Required</span>
-                    </div>
-                    <p className="text-xs text-muted-foreground mb-1.5">IP address or domain name</p>
-                    <input
-                      type="text"
-                      value={address}
-                      onChange={(e) => {
-                        setAddress(e.target.value)
-                        if (fieldErrors.address) setFieldErrors(prev => ({ ...prev, address: false }))
-                      }}
-                      placeholder="192.168.1.100 or server.example.com"
-                      className={cn(
-                        "w-full bg-secondary border rounded-lg px-2.5 py-1.5 text-sm outline-none transition-all placeholder:text-muted-foreground/50 font-mono",
-                        fieldErrors.address 
-                          ? "border-destructive focus:border-destructive" 
-                          : "border-transparent focus:border-primary/50"
-                      )}
-                    />
-                  </div>
+                <div className="flex items-center justify-between mb-0.5">
+                  <label className={cn("text-sm font-medium", fieldErrors.address ? "text-destructive" : "text-foreground")}>
+                    Server Address
+                  </label>
+                  <span className={cn("text-xs", fieldErrors.address ? "text-destructive" : "text-muted-foreground")}>Required</span>
                 </div>
+                <p className="text-xs text-muted-foreground mb-1.5">IP address or domain name</p>
+                <input
+                  type="text"
+                  value={address}
+                  onChange={(e) => {
+                    setAddress(e.target.value)
+                    if (fieldErrors.address) setFieldErrors(prev => ({ ...prev, address: false }))
+                  }}
+                  placeholder="192.168.1.100 or server.example.com"
+                  className={cn(
+                    "w-full bg-secondary border rounded-lg px-2.5 py-1.5 text-sm outline-none transition-all placeholder:text-muted-foreground/50 font-mono",
+                    fieldErrors.address 
+                      ? "border-destructive focus:border-destructive" 
+                      : "border-transparent focus:border-primary/50"
+                  )}
+                />
               </div>
 
               {/* Port */}
               <div className="px-3 py-2.5">
-                <div className="flex items-start gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center shrink-0 mt-0.5">
-                    <Zap className="w-4 h-4 text-muted-foreground" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between mb-0.5">
-                      <label className="text-sm font-medium text-foreground">Port</label>
-                      <span className="text-xs text-muted-foreground">Default: 18789</span>
-                    </div>
-                    <p className="text-xs text-muted-foreground mb-1.5">Server port number</p>
-                    <input
-                      type="text"
-                      value={port}
-                      onChange={(e) => setPort(e.target.value)}
-                      placeholder="18789"
-                      className="w-full bg-secondary border border-transparent rounded-lg px-2.5 py-1.5 text-sm outline-none focus:border-primary/50 transition-all placeholder:text-muted-foreground/50 font-mono"
-                    />
-                  </div>
+                <div className="flex items-center justify-between mb-0.5">
+                  <label className="text-sm font-medium text-foreground">Port</label>
+                  <span className="text-xs text-muted-foreground">Default: 18789</span>
                 </div>
+                <p className="text-xs text-muted-foreground mb-1.5">Server port number</p>
+                <input
+                  type="text"
+                  value={port}
+                  onChange={(e) => setPort(e.target.value)}
+                  placeholder="18789"
+                  className="w-full bg-secondary border border-transparent rounded-lg px-2.5 py-1.5 text-sm outline-none focus:border-primary/50 transition-all placeholder:text-muted-foreground/50 font-mono"
+                />
               </div>
             </div>
           </div>
@@ -291,68 +270,48 @@ export function AddServerSheet({ isOpen, onClose, onSave, editingProfile }: AddS
             <div className="bg-card rounded-xl border border-border divide-y divide-border">
               {/* Auth Type */}
               <div className="px-3 py-2.5">
-                <div className="flex items-start gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center shrink-0 mt-0.5">
-                    <Lock className="w-4 h-4 text-muted-foreground" />
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <label className="text-sm font-medium text-foreground mb-1.5 block">Method</label>
-                    <div className="flex gap-2">
-                      <button
-                        onClick={() => setAuthType('token')}
-                        className={cn(
-                          "flex-1 flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-medium transition-all",
-                          authType === 'token'
-                            ? "bg-primary/10 text-primary border border-primary/30"
-                            : "bg-secondary text-muted-foreground hover:text-foreground"
-                        )}
-                      >
-                        <Key className="w-3.5 h-3.5" />
-                        Token
-                      </button>
-                      <button
-                        onClick={() => setAuthType('password')}
-                        className={cn(
-                          "flex-1 flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-medium transition-all",
-                          authType === 'password'
-                            ? "bg-primary/10 text-primary border border-primary/30"
-                            : "bg-secondary text-muted-foreground hover:text-foreground"
-                        )}
-                      >
-                        <Lock className="w-3.5 h-3.5" />
-                        Password
-                      </button>
-                    </div>
-                  </div>
+                <label className="text-sm font-medium text-foreground mb-1.5 block">Method</label>
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => setAuthType('token')}
+                    className={cn(
+                      "flex-1 flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-medium transition-all",
+                      authType === 'token'
+                        ? "bg-primary/10 text-primary border border-primary/30"
+                        : "bg-secondary text-muted-foreground hover:text-foreground"
+                    )}
+                  >
+                    Token
+                  </button>
+                  <button
+                    onClick={() => setAuthType('password')}
+                    className={cn(
+                      "flex-1 flex items-center justify-center gap-1.5 px-2.5 py-1.5 rounded-lg text-sm font-medium transition-all",
+                      authType === 'password'
+                        ? "bg-primary/10 text-primary border border-primary/30"
+                        : "bg-secondary text-muted-foreground hover:text-foreground"
+                    )}
+                  >
+                    Password
+                  </button>
                 </div>
               </div>
 
               {/* Auth Value */}
               <div className="px-3 py-2.5">
-                <div className="flex items-start gap-2.5">
-                  <div className="w-8 h-8 rounded-lg bg-secondary flex items-center justify-center shrink-0 mt-0.5">
-                    {authType === 'token' ? (
-                      <Key className="w-4 h-4 text-muted-foreground" />
-                    ) : (
-                      <Lock className="w-4 h-4 text-muted-foreground" />
-                    )}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <label className="text-sm font-medium text-foreground mb-0.5 block">
-                      {authType === 'token' ? 'Auth Token' : 'Password'}
-                    </label>
-                    <p className="text-xs text-muted-foreground mb-1.5">
-                      {authType === 'token' ? 'Stored securely on this device' : 'Encrypted and stored locally'}
-                    </p>
-                    <input
-                      type="password"
-                      value={authValue}
-                      onChange={(e) => setAuthValue(e.target.value)}
-                      placeholder={authType === 'token' ? 'sk-xxxx-xxxx-xxxx' : 'Enter password'}
-                      className="w-full bg-secondary border border-transparent rounded-lg px-2.5 py-1.5 text-sm outline-none focus:border-primary/50 transition-all placeholder:text-muted-foreground/50 font-mono"
-                    />
-                  </div>
-                </div>
+                <label className="text-sm font-medium text-foreground mb-0.5 block">
+                  {authType === 'token' ? 'Auth Token' : 'Password'}
+                </label>
+                <p className="text-xs text-muted-foreground mb-1.5">
+                  {authType === 'token' ? 'Stored securely on this device' : 'Encrypted and stored locally'}
+                </p>
+                <input
+                  type="password"
+                  value={authValue}
+                  onChange={(e) => setAuthValue(e.target.value)}
+                  placeholder={authType === 'token' ? 'sk-xxxx-xxxx-xxxx' : 'Enter password'}
+                  className="w-full bg-secondary border border-transparent rounded-lg px-2.5 py-1.5 text-sm outline-none focus:border-primary/50 transition-all placeholder:text-muted-foreground/50 font-mono"
+                />
               </div>
             </div>
           </div>
