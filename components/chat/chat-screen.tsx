@@ -58,13 +58,17 @@ export function ChatScreen({
       {isEmpty ? (
         <EmptyState onSuggestionClick={onSend} />
       ) : (
-        <div 
-          ref={scrollRef}
-          className={cn(
-            "flex-1 overflow-y-auto px-4 py-4 space-y-4 scrollbar-thin"
-          )}
-        >
-          {messages.map((message, index) => {
+        <div className="relative flex-1 overflow-hidden">
+          {/* Top fade gradient */}
+          <div className="absolute top-0 left-0 right-0 h-16 bg-gradient-to-b from-background to-transparent z-10 pointer-events-none" />
+          
+          <div 
+            ref={scrollRef}
+            className={cn(
+              "h-full overflow-y-auto px-4 py-4 space-y-4 scrollbar-thin"
+            )}
+          >
+            {messages.map((message, index) => {
             // Find if this is the latest assistant message
             const isLatestAssistant = message.role === 'assistant' && 
               !messages.slice(index + 1).some(m => m.role === 'assistant')
@@ -80,6 +84,7 @@ export function ChatScreen({
               />
             )
           })}
+          </div>
         </div>
       )}
       

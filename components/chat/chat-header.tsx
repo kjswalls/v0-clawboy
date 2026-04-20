@@ -14,7 +14,7 @@ export function ChatHeader({
   return (
     <header className="relative safe-area-top bg-background/80 backdrop-blur-lg sticky top-0 z-10">
       {/* Gradient bottom border */}
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-purple-500/50 to-transparent" />
+      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-violet-400/50 to-transparent" />
       <div className="flex items-center justify-between px-4 py-3">
         <button
           onClick={onMenuClick}
