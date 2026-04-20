@@ -166,28 +166,9 @@ export function SettingsScreen({
               </div>
             </div>
           )}
-        </section>
-        
-        {/* General Section */}
-        <section className="px-4 pt-6">
-          <h2 className="text-sm font-semibold text-foreground mb-3">General</h2>
           
-          <div className="bg-card rounded-xl border border-border">
-            {/* Notifications */}
-            <button className="w-full flex items-center gap-2.5 px-3 py-2.5 hover:bg-secondary/50 transition-colors rounded-xl">
-              <Bell className="w-4 h-4 text-muted-foreground shrink-0" />
-              <div className="flex-1 text-left">
-                <p className="text-sm font-medium text-foreground">Notifications</p>
-                <p className="text-xs text-muted-foreground">Manage alerts and push notifications</p>
-              </div>
-              <ChevronRight className="w-4 h-4 text-muted-foreground" />
-            </button>
-          </div>
-        </section>
-        
-        {/* Server Profiles Section */}
-        <section className="px-4 pt-6">
-          <h2 className="text-sm font-semibold text-foreground mb-3">Server Profiles</h2>
+          {/* Server Profiles Sub-section */}
+          <h3 className="text-xs font-medium text-muted-foreground mt-4 mb-2">Server profiles</h3>
           
           <div className="bg-card rounded-xl border border-border divide-y divide-border">
             {serverProfiles.map((profile, index) => (
@@ -253,6 +234,23 @@ export function SettingsScreen({
             >
               <Plus className="w-4 h-4 text-primary" />
               <span className="text-sm font-medium text-primary">Add server profile</span>
+            </button>
+          </div>
+        </section>
+        
+        {/* General Section */}
+        <section className="px-4 pt-6">
+          <h2 className="text-sm font-semibold text-foreground mb-3">General</h2>
+          
+          <div className="bg-card rounded-xl border border-border">
+            {/* Notifications */}
+            <button className="w-full flex items-center gap-2.5 px-3 py-2.5 hover:bg-secondary/50 transition-colors rounded-xl">
+              <Bell className="w-4 h-4 text-muted-foreground shrink-0" />
+              <div className="flex-1 text-left">
+                <p className="text-sm font-medium text-foreground">Notifications</p>
+                <p className="text-xs text-muted-foreground">Manage alerts and push notifications</p>
+              </div>
+              <ChevronRight className="w-4 h-4 text-muted-foreground" />
             </button>
           </div>
         </section>
