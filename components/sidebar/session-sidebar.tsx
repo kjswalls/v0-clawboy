@@ -1,6 +1,6 @@
 'use client'
 
-import { X, Plus, Search, ChevronRight, ChevronDown, MessageSquare, Home, FolderOpen, LayoutGrid } from 'lucide-react'
+import { X, Plus, Search, ChevronRight, ChevronDown, MessageSquare, Home, LayoutGrid } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { Session } from '@/lib/types'
 import { SessionItem } from './session-item'
@@ -66,13 +66,7 @@ export function SessionSidebar({
       >
         {/* Header */}
         <div className="flex items-center justify-between px-4 py-3 safe-area-top">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center">
-              <span className="text-xs font-semibold text-primary-foreground">CB</span>
-            </div>
-            <span className="text-sm font-medium text-foreground">ClawBoy</span>
-            <ChevronDown className="w-4 h-4 text-muted-foreground" />
-          </div>
+          <span className="text-sm font-medium text-foreground">Chats</span>
           <button
             onClick={onClose}
             className="p-2 text-muted-foreground hover:text-foreground rounded-lg hover:bg-secondary transition-colors"
@@ -89,10 +83,10 @@ export function SessionSidebar({
               onNewSession()
               onClose()
             }}
-            className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-lg bg-secondary hover:bg-muted text-foreground text-sm font-medium transition-colors"
+            className="flex items-center gap-1.5 text-xs font-medium text-foreground px-3 py-1.5 bg-secondary rounded-lg border border-border hover:bg-muted transition-colors"
           >
-            <span>New Chat</span>
-            <ChevronDown className="w-4 h-4 text-muted-foreground" />
+            <Plus className="w-3 h-3 text-primary" />
+            New Chat
           </button>
         </div>
         
