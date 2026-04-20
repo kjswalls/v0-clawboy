@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { ArrowLeft, Server, Moon, Sun, Plus, Trash2, Check, ScrollText, Settings, Bell, Shield, Wifi, ChevronRight, LogOut } from 'lucide-react'
+import { ArrowLeft, Server, Moon, Sun, Plus, Trash2, Check, ScrollText, Settings, Bell, Shield, Wifi, ChevronRight, LogOut, User, Mail, CheckCircle } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { ServerProfile, ConnectionStatus } from '@/lib/types'
 import { AddServerSheet } from './add-server-sheet'
@@ -89,6 +89,39 @@ export function SettingsScreen({
       </header>
       
       <div className="flex-1 overflow-y-auto scrollbar-thin">
+        {/* Account Card */}
+        <div className="px-4 pt-4">
+          <div className="bg-card rounded-xl border border-border p-4">
+            <div className="flex items-center gap-3">
+              <div className="w-12 h-12 rounded-full bg-gradient-to-br from-primary to-primary/60 flex items-center justify-center">
+                <User className="w-6 h-6 text-primary-foreground" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <div className="flex items-center gap-2">
+                  <p className="font-semibold text-foreground">ClawBoy User</p>
+                  <span className="text-sm text-muted-foreground">(@clawboy)</span>
+                </div>
+                <p className="text-sm text-muted-foreground flex items-center gap-1.5 mt-0.5">
+                  <Mail className="w-3.5 h-3.5" />
+                  user@clawboy.app
+                </p>
+              </div>
+            </div>
+            
+            <div className="flex items-center justify-between mt-3 pt-3 border-t border-border">
+              <div className="flex items-center gap-1.5">
+                <CheckCircle className="w-3.5 h-3.5 text-primary" />
+                <span className="text-xs font-medium px-2 py-0.5 rounded-full bg-primary/10 text-primary">
+                  Verified
+                </span>
+              </div>
+              <button className="text-sm font-medium text-primary hover:text-primary/80 transition-colors">
+                Edit profile
+              </button>
+            </div>
+          </div>
+        </div>
+
         {/* Active Connection Card */}
         {activeProfile && (
           <div className="px-4 pt-4">
