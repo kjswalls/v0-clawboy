@@ -4,6 +4,7 @@ import { useState } from 'react'
 import { ArrowLeft, Server, Moon, Sun, Bot, Smartphone, Plus, Trash2, Check, ChevronRight, ScrollText, Settings, Cog } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import type { ServerProfile, ConnectionStatus } from '@/lib/types'
+import { AddServerSheet } from './add-server-sheet'
 
 interface SettingsScreenProps {
   isOpen: boolean
@@ -44,24 +45,31 @@ export function SettingsScreen({
   onSelectAgent,
 }: SettingsScreenProps) {
   const [showAddProfile, setShowAddProfile] = useState(false)
-  const [newProfileName, setNewProfileName] = useState('')
-  const [newProfileUrl, setNewProfileUrl] = useState('')
-  const [newProfileToken, setNewProfileToken] = useState('')
   const [showAgentPicker, setShowAgentPicker] = useState(false)
 
-  const handleAddProfile = () => {
-    if (newProfileName && newProfileUrl) {
-      onAddProfile({
-        name: newProfileName,
-        url: newProfileUrl,
-        authToken: newProfileToken,
-        isActive: false,
-      })
-      setNewProfileName('')
-      setNewProfileUrl('')
-      setNewProfileToken('')
-      setShowAddProfile(false)
-    }
+  const handleAddProfile = async (profile: {
+    name: string
+    url: string
+    port: string
+    authType: 'token' | 'password'
+    authValue: string
+  }): Promise<boolean> => {
+    // Simulate connection test
+    await new Promise(resolve => setTimeout(resolve, 1500))
+    
+    // Build the full URL with port
+    const fullUrl = profile.port 
+      ? `${profile.url}:${profile.port}`
+      : profile.url
+
+    onAddProfile({
+      name: profile.name,
+      url: fullUrl,
+      authToken: profile.authValue,
+      isActive: false,
+    })
+    
+    return true // Return true if connection succeeded
   }
 
   const statusColors = {
@@ -192,60 +200,14 @@ export function SettingsScreen({
               ))}
             </div>
             
-            {/* Add new profile */}
-            {showAddProfile ? (
-              <div className="bg-card rounded-xl border border-border p-4 space-y-3 animate-slide-up">
-                <input
-                  type="text"
-                  value={newProfileName}
-                  onChange={(e) => setNewProfileName(e.target.value)}
-                  placeholder="Profile name"
-                  className="w-full bg-secondary border border-border rounded-lg px-3 py-2 text-sm outline-none focus:border-ring transition-colors"
-                />
-                <input
-                  type="url"
-                  value={newProfileUrl}
-                  onChange={(e) => setNewProfileUrl(e.target.value)}
-                  placeholder="Server URL"
-                  className="w-full bg-secondary border border-border rounded-lg px-3 py-2 text-sm outline-none focus:border-ring transition-colors"
-                />
-                <input
-                  type="password"
-                  value={newProfileToken}
-                  onChange={(e) => setNewProfileToken(e.target.value)}
-                  placeholder="Auth token (optional)"
-                  className="w-full bg-secondary border border-border rounded-lg px-3 py-2 text-sm outline-none focus:border-ring transition-colors"
-                />
-                <div className="flex gap-2">
-                  <button
-                    onClick={() => setShowAddProfile(false)}
-                    className="flex-1 px-4 py-2 text-sm font-medium rounded-lg border border-border hover:bg-secondary transition-colors"
-                  >
-                    Cancel
-                  </button>
-                  <button
-                    onClick={handleAddProfile}
-                    disabled={!newProfileName || !newProfileUrl}
-                    className={cn(
-                      "flex-1 px-4 py-2 text-sm font-medium rounded-lg transition-colors",
-                      newProfileName && newProfileUrl
-                        ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                        : "bg-muted text-muted-foreground"
-                    )}
-                  >
-                    Add
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <button
-                onClick={() => setShowAddProfile(true)}
-                className="w-full flex items-center justify-center gap-2 p-3 rounded-xl border border-dashed border-border text-muted-foreground hover:border-ring hover:text-foreground transition-colors"
-              >
-                <Plus className="w-4 h-4" />
-                <span className="text-sm">Add Server Profile</span>
-              </button>
-            )}
+            {/* Add new profile button */}
+            <button
+              onClick={() => setShowAddProfile(true)}
+              className="w-full flex items-center justify-center gap-2 p-3 rounded-xl border border-dashed border-border text-muted-foreground hover:border-ring hover:text-foreground transition-colors"
+            >
+              <Plus className="w-4 h-4" />
+              <span className="text-sm">Add Server Profile</span>
+            </button>
           </div>
         </section>
         
@@ -366,6 +328,13 @@ export function SettingsScreen({
           </div>
         </section>
       </div>
+
+      {/* Add Server Sheet */}
+      <AddServerSheet
+        isOpen={showAddProfile}
+        onClose={() => setShowAddProfile(false)}
+        onSave={handleAddProfile}
+      />
     </div>
   )
 }
