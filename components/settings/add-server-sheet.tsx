@@ -340,7 +340,7 @@ export function AddServerSheet({ isOpen, onClose, onSave, editingProfile }: AddS
           <div className="flex items-center gap-3">
             {editingProfile && (
               <button
-                className="flex items-center gap-1.5 text-xs font-medium text-destructive px-3 py-1.5 border border-destructive/30 rounded-lg hover:bg-destructive/5 transition-colors"
+                className="flex items-center gap-1.5 text-xs font-medium text-destructive px-3 py-1.5 bg-secondary rounded-lg border border-border hover:bg-destructive/5 transition-colors"
               >
                 <LogOut className="w-3 h-3" />
                 Disconnect
@@ -350,23 +350,23 @@ export function AddServerSheet({ isOpen, onClose, onSave, editingProfile }: AddS
               onClick={handleSave}
               disabled={isConnecting}
               className={cn(
-                "flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium transition-all",
+                "flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all",
                 Object.keys(fieldErrors).length > 0
                   ? "bg-destructive/10 text-destructive border border-destructive/30"
                   : isValid && !isConnecting
-                    ? "bg-primary text-primary-foreground hover:bg-primary/90"
-                    : "bg-muted text-muted-foreground"
+                    ? "bg-secondary text-foreground border border-border hover:bg-muted"
+                    : "bg-muted text-muted-foreground border border-border"
               )}
             >
               {isConnecting ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
-                  <span>Testing Connection...</span>
+                  <Loader2 className="w-3 h-3 animate-spin" />
+                  <span>Testing...</span>
                 </>
               ) : (
                 <>
                   <span>{editingProfile ? 'Save Changes' : 'Connect Server'}</span>
-                  <ChevronRight className="w-4 h-4" />
+                  <ChevronRight className="w-3 h-3" />
                 </>
               )}
             </button>
